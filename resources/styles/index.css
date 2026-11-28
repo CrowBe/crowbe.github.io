@@ -1202,6 +1202,9 @@ main > section:last-child {
 .route {
   margin-top: clamp(4rem, 9vh, 6rem);
 }
+.route .sub-title {
+  margin-bottom: 3.75rem; /* headroom for the crow perched on "now" */
+}
 
 .route-list {
   /* mobile: trail gutter on the left, everything else stacked */
@@ -1237,7 +1240,7 @@ main > section:last-child {
 }
 .route-line path {
   fill: none;
-  stroke: var(--trail);
+  stroke: url(#route-sheen) var(--trail);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 0.1 7.5;
@@ -1258,18 +1261,22 @@ main > section:last-child {
   padding-bottom: 0;
 }
 
-/* waypoint */
+/* waypoint: a small diamond */
 .route-stop::before {
   content: "";
   position: absolute;
-  left: calc(var(--trail-x) - 7px);
-  top: calc(var(--dot-y) - 7px);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+  left: calc(var(--trail-x) - 6px);
+  top: calc(var(--dot-y) - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  rotate: 45deg;
   background: var(--bg);
-  border: 2px solid var(--trail);
+  border: 2px solid var(--accent);
   z-index: 1;
+}
+.route-stop.is-turn::before {
+  background: var(--accent);
 }
 .route-stop.is-now::before {
   background: var(--coral);
@@ -1357,21 +1364,149 @@ main > section:last-child {
   }
 }
 
+/* ── The route crow ───────────────────────────────────────────
+   websitescripts.js adds the crow and hands it the trail: --crow-x0/y0
+   and --crow-x1/y1 are the first and last waypoints, and the flyer's
+   offset-path is the trail itself. Static, the crow perches on "now".
+   Where scroll timelines and motion paths exist, it takes off as "now"
+   crosses the middle of the screen, flies the trail as you scroll (the
+   trail drawing in behind it, one wingbeat per stretch of scroll) and
+   lands on the last stop. Scrolling back up flies it home. */
+.route-crow {
+  --crow-w: 40px;
+  --fly-w: 34px;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--text);
+  --eye: var(--coral);
+}
+.route-crow svg {
+  display: block;
+  overflow: visible;
+}
+.route-crow-perch,
+.route-crow-land {
+  position: absolute;
+  width: var(--crow-w);
+  height: var(--crow-w);
+  left: calc(var(--crow-x0) - var(--crow-w) * 0.567);
+  top: calc(var(--crow-y0) - 9px - var(--crow-w) * 0.91);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--coral) 40%, transparent));
+}
+.route-crow-land {
+  left: calc(var(--crow-x1) - var(--crow-w) * 0.567);
+  top: calc(var(--crow-y1) - 9px - var(--crow-w) * 0.91);
+}
+.route-crow-flyer,
+.route-crow-land {
+  display: none;
+}
+.route-crow-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--fly-w);
+  offset-anchor: 50% 50%;
+  offset-rotate: auto 90deg; /* the silhouette's head points up */
+}
+.route-crow-flyer svg {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 760px) {
+  .route-crow {
+    --crow-w: 46px;
+    --fly-w: 48px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) and (offset-path: path("M 0 0")) {
+    .route-list {
+      view-timeline: --route block;
+    }
+    .route-list.has-trail .route-line,
+    .route-crow > *,
+    .route-crow-flyer svg {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --route;
+      /* from "now" at mid-screen to the last stop at mid-screen */
+      animation-range: cover calc(50vh + var(--crow-y0, 0px)) cover calc(50vh + var(--crow-y1, 0px));
+    }
     .route-list.has-trail .route-line {
-      animation: trail-reveal linear both;
-      animation-timeline: view(block);
-      animation-range: entry 10% cover 60%;
+      animation-name: trail-follow;
+    }
+    .route-crow-perch {
+      animation-name: crow-take-off;
+    }
+    .route-crow-flyer {
+      display: block;
+      animation-name: crow-fly-route;
+    }
+    .route-crow-land {
+      display: block;
+      animation-name: crow-land;
+    }
+    .route-crow-flyer svg {
+      animation-name: crow-wingbeat;
+      animation-iteration-count: 26;
     }
   }
 }
-@keyframes trail-reveal {
+@keyframes trail-follow {
   from {
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 0 calc(100% - var(--crow-y0, 0px)) 0);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 calc(100% - var(--crow-y1, 100%)) 0);
+  }
+}
+@keyframes crow-take-off {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  4%,
+  100% {
+    opacity: 0;
+    translate: 6px -14px;
+  }
+}
+@keyframes crow-fly-route {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    scale: 0.6;
+  }
+  4%,
+  96% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes crow-land {
+  0%,
+  96% {
+    opacity: 0;
+    translate: -6px -14px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes crow-wingbeat {
+  50% {
+    scale: 0.58 1;
   }
 }
 
