@@ -45,6 +45,19 @@
     <header id="top" class="hero">
         <canvas class="hero-canvas" aria-hidden="true"></canvas>
         <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-roost" aria-hidden="true">
+            <div class="hero-moon"></div>
+            <div class="hero-flyer f1"><svg viewBox="0 0 64 44"><use href="/resources/icons/crows.svg#fly"/></svg></div>
+            <div class="hero-flyer f2"><svg viewBox="0 0 64 44"><use href="/resources/icons/crows.svg#fly"/></svg></div>
+            <div class="hero-flyer f3"><svg viewBox="0 0 64 44"><use href="/resources/icons/crows.svg#fly"/></svg></div>
+            <svg class="hero-branch" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice">
+                <path fill="currentColor" d="M-10 172C160 160 300 168 470 152C600 140 700 150 820 136C930 124 1040 132 1210 112L1210 124C1050 146 940 140 826 152C700 166 600 156 472 168C300 184 160 176-10 188Z"/>
+                <path fill="currentColor" d="M640 152C690 120 720 104 780 92L784 98C730 112 700 128 654 156ZM300 170C280 140 262 126 230 112L234 106C270 120 292 138 312 168Z"/>
+                <use href="/resources/icons/crows.svg#perch" x="380" y="74" width="96" height="96" style="--eye: var(--coral)"/>
+                <use href="/resources/icons/crows.svg#perch" x="610" y="64" width="80" height="80"/>
+                <g transform="translate(1010 54) scale(-1 1)"><use href="/resources/icons/crows.svg#perch" x="-70" y="0" width="70" height="70"/></g>
+            </svg>
+        </div>
         <div class="hero-content">
             <h1>I'm <em>Ben Crow</em></h1>
             <h2>Senior Software Engineer (AI)</h2>
@@ -458,7 +471,7 @@
         <p>&copy; 2026 Benjamin Crow.</p>
     </footer>
     <button type="button" class="fab-top" aria-label="Back to top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+        <svg viewBox="0 0 64 44" aria-hidden="true"><use href="/resources/icons/crows.svg#fly"/></svg>
     </button>
     <script defer src="resources/scripts/websitescripts.js"></script>
     <!-- site-focus builds the index of what agents can point at; site-tools
