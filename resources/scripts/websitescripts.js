@@ -91,12 +91,12 @@ if (!fabScrollDriven) {
   handleFabVisibility();
 }
 
-// ── Two small moments with the guide firefly ──
-// The firefly normally only flies when the chat or an agent points at
+// ── Two small moments with the guide crow ──
+// The crow normally only flies when the chat or an agent points at
 // something. It also makes two one-off visits per browsing session:
-//   1. the first time the projects come into view, it finds the first
-//      project's title (the one you can try live) and pops beside it;
-//   2. when someone reaches the bottom of the page, it spirals into the
+//   1. the first time the projects come into view, it perches on the
+//      first project (the one you can try live);
+//   2. when someone reaches the bottom of the page, it lands on the
 //      mail icon and the envelope seals.
 // guide-sprite.js does the flying and skips both under reduced motion.
 (() => {
@@ -137,7 +137,6 @@ if (!fabScrollDriven) {
         visit({
           element: mail,
           anchor: mail,
-          dive: true,
           onArrive: () => {
             mail.classList.remove("is-sealed");
             void mail.offsetWidth; // restart the animation if it ran before

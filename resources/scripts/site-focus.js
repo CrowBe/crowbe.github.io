@@ -11,7 +11,7 @@
 //   · ask-ben.js     — scans the question and the streaming answer for
 //                      mentions and highlights each one as it comes up.
 //   · guide-sprite.js — listens for the "site-focus" event and flies a
-//                      firefly to the element to draw the eye there.
+//                      crow to the element to draw the eye there.
 //
 // Everything here is best-effort: an unknown name resolves to null and
 // callers just carry on.

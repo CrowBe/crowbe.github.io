@@ -59,29 +59,30 @@
       font-family: var(--font-sans);
     }
 
+    /* The crow on a sheen ring; its eye is the glint. */
     .ask-ben-fab {
-      width: 56px;
-      height: 56px;
+      --eye: var(--coral);
+      width: 58px;
+      height: 58px;
       display: grid;
       place-items: center;
       margin-left: auto;
-      border: 0;
+      border: 2px solid transparent;
       border-radius: 50%;
-      background: var(--contrast);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(13, 2, 33, 0.35);
+      background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--sheen) border-box;
+      background-size: 100% 100%, 300% 100%;
+      color: var(--text);
+      box-shadow: 0 12px 28px -12px rgba(6, 4, 20, 0.6);
       cursor: pointer;
-      transition: filter 160ms ease;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .ask-ben-fab { transition: transform 160ms ease, filter 160ms ease; }
-      .ask-ben-fab:hover { transform: translateY(-2px); }
+      .ask-ben-fab { transition: transform 160ms ease; }
+      .ask-ben-fab:hover { transform: translateY(-2px); animation: sheen 3s ease-in-out infinite alternate; }
     }
 
-    .ask-ben-fab:hover { filter: brightness(0.92); }
-    .ask-ben-fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .ask-ben-fab svg { width: 26px; height: 26px; }
+    .ask-ben-fab:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+    .ask-ben-fab svg { width: 36px; height: 36px; margin-top: -3px; }
 
     .ask-ben-tooltip {
       color-scheme: dark;
@@ -160,7 +161,8 @@
       color: var(--d-text);
     }
 
-    .ask-ben-header h2 { margin: 0; font-family: var(--font-sans); font-size: 1rem; }
+    .ask-ben-header h2 { display: flex; align-items: center; gap: 0.55rem; margin: 0; font-family: var(--font-sans); font-size: 1rem; }
+    .ask-ben-header h2 svg { --eye: var(--coral); width: 26px; height: 26px; margin-top: -4px; }
     .ask-ben-close { border: 0; background: transparent; color: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
     .ask-ben-close:focus-visible { outline: 2px solid var(--contrast); outline-offset: 2px; }
 
@@ -285,7 +287,7 @@
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-controls", "ask-ben-panel");
     fab.setAttribute("aria-describedby", "ask-ben-tooltip");
-    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/></svg>';
+    fab.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="/resources/icons/crows.svg#perch"/></svg>';
 
     const panel = createElement("section", "ask-ben-panel");
     panel.id = "ask-ben-panel";
@@ -293,7 +295,7 @@
     panel.setAttribute("aria-label", "Ask about Ben chat");
     panel.innerHTML = `
       <header class="ask-ben-header">
-        <h2>Ask about Ben</h2>
+        <h2><svg viewBox="0 0 64 64" aria-hidden="true"><use href="/resources/icons/crows.svg#perch"/></svg>Ask about Ben</h2>
         <button class="ask-ben-close" type="button" aria-label="Close chat">&times;</button>
       </header>
       <div class="ask-ben-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>

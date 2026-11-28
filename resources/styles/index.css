@@ -1925,7 +1925,7 @@ main > section:last-child {
 }
 
 /* The mail icon's flap can open above the envelope, so let it draw
-   outside the icon's box. When the guide firefly dives in (see
+   outside the icon's box. When the guide crow lands on it (see
    websitescripts.js) the flap flicks open, snaps shut and the icon
    glows once. */
 .icon-bar .mail svg {
@@ -2067,7 +2067,7 @@ html.no-scroll-timeline .fab-top.visible {
 /* ── Agent-driven focus: highlights + guide sprite ─────────────
    site-focus.js adds .is-agent-focused (+ data-agent-focus) to
    whatever the chat or an external agent is talking about; the
-   guide sprite (the firefly) flies to the same element. Both are
+   guide crow flies to the same element and perches on it. Both are
    decorative — the scroll and live region carry the meaning. */
 .agent-focus-live {
   position: absolute;
@@ -2132,25 +2132,47 @@ html.no-scroll-timeline .fab-top.visible {
   }
 }
 
-/* The firefly's overlay: fixed, click-through, under the chat panel. */
-.guide-sprite-canvas {
+/* The guide crow's layer: fixed, click-through, under the chat panel.
+   guide-sprite.js moves the flyer along an offset-path and places the
+   perched crow; the coral eye and glow mark it as the agent's. */
+.guide-crow {
   position: fixed;
   inset: 0;
   z-index: 58;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
   pointer-events: none;
+  color: var(--text);
+  --eye: var(--coral);
+}
+.guide-crow svg {
+  display: block;
+  overflow: visible;
+}
+.guide-crow-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  offset-anchor: 50% 50%;
+  offset-rotate: auto 90deg; /* the silhouette's head points up */
 }
-.guide-sprite-canvas.is-flying {
+.guide-crow-flyer svg {
+  width: 100%;
+  height: auto;
+}
+.guide-crow.is-flying .guide-crow-flyer svg {
+  animation: crow-wingbeat 0.34s ease-in-out infinite;
+}
+.guide-crow-perch {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  opacity: 0;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--coral) 50%, transparent));
+}
+.guide-crow-perch.is-perched {
   opacity: 1;
-}
-.guide-sprite-canvas.is-parked {
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .guide-sprite-canvas {
-    display: none;
-  }
 }
