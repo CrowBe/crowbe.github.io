@@ -14,15 +14,16 @@
 (() => {
   "use strict";
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!window.CSS || !CSS.supports("offset-path", 'path("M 0 0")')) return;
 
+  const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const SPRITE = "/resources/icons/crows.svg";
   const SIZE = 46; // perched crow, px (matches .guide-crow-perch)
   const HOP_MS = 950; // one flight between two points
   const LEAVE_MS = 1000; // flying off
   const STAY_MS = 2200; // perched before it leaves
-  const SETTLE_MS = 140; // quiet scroll time before it sets off
+  const IDLE_MS = 80; // short wait when target is already in view
+  const SETTLE_MS = 140; // fallback quiet scroll time when scrollend is absent
   const MAX_WAIT_MS = 1400; // never wait longer than this for the page to settle
 
   // The sprite's feet sit at 57% across and 91% down its box; its body
@@ -48,6 +49,7 @@
   let flight = null; // the running Animation
   let perchedOn = null; // { element, anchor } while perched
   let leaveTimer = 0;
+  let cancelScrollWait = null;
 
   const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
   const fmt = (n) => n.toFixed(1);
@@ -107,6 +109,10 @@
 
   const settle = (id) => {
     if (id !== trip) return;
+    if (cancelScrollWait) {
+      cancelScrollWait();
+      cancelScrollWait = null;
+    }
     busy = false;
     ambient = false;
     perchedOn = null;
@@ -144,7 +150,7 @@
       { duration: 320, easing: "ease-out" }
     );
     layer.classList.remove("is-flying");
-    flight.cancel();
+    if (flight) flight.cancel();
     if (options.onArrive) {
       try {
         options.onArrive();
@@ -154,32 +160,49 @@
   };
 
   // Sets off once the page has stopped scrolling: site-focus.js starts a
-  // smooth scroll to the target just before it tells us about it.
+  // smooth scroll to the target just before it tells us about it. Uses
+  // native scrollend when available (with a short idle timeout in case
+  // the target was already in view and no scroll occurs), falling back
+  // to a debounced scroll listener otherwise.
+  const hasScrollEnd = "onscrollend" in window;
   const afterScroll = (run) => {
+    if (cancelScrollWait) cancelScrollWait();
     let quiet = 0;
-    const done = () => {
+    let finished = false;
+    const cleanup = () => {
       clearTimeout(quiet);
       clearTimeout(cap);
       window.removeEventListener("scroll", onScroll, true);
+      if (hasScrollEnd) window.removeEventListener("scrollend", done, true);
+      if (cancelScrollWait === cleanup) cancelScrollWait = null;
+    };
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      cleanup();
       run();
     };
     const onScroll = () => {
       clearTimeout(quiet);
-      quiet = setTimeout(done, SETTLE_MS);
+      if (!hasScrollEnd) quiet = setTimeout(done, SETTLE_MS);
     };
     const cap = setTimeout(done, MAX_WAIT_MS);
+    quiet = setTimeout(done, hasScrollEnd ? IDLE_MS : SETTLE_MS);
+    cancelScrollWait = cleanup;
     window.addEventListener("scroll", onScroll, { capture: true, passive: true });
-    onScroll();
+    if (hasScrollEnd) window.addEventListener("scrollend", done, { capture: true, passive: true });
   };
 
   const hop = (element, options = {}) => {
+    if (reduceMotionQuery.matches) return;
     const id = ++trip;
     clearTimeout(leaveTimer);
+    if (cancelScrollWait) cancelScrollWait();
     busy = true;
     ambient = Boolean(options.ambient);
     if (!layer.isConnected) document.body.append(layer);
     afterScroll(() => {
-      if (id !== trip) return;
+      if (id !== trip || reduceMotionQuery.matches) return;
       const feet = footing(element, options.anchor);
       if (!feet) return settle(id);
       const from = startPoint();
@@ -219,6 +242,12 @@
     const detail = event.detail || {};
     if (!detail.element || (busy && !ambient)) return;
     hop(detail.element, { anchor: detail.anchor, onArrive: detail.onArrive, ambient: true });
+  });
+
+  reduceMotionQuery.addEventListener("change", () => {
+    if (!reduceMotionQuery.matches) return;
+    clearTimeout(leaveTimer);
+    settle(++trip);
   });
 
   document.addEventListener("visibilitychange", () => {

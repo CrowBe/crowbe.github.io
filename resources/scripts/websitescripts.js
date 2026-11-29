@@ -81,6 +81,7 @@ fabTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
 const fabScrollDriven =
   window.CSS &&
   CSS.supports("animation-timeline: scroll()") &&
+  CSS.supports("animation-range: 0% 100%") &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!fabScrollDriven) {
   document.documentElement.classList.add("no-scroll-timeline");
@@ -101,7 +102,7 @@ if (!fabScrollDriven) {
 // guide-sprite.js does the flying and skips both under reduced motion.
 (() => {
   if (!("IntersectionObserver" in window)) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const firstTime = (key) => {
     try {
@@ -110,7 +111,10 @@ if (!fabScrollDriven) {
     } catch (e) {}
     return true;
   };
-  const visit = (detail) => document.dispatchEvent(new CustomEvent("guide-visit", { detail }));
+  const visit = (detail) => {
+    if (reduced.matches) return;
+    document.dispatchEvent(new CustomEvent("guide-visit", { detail }));
+  };
   const whenSeen = (target, options, run) => {
     if (!target) return;
     const observer = new IntersectionObserver((entries) => {
@@ -520,6 +524,7 @@ if (heroEl && heroMotionToggle) {
     new IntersectionObserver(
       (entries) => {
         visible = entries[0].isIntersecting;
+        hero.classList.toggle("is-offscreen", !visible);
         setRunning(shouldRun());
       },
       { threshold: 0.01 }

@@ -70,19 +70,27 @@
       border: 2px solid transparent;
       border-radius: 50%;
       background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--sheen) border-box;
-      background-size: 100% 100%, 300% 100%;
       color: var(--text);
       box-shadow: 0 12px 28px -12px rgba(6, 4, 20, 0.6);
       cursor: pointer;
+      translate: 0 0;
+      scale: 1;
+      transition: scale 140ms ease-out;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .ask-ben-fab { transition: transform 160ms ease; }
-      .ask-ben-fab:hover { transform: translateY(-2px); animation: sheen 3s ease-in-out infinite alternate; }
+      .ask-ben-fab { transition: translate 180ms cubic-bezier(0.22, 1, 0.36, 1), scale 140ms ease-out; }
+      .ask-ben-fab:is(:hover, :focus-visible) { translate: 0 -2px; }
     }
 
-    .ask-ben-fab:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+    .ask-ben-fab:active { scale: 0.95; }
+    .ask-ben-fab:focus-visible { outline: 2px solid var(--coral-text); outline-offset: 3px; }
     .ask-ben-fab svg { width: 36px; height: 36px; margin-top: -3px; }
+
+    @media (forced-colors: active) {
+      .ask-ben-fab { border-color: ButtonBorder; }
+      .ask-ben-fab:is(:hover, :focus-visible) { border-color: Highlight; }
+    }
 
     .ask-ben-tooltip {
       color-scheme: dark;

@@ -72,6 +72,7 @@ fabTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
 const fabScrollDriven =
   window.CSS &&
   CSS.supports("animation-timeline: scroll()") &&
+  CSS.supports("animation-range: 0% 100%") &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!fabScrollDriven) {
   document.documentElement.classList.add("no-scroll-timeline");

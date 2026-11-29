@@ -69,9 +69,10 @@
   --focus-ring: rgba(249, 95, 91, 0.45);
   /* crow plumage: the sheen light catches on hover, focus and the present */
   --sheen-1: #3044c9;
-  --sheen-2: #14837f;
+  --sheen-2: #0e7470;
   --sheen-3: #6a39c2;
   --crow: #141629;
+  --moon-opacity: 0;
 
   /* hero (CSS fallback gradient + scrim) */
   --hero-a: #f3f6fd;
@@ -138,6 +139,7 @@
     --sheen-2: #3fd0c9;
     --sheen-3: #a77aff;
     --crow: #05060f;
+    --moon-opacity: 0.9;
     --hero-a: var(--ink);
     --hero-b: var(--indigo);
     --scrim-base: var(--ink);
@@ -159,9 +161,10 @@
     --coral-text: #ba3535;
     --trail: #7f90cf;
     --sheen-1: #3044c9;
-    --sheen-2: #14837f;
+    --sheen-2: #0e7470;
     --sheen-3: #6a39c2;
     --crow: #141629;
+    --moon-opacity: 0;
     --hero-a: #f3f6fd;
     --hero-b: #c9d4f2;
     --scrim-base: #f3f6fd;
@@ -184,6 +187,7 @@
     --sheen-2: #3fd0c9;
     --sheen-3: #a77aff;
     --crow: #05060f;
+    --moon-opacity: 0.9;
     --hero-a: var(--ink);
     --hero-b: var(--indigo);
     --scrim-base: var(--ink);
@@ -205,37 +209,41 @@
     --coral-text: light-dark(#ba3535, var(--coral));
     --trail: light-dark(#7f90cf, #8696dc);
     --sheen-1: light-dark(#3044c9, #6d7cff);
-    --sheen-2: light-dark(#14837f, #3fd0c9);
+    --sheen-2: light-dark(#0e7470, #3fd0c9);
     --sheen-3: light-dark(#6a39c2, #a77aff);
     --crow: light-dark(#141629, #05060f);
     --hero-a: light-dark(#f3f6fd, var(--ink));
     --hero-b: light-dark(#c9d4f2, var(--indigo));
     --scrim-base: light-dark(#f3f6fd, var(--ink));
   }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    --moon-opacity: 0;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --moon-opacity: 0.9;
+  }
 }
 
-/* Iridescence: a gradient wider than its box, slid with background-position.
-   Each var() above stays a light-dark() token until it is used, so the
-   gradient resolves against whichever theme the element is in. */
+/* Iridescence: feature-detect oklch gradient interpolation so blue -> teal ->
+   violet stays vivid without muddy sRGB midpoints. Each var() above stays a
+   light-dark() token until used, resolving against the element's theme. */
+:root {
+  --in-oklch: ;
+}
+@supports (background: linear-gradient(in oklch, white, black)) {
+  :root {
+    --in-oklch: in oklch;
+  }
+}
 :root {
   --sheen: linear-gradient(
-    115deg,
+    115deg var(--in-oklch),
     var(--sheen-1),
-    var(--sheen-2) 20%,
-    var(--sheen-3) 40%,
-    var(--sheen-1) 60%,
-    var(--sheen-2) 80%,
+    var(--sheen-2) 50%,
     var(--sheen-3)
   );
   --ring: linear-gradient(var(--border), var(--border));
-  --crow-perch-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M62 20C58.5 17.4 54.6 14.6 50.6 13.2C48.4 8.2 41.6 7.4 38.2 12C35 16.2 31.2 19.4 26.2 24.2C20.2 30.2 13.2 38.4 3 50L8.2 53L17.4 46.6C22.4 49.6 30.4 50.4 35.4 47.4C43.2 43.4 49 36.4 50 27.4C50.4 24.4 51 22.6 52.2 21.8Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' d='M33.4 49L32.4 58M39.4 46.4L40.2 58M28.6 58.2H35.4M37 58.2H43.6'/%3E%3C/svg%3E");
-  --crow-fly-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 44'%3E%3Cpath d='M32 7.5C33.8 8 34.8 10 34.8 12.2L35.2 15C42 13.2 50 12 58 13L63 16L59 17.4L62 19.2L58 20.2L60.6 22.2L56 22.6C50 23 44 23.6 39.6 25.4L37.4 28.6L39.4 37.6C36.6 40.8 27.4 40.8 24.6 37.6L26.6 28.6L24.4 25.4C20 23.6 14 23 8 22.6L3.4 22.2L6 20.2L2 19.2L5 17.4L1 16L6 13C14 12 22 13.2 28.8 15L29.2 12.2C29.2 10 30.2 8 32 7.5Z'/%3E%3C/svg%3E");
-  --feather-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cmask id='v'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.1' d='M26.6 4.4C20 10 13 17.8 6.9 24.2M14.6 13.6L16.4 18.4M19.4 9.4L21.2 14M10.6 18.6L12 21.8'/%3E%3C/mask%3E%3Cpath mask='url(%23v)' d='M27.5 3C17 4.5 8.6 11.8 6.6 24.4C11.4 24 18.8 21.2 23.4 14.4C25.6 11 26.9 7.2 27.5 3Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' d='M7.4 23.4L4 29'/%3E%3C/svg%3E");
-}
-@keyframes sheen {
-  to {
-    background-position: 100% 50%;
-  }
+  --crow-perch-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M62 20C58.5 17.4 54.6 14.6 50.6 13.2C48.4 8.2 41.6 7.4 38.2 12C35 16.2 31.2 19.4 26.2 24.2C20.2 30.2 13.2 38.4 3 50L8.2 53L17.4 46.6C22.4 49.6 30.4 50.4 35.4 47.4C43.2 43.4 49 36.4 50 27.4C50.4 24.4 51 22.6 52.2 21.8Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' d='M33.4 49L32.4 58M39.4 46.4L40.2 58M28.6 58.2H35.4M37 58.2H43.6'/%3E%3C/svg%3E");
 }
 
 /* ── Cross-document view transitions ──────────────────────────────
@@ -369,7 +377,7 @@ a:hover {
   color: #fff;
 }
 :focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--coral-text);
   outline-offset: 3px;
 }
 
@@ -527,15 +535,9 @@ main:focus {
   .hero h1 em {
     color: transparent;
     background: var(--sheen);
-    background-size: 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     text-shadow: none;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero h1 em {
-    animation: sheen 9s ease-in-out infinite alternate;
   }
 }
 .hero h2 {
@@ -577,13 +579,13 @@ main:focus {
     opacity: 0;
   }
 }
-.hero.is-paused,
-.hero.is-paused :is(.prompt-caret, h1 em, .hero-flyer, .hero-flyer svg) {
+.hero:is(.is-paused, .is-offscreen),
+.hero:is(.is-paused, .is-offscreen) :is(.prompt-caret, .hero-flyer, .hero-flyer svg) {
   animation-play-state: paused;
 }
 
 /* The roost: a branch of crows along the bottom of the hero and a few
-   more crossing the sky. Silhouettes in --crow; one eye holds the glint. */
+   more crossing the upper sky. Silhouettes in --crow; one eye holds the glint. */
 .hero-roost {
   position: absolute;
   inset: 0;
@@ -598,21 +600,15 @@ main:focus {
   color: var(--crow);
 }
 .hero-moon {
-  display: none;
-}
-@supports (color: light-dark(white, black)) {
-  .hero-moon {
-    display: block;
-    position: absolute;
-    right: 15%;
-    top: 14%;
-    width: clamp(64px, 10vw, 124px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle at 38% 36%, light-dark(transparent, #fff), light-dark(transparent, #cdd5ff) 62%);
-    box-shadow: 0 0 70px 18px light-dark(transparent, rgba(205, 213, 255, 0.32));
-    opacity: 0.9;
-  }
+  position: absolute;
+  right: 15%;
+  top: 14%;
+  width: clamp(64px, 10vw, 124px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fff, #cdd5ff 62%);
+  box-shadow: 0 0 70px 18px rgba(205, 213, 255, 0.32);
+  opacity: var(--moon-opacity);
 }
 .hero-flyer {
   position: absolute;
@@ -626,52 +622,57 @@ main:focus {
   transform-origin: 50% 60%;
 }
 .hero-flyer.f1 {
-  top: 21%;
-  width: 44px;
+  top: 16%;
+  width: 40px;
   translate: 8vw 0;
+  opacity: 0.72;
 }
 .hero-flyer.f2 {
-  top: 31%;
-  width: 30px;
+  top: 22%;
+  width: 28px;
   translate: 74vw 0;
-  opacity: 0.75;
+  opacity: 0.58;
 }
 .hero-flyer.f3 {
-  top: 11%;
+  top: 10%;
   width: 22px;
   translate: 40vw 0;
-  opacity: 0.55;
+  opacity: 0.45;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-flyer {
-    translate: none !important;
     animation: crow-drift linear infinite;
   }
   .hero-flyer svg {
     animation: crow-flap 0.5s ease-in-out infinite alternate;
   }
   .hero-flyer.f1 {
-    animation-duration: 26s;
+    animation-duration: 28s;
     animation-delay: -4s;
   }
   .hero-flyer.f2 {
-    animation-duration: 34s;
+    animation-duration: 36s;
     animation-delay: -19s;
   }
   .hero-flyer.f3 {
-    animation-duration: 41s;
+    animation-duration: 44s;
     animation-delay: -30s;
   }
 }
 @keyframes crow-drift {
   from {
-    transform: translate(-80px, 20px);
+    translate: -80px 16px;
   }
   50% {
-    transform: translate(55vw, -14px);
+    translate: 55vw -10px;
   }
   to {
-    transform: translate(calc(100vw + 80px), 10px);
+    translate: calc(100vw + 80px) 8px;
+  }
+}
+@keyframes crow-flap {
+  to {
+    scale: 1 0.55;
   }
 }
 
@@ -790,21 +791,17 @@ nav {
 }
 .nav-brand::before {
   content: "";
+  flex: none;
   width: 1.65rem;
   aspect-ratio: 1;
   margin-top: -0.2rem;
   background: currentColor;
   -webkit-mask: var(--crow-perch-mask) center / contain no-repeat;
   mask: var(--crow-perch-mask) center / contain no-repeat;
+  forced-color-adjust: none;
 }
-.nav-brand:hover::before {
+.nav-brand:is(:hover, :focus-visible)::before {
   background: var(--sheen);
-  background-size: 300% 100%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .nav-brand:hover::before {
-    animation: sheen 2.4s ease-in-out infinite alternate;
-  }
 }
 
 .nav-toggle {
@@ -1053,7 +1050,6 @@ nav {
       inset-inline-end: calc(anchor(right) + 0.8rem);
       block-size: 2px;
       background: var(--sheen);
-      background-size: 300% 100%;
       border-radius: 2px;
       opacity: 0;
       pointer-events: none;
@@ -1095,26 +1091,6 @@ main > section:last-child {
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
-}
-.section-title::before {
-  content: "";
-  display: inline-block;
-  width: 0.72em;
-  height: 0.72em;
-  margin-right: 0.3em;
-  vertical-align: -0.02em;
-  background: var(--sheen);
-  background-size: 300% 100%;
-  -webkit-mask: var(--feather-mask) center / contain no-repeat;
-  mask: var(--feather-mask) center / contain no-repeat;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .section-title::before {
-    transition: background-position 1.2s ease;
-  }
-  section:hover > .wrap > .section-title::before {
-    background-position: 100% 50%;
-  }
 }
 .section-tagline {
   margin: -0.75rem 0 2.75rem;
@@ -1381,6 +1357,10 @@ main > section:last-child {
   pointer-events: none;
   color: var(--text);
   --eye: var(--coral);
+  opacity: 0;
+}
+.route-list.has-trail .route-crow {
+  opacity: 1;
 }
 .route-crow svg {
   display: block;
@@ -1393,7 +1373,7 @@ main > section:last-child {
   height: var(--crow-w);
   left: calc(var(--crow-x0) - var(--crow-w) * 0.567);
   top: calc(var(--crow-y0) - 9px - var(--crow-w) * 0.91);
-  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--coral) 40%, transparent));
+  filter: drop-shadow(0 0 12px color-mix(in oklab, var(--coral) 40%, transparent));
 }
 .route-crow-land {
   left: calc(var(--crow-x1) - var(--crow-w) * 0.567);
@@ -1423,7 +1403,7 @@ main > section:last-child {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (offset-path: path("M 0 0")) {
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) and (offset-path: path("M 0 0")) {
     .route-list {
       view-timeline: --route block;
     }
@@ -1533,37 +1513,27 @@ main > section:last-child {
 }
 .tech-category ul {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0.35rem 0 0;
+  margin: 0;
   padding: 0;
   color: var(--text-2);
 }
 .tech-category li {
-  padding: 0.3rem 0.8rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background:
-    linear-gradient(var(--bg), var(--bg)) padding-box,
-    var(--ring) border-box;
-  background-size: 100% 100%, 300% 100%;
-  font-family: var(--font-display);
-  font-size: var(--step--1);
-  font-weight: 500;
-  line-height: 1.4;
+  position: relative;
+  display: inline-block;
+  margin-right: 0.5em;
 }
-.tech-category li:hover {
-  --ring: var(--sheen);
-  color: var(--text);
+/* separators sit outside each item's box so an agent highlight wraps
+   just the technology, not its comma */
+.tech-category li:not(:last-child)::after {
+  content: ",";
+  content: "," / "";
+  position: absolute;
+  left: calc(100% + 1px);
 }
 @media (min-width: 760px) {
   .tech-category {
     grid-template-columns: 12rem 1fr;
-    align-items: start;
-  }
-  .tech-category h4 {
-    padding-top: 0.65rem;
+    align-items: baseline;
   }
 }
 
@@ -1573,35 +1543,12 @@ main > section:last-child {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: clamp(1.5rem, 4vh, 2.5rem);
+  gap: clamp(3.5rem, 8vh, 5.5rem);
 }
 .project-card {
   display: grid;
   gap: 1.5rem;
   align-items: start;
-  padding: clamp(0.75rem, 2.2vw, 1.25rem);
-  border: 1px solid transparent;
-  border-radius: calc(var(--radius) + 8px);
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--ring) border-box;
-  background-size: 100% 100%, 300% 100%;
-}
-.project-card:is(:hover, :focus-within) {
-  --ring: var(--sheen);
-  box-shadow: 0 22px 50px -30px color-mix(in srgb, var(--sheen-1) 75%, transparent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .project-card {
-    transition: translate 0.35s cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 0.35s;
-  }
-  .project-card:is(:hover, :focus-within) {
-    translate: 0 -3px;
-    animation: sheen 3s ease-in-out infinite alternate;
-  }
-}
-.project-body {
-  padding: 0 clamp(0.5rem, 1.5vw, 1rem) clamp(0.5rem, 1.5vw, 1rem);
 }
 .project-image-container {
   display: flex;
@@ -1609,9 +1556,25 @@ main > section:last-child {
   justify-content: center;
   aspect-ratio: 16 / 10;
   padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  background: var(--surface-2);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--ring) border-box;
   overflow: hidden;
+  translate: 0 0;
+}
+.project-card:is(:hover, :focus-within) .project-image-container {
+  --ring: var(--sheen);
+  box-shadow: 0 20px 44px -28px color-mix(in oklab, var(--sheen-1) 65%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-image-container {
+    transition: translate 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease-out;
+  }
+  .project-card:is(:hover, :focus-within) .project-image-container {
+    translate: 0 -2px;
+  }
 }
 .project-image-container img {
   display: block;
@@ -1634,18 +1597,15 @@ main > section:last-child {
   color: var(--text-2);
 }
 .project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
   margin: 0 0 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 500;
   color: var(--muted);
 }
-.project-tags span {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: var(--surface-2);
+.project-tags span:not(:last-child)::after {
+  content: ", ";
+  content: ", " / "";
 }
 .project-links {
   display: flex;
@@ -1658,7 +1618,7 @@ main > section:last-child {
   font-size: var(--step-0);
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
   text-underline-offset: 0.25em;
 }
 .project-links a:visited {
@@ -1676,16 +1636,14 @@ main > section:last-child {
 @media (min-width: 900px) {
   .project-card {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 3rem;
+    gap: 3.5rem;
     align-items: center;
-  }
-  .project-body {
-    padding: 0.5rem 1.5rem 0.5rem 0;
   }
 }
 
 /* ── Writing ── */
 .writing-card-link {
+  position: relative;
   display: block;
   height: 100%;
   padding: 4.75rem 1.4rem 1.5rem;
@@ -1694,16 +1652,17 @@ main > section:last-child {
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface);
+  translate: 0 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .writing-card-link {
-    transition: border-color 0.3s, translate 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
+    transition: border-color 200ms ease-out, translate 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 @media (hover: hover) {
   .writing-card-link:hover {
     translate: 0 -2px;
-    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    border-color: color-mix(in oklab, var(--accent) 50%, transparent);
   }
 }
 .writing-card-link:visited {
@@ -1780,8 +1739,10 @@ main > section:last-child {
   counter-increment: part;
   position: relative;
 }
-/* Outlined part numbers; the sheen fills them when the card is hovered. */
-.series-list .writing-card::before {
+/* Outlined part numbers inside the link so they lift with the card on hover
+   and never get occluded by its stacking context; the sheen fills them on
+   hover and focus. */
+.series-list .writing-card-link::before {
   content: counter(part, decimal-leading-zero);
   content: counter(part, decimal-leading-zero) / "";
   position: absolute;
@@ -1797,20 +1758,14 @@ main > section:last-child {
   -webkit-text-stroke: 1px var(--muted);
   pointer-events: none;
 }
-.series-list .writing-card:first-child::before {
+.series-list .writing-card:first-child .writing-card-link::before {
   -webkit-text-stroke-color: var(--coral-text);
 }
-.series-list .writing-card:has(.writing-card-link:is(:hover, :focus-visible))::before {
+.series-list .writing-card-link:is(:hover, :focus-visible)::before {
   -webkit-text-stroke-color: transparent;
   background: var(--sheen);
-  background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .series-list .writing-card:has(.writing-card-link:is(:hover, :focus-visible))::before {
-    animation: sheen 3s ease-in-out infinite alternate;
-  }
 }
 @media (min-width: 900px) {
   .series-list {
@@ -1874,7 +1829,7 @@ main > section:last-child {
 }
 @media (prefers-reduced-motion: no-preference) {
   .contact-email a {
-    transition: background-size 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), color 0.2s;
+    transition: background-size 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease-out;
   }
 }
 .contact-email a:is(:hover, :focus-visible) {
@@ -1913,15 +1868,19 @@ main > section:last-child {
     linear-gradient(var(--bg), var(--bg)) padding-box,
     var(--ring) border-box;
   color: var(--text);
-  transition: color 0.2s;
+  scale: 1;
+  transition: color 180ms ease-out, scale 140ms ease-out;
 }
 .icon-bar a svg {
   width: 18px;
   height: 18px;
 }
-.icon-bar a:hover {
+.icon-bar a:is(:hover, :focus-visible) {
   --ring: var(--sheen);
   color: var(--coral-text);
+}
+.icon-bar a:active {
+  scale: 0.95;
 }
 
 /* The mail icon's flap can open above the envelope, so let it draw
@@ -2003,38 +1962,39 @@ body > footer p {
   cursor: pointer;
   box-shadow: 0 8px 20px -10px rgba(6, 4, 20, 0.5);
   z-index: 40;
+  scale: 1;
+  transition: border-color 180ms ease-out, color 180ms ease-out, scale 140ms ease-out;
 }
 .fab-top svg {
-  width: 26px;
-  height: auto;
+  width: 18px;
+  height: 18px;
+  translate: 0 0;
 }
-.fab-top:hover {
-  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+.fab-top:is(:hover, :focus-visible) {
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+  color: var(--coral-text);
+}
+.fab-top:active {
+  scale: 0.95;
 }
 @media (prefers-reduced-motion: no-preference) {
   .fab-top svg {
-    transition: translate 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
+    transition: translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .fab-top:hover svg {
-    translate: 0 -4px;
-    animation: crow-flap 0.18s ease-in-out 4 alternate;
-  }
-}
-@keyframes crow-flap {
-  to {
-    scale: 1 0.55;
+  .fab-top:is(:hover, :focus-visible) svg {
+    translate: 0 -2px;
   }
 }
 
 html.no-scroll-timeline .fab-top {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s, visibility 0.2s;
+  transition: opacity 0.2s, visibility 0.2s, border-color 180ms ease-out, color 180ms ease-out, scale 140ms ease-out;
 }
 @media (prefers-reduced-motion: no-preference) {
   html.no-scroll-timeline .fab-top {
     translate: 0 16px;
-    transition: opacity 0.3s, visibility 0.3s, translate 0.3s;
+    transition: opacity 0.22s, visibility 0.22s, translate 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out, color 180ms ease-out, scale 140ms ease-out;
   }
 }
 html.no-scroll-timeline .fab-top.visible {
@@ -2043,7 +2003,7 @@ html.no-scroll-timeline .fab-top.visible {
   translate: 0 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll(root)) {
+  @supports (animation-timeline: scroll(root)) and (animation-range: 0% 100%) {
     .fab-top {
       animation: fab-in linear both;
       animation-timeline: scroll(root);
@@ -2082,21 +2042,18 @@ html.no-scroll-timeline .fab-top.visible {
 }
 
 .is-agent-focused {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--coral-text);
   outline-offset: 10px;
   border-radius: var(--radius);
 }
-.project-card.is-agent-focused {
+.project-card.is-agent-focused .project-image-container {
   --ring: var(--sheen);
-  outline: none;
-  border-radius: calc(var(--radius) + 8px);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--coral) 20%, transparent),
-    0 0 44px 4px color-mix(in srgb, var(--coral) 28%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--coral) 20%, transparent),
+    0 0 36px 4px color-mix(in oklab, var(--coral) 26%, transparent);
 }
 .tech-category li.is-agent-focused {
-  --ring: linear-gradient(var(--coral), var(--coral));
-  outline: none;
-  border-radius: 999px;
+  outline-offset: 2px;
+  border-radius: 4px;
   color: var(--coral-text);
 }
 .writing-card.is-agent-focused {
@@ -2116,11 +2073,8 @@ html.no-scroll-timeline .fab-top.visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .is-agent-focused:not([data-agent-focus="section"], .project-card) {
+  .is-agent-focused:not([data-agent-focus="section"]) {
     animation: agent-focus-pulse 1.4s cubic-bezier(0.2, 0, 0, 1) 2;
-  }
-  .project-card.is-agent-focused {
-    animation: sheen 3s ease-in-out infinite alternate;
   }
 }
 @keyframes agent-focus-pulse {
@@ -2171,8 +2125,50 @@ html.no-scroll-timeline .fab-top.visible {
   width: 46px;
   height: 46px;
   opacity: 0;
-  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--coral) 50%, transparent));
+  filter: drop-shadow(0 0 12px color-mix(in oklab, var(--coral) 50%, transparent));
 }
 .guide-crow-perch.is-perched {
   opacity: 1;
+}
+
+/* ── Forced Colors Mode (Windows High Contrast) ───────────────
+   Gradient text, gradient rings and masked backgrounds are stripped
+   by forced colors; restore system-color borders, underlines and text. */
+@media (forced-colors: active) {
+  .hero h1 em,
+  .series-list .writing-card-link::before,
+  .series-list .writing-card-link:is(:hover, :focus-visible)::before {
+    color: CanvasText;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-stroke: 0;
+  }
+  .nav-brand::before,
+  .nav-brand:is(:hover, :focus-visible)::before {
+    background: currentColor;
+    forced-color-adjust: none;
+  }
+  .nav-links::before {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .project-image-container,
+  .icon-bar a {
+    border-color: ButtonBorder;
+  }
+  .icon-bar a:is(:hover, :focus-visible) {
+    border-color: Highlight;
+  }
+  .contact-email a {
+    background: none;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  .is-agent-focused,
+  .project-card.is-agent-focused,
+  .tech-category li.is-agent-focused {
+    outline: 2px solid Highlight;
+  }
 }
