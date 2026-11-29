@@ -1,9 +1,11 @@
 /* ════════════════════════════════════════════════════════════════
-   Ben Crow — portfolio · "night route"
+   Ben Crow — portfolio · "night route", roost edition
    The page continues the hero shader: a real indigo night, a pale
-   periwinkle glow, and coral used only as the firefly glint (now,
-   focus, the agent). One bold element — the career route — and
-   everything else quiet.
+   periwinkle glow, and coral used only as the glint (now, focus,
+   the agent). Crow plumage is iridescent, so a blue-teal-violet
+   sheen shows only where light would catch it: hover, focus and
+   the present. One bold element — the career route, with a crow
+   that flies it as you scroll — and everything else quiet.
 
    Type: Familjen Grotesk for names and navigation, Literata for
    reading, Fira Code only for the hero prompt and code.
@@ -65,6 +67,12 @@
   --coral-text: #ba3535;
   --trail: #7f90cf;
   --focus-ring: rgba(249, 95, 91, 0.45);
+  /* crow plumage: the sheen light catches on hover, focus and the present */
+  --sheen-1: #3044c9;
+  --sheen-2: #0e7470;
+  --sheen-3: #6a39c2;
+  --crow: #141629;
+  --moon-opacity: 0;
 
   /* hero (CSS fallback gradient + scrim) */
   --hero-a: #f3f6fd;
@@ -127,6 +135,11 @@
     --accent-2: #a3a9c5;
     --coral-text: var(--coral);
     --trail: #8696dc;
+    --sheen-1: #6d7cff;
+    --sheen-2: #3fd0c9;
+    --sheen-3: #a77aff;
+    --crow: #05060f;
+    --moon-opacity: 0.9;
     --hero-a: var(--ink);
     --hero-b: var(--indigo);
     --scrim-base: var(--ink);
@@ -147,6 +160,11 @@
     --accent-2: #535977;
     --coral-text: #ba3535;
     --trail: #7f90cf;
+    --sheen-1: #3044c9;
+    --sheen-2: #0e7470;
+    --sheen-3: #6a39c2;
+    --crow: #141629;
+    --moon-opacity: 0;
     --hero-a: #f3f6fd;
     --hero-b: #c9d4f2;
     --scrim-base: #f3f6fd;
@@ -165,6 +183,11 @@
     --accent-2: #a3a9c5;
     --coral-text: var(--coral);
     --trail: #8696dc;
+    --sheen-1: #6d7cff;
+    --sheen-2: #3fd0c9;
+    --sheen-3: #a77aff;
+    --crow: #05060f;
+    --moon-opacity: 0.9;
     --hero-a: var(--ink);
     --hero-b: var(--indigo);
     --scrim-base: var(--ink);
@@ -185,10 +208,42 @@
     --accent-2: light-dark(#535977, #a3a9c5);
     --coral-text: light-dark(#ba3535, var(--coral));
     --trail: light-dark(#7f90cf, #8696dc);
+    --sheen-1: light-dark(#3044c9, #6d7cff);
+    --sheen-2: light-dark(#0e7470, #3fd0c9);
+    --sheen-3: light-dark(#6a39c2, #a77aff);
+    --crow: light-dark(#141629, #05060f);
     --hero-a: light-dark(#f3f6fd, var(--ink));
     --hero-b: light-dark(#c9d4f2, var(--indigo));
     --scrim-base: light-dark(#f3f6fd, var(--ink));
   }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    --moon-opacity: 0;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --moon-opacity: 0.9;
+  }
+}
+
+/* Iridescence: feature-detect oklch gradient interpolation so blue -> teal ->
+   violet stays vivid without muddy sRGB midpoints. Each var() above stays a
+   light-dark() token until used, resolving against the element's theme. */
+:root {
+  --in-oklch: ;
+}
+@supports (background: linear-gradient(in oklch, white, black)) {
+  :root {
+    --in-oklch: in oklch;
+  }
+}
+:root {
+  --sheen: linear-gradient(
+    115deg var(--in-oklch),
+    var(--sheen-1),
+    var(--sheen-2) 50%,
+    var(--sheen-3)
+  );
+  --ring: linear-gradient(var(--border), var(--border));
+  --crow-perch-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M62 20C58.5 17.4 54.6 14.6 50.6 13.2C48.4 8.2 41.6 7.4 38.2 12C35 16.2 31.2 19.4 26.2 24.2C20.2 30.2 13.2 38.4 3 50L8.2 53L17.4 46.6C22.4 49.6 30.4 50.4 35.4 47.4C43.2 43.4 49 36.4 50 27.4C50.4 24.4 51 22.6 52.2 21.8Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' d='M33.4 49L32.4 58M39.4 46.4L40.2 58M28.6 58.2H35.4M37 58.2H43.6'/%3E%3C/svg%3E");
 }
 
 /* ── Cross-document view transitions ──────────────────────────────
@@ -322,7 +377,7 @@ a:hover {
   color: #fff;
 }
 :focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--coral-text);
   outline-offset: 3px;
 }
 
@@ -476,6 +531,15 @@ main:focus {
   font-style: normal;
   color: var(--coral-text);
 }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h1 em {
+    color: transparent;
+    background: var(--sheen);
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: none;
+  }
+}
 .hero h2 {
   margin: 1.1rem 0 0;
   font-size: var(--step-2);
@@ -515,9 +579,101 @@ main:focus {
     opacity: 0;
   }
 }
-.hero.is-paused,
-.hero.is-paused .prompt-caret {
+.hero:is(.is-paused, .is-offscreen),
+.hero:is(.is-paused, .is-offscreen) :is(.prompt-caret, .hero-flyer, .hero-flyer svg) {
   animation-play-state: paused;
+}
+
+/* The roost: a branch of crows along the bottom of the hero and a few
+   more crossing the upper sky. Silhouettes in --crow; one eye holds the glint. */
+.hero-roost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-branch {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(120px, 18.5vw, 250px);
+  color: var(--crow);
+}
+.hero-moon {
+  position: absolute;
+  right: 15%;
+  top: 14%;
+  width: clamp(64px, 10vw, 124px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fff, #cdd5ff 62%);
+  box-shadow: 0 0 70px 18px rgba(205, 213, 255, 0.32);
+  opacity: var(--moon-opacity);
+}
+.hero-flyer {
+  position: absolute;
+  left: 0;
+  color: var(--crow);
+}
+.hero-flyer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 60%;
+}
+.hero-flyer.f1 {
+  top: 16%;
+  width: 40px;
+  translate: 8vw 0;
+  opacity: 0.72;
+}
+.hero-flyer.f2 {
+  top: 22%;
+  width: 28px;
+  translate: 74vw 0;
+  opacity: 0.58;
+}
+.hero-flyer.f3 {
+  top: 10%;
+  width: 22px;
+  translate: 40vw 0;
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-flyer {
+    animation: crow-drift linear infinite;
+  }
+  .hero-flyer svg {
+    animation: crow-flap 0.5s ease-in-out infinite alternate;
+  }
+  .hero-flyer.f1 {
+    animation-duration: 28s;
+    animation-delay: -4s;
+  }
+  .hero-flyer.f2 {
+    animation-duration: 36s;
+    animation-delay: -19s;
+  }
+  .hero-flyer.f3 {
+    animation-duration: 44s;
+    animation-delay: -30s;
+  }
+}
+@keyframes crow-drift {
+  from {
+    translate: -80px 16px;
+  }
+  50% {
+    translate: 55vw -10px;
+  }
+  to {
+    translate: calc(100vw + 80px) 8px;
+  }
+}
+@keyframes crow-flap {
+  to {
+    scale: 1 0.55;
+  }
 }
 
 .hero-motion-toggle {
@@ -620,6 +776,9 @@ nav {
 }
 
 .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.1rem;
@@ -630,8 +789,19 @@ nav {
 .nav-brand:visited {
   color: var(--text);
 }
-.nav-brand:hover {
-  color: var(--coral-text);
+.nav-brand::before {
+  content: "";
+  flex: none;
+  width: 1.65rem;
+  aspect-ratio: 1;
+  margin-top: -0.2rem;
+  background: currentColor;
+  -webkit-mask: var(--crow-perch-mask) center / contain no-repeat;
+  mask: var(--crow-perch-mask) center / contain no-repeat;
+  forced-color-adjust: none;
+}
+.nav-brand:is(:hover, :focus-visible)::before {
+  background: var(--sheen);
 }
 
 .nav-toggle {
@@ -878,7 +1048,8 @@ nav {
       inset-block-start: calc(anchor(bottom) - 4px);
       inset-inline-start: calc(anchor(left) + 0.8rem);
       inset-inline-end: calc(anchor(right) + 0.8rem);
-      border-block-end: 2px solid var(--coral);
+      block-size: 2px;
+      background: var(--sheen);
       border-radius: 2px;
       opacity: 0;
       pointer-events: none;
@@ -1007,6 +1178,9 @@ main > section:last-child {
 .route {
   margin-top: clamp(4rem, 9vh, 6rem);
 }
+.route .sub-title {
+  margin-bottom: 3.75rem; /* headroom for the crow perched on "now" */
+}
 
 .route-list {
   /* mobile: trail gutter on the left, everything else stacked */
@@ -1042,7 +1216,7 @@ main > section:last-child {
 }
 .route-line path {
   fill: none;
-  stroke: var(--trail);
+  stroke: url(#route-sheen) var(--trail);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 0.1 7.5;
@@ -1063,18 +1237,22 @@ main > section:last-child {
   padding-bottom: 0;
 }
 
-/* waypoint */
+/* waypoint: a small diamond */
 .route-stop::before {
   content: "";
   position: absolute;
-  left: calc(var(--trail-x) - 7px);
-  top: calc(var(--dot-y) - 7px);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+  left: calc(var(--trail-x) - 6px);
+  top: calc(var(--dot-y) - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  rotate: 45deg;
   background: var(--bg);
-  border: 2px solid var(--trail);
+  border: 2px solid var(--accent);
   z-index: 1;
+}
+.route-stop.is-turn::before {
+  background: var(--accent);
 }
 .route-stop.is-now::before {
   background: var(--coral);
@@ -1162,21 +1340,153 @@ main > section:last-child {
   }
 }
 
+/* ── The route crow ───────────────────────────────────────────
+   websitescripts.js adds the crow and hands it the trail: --crow-x0/y0
+   and --crow-x1/y1 are the first and last waypoints, and the flyer's
+   offset-path is the trail itself. Static, the crow perches on "now".
+   Where scroll timelines and motion paths exist, it takes off as "now"
+   crosses the middle of the screen, flies the trail as you scroll (the
+   trail drawing in behind it, one wingbeat per stretch of scroll) and
+   lands on the last stop. Scrolling back up flies it home. */
+.route-crow {
+  --crow-w: 40px;
+  --fly-w: 34px;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--text);
+  --eye: var(--coral);
+  opacity: 0;
+}
+.route-list.has-trail .route-crow {
+  opacity: 1;
+}
+.route-crow svg {
+  display: block;
+  overflow: visible;
+}
+.route-crow-perch,
+.route-crow-land {
+  position: absolute;
+  width: var(--crow-w);
+  height: var(--crow-w);
+  left: calc(var(--crow-x0) - var(--crow-w) * 0.567);
+  top: calc(var(--crow-y0) - 9px - var(--crow-w) * 0.91);
+  filter: drop-shadow(0 0 12px color-mix(in oklab, var(--coral) 40%, transparent));
+}
+.route-crow-land {
+  left: calc(var(--crow-x1) - var(--crow-w) * 0.567);
+  top: calc(var(--crow-y1) - 9px - var(--crow-w) * 0.91);
+}
+.route-crow-flyer,
+.route-crow-land {
+  display: none;
+}
+.route-crow-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--fly-w);
+  offset-anchor: 50% 50%;
+  offset-rotate: auto 90deg; /* the silhouette's head points up */
+}
+.route-crow-flyer svg {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 760px) {
+  .route-crow {
+    --crow-w: 46px;
+    --fly-w: 48px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) and (offset-path: path("M 0 0")) {
+    .route-list {
+      view-timeline: --route block;
+    }
+    .route-list.has-trail .route-line,
+    .route-crow > *,
+    .route-crow-flyer svg {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --route;
+      /* from "now" at mid-screen to the last stop at mid-screen */
+      animation-range: cover calc(50vh + var(--crow-y0, 0px)) cover calc(50vh + var(--crow-y1, 0px));
+    }
     .route-list.has-trail .route-line {
-      animation: trail-reveal linear both;
-      animation-timeline: view(block);
-      animation-range: entry 10% cover 60%;
+      animation-name: trail-follow;
+    }
+    .route-crow-perch {
+      animation-name: crow-take-off;
+    }
+    .route-crow-flyer {
+      display: block;
+      animation-name: crow-fly-route;
+    }
+    .route-crow-land {
+      display: block;
+      animation-name: crow-land;
+    }
+    .route-crow-flyer svg {
+      animation-name: crow-wingbeat;
+      animation-iteration-count: 26;
     }
   }
 }
-@keyframes trail-reveal {
+@keyframes trail-follow {
   from {
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 0 calc(100% - var(--crow-y0, 0px)) 0);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 calc(100% - var(--crow-y1, 100%)) 0);
+  }
+}
+@keyframes crow-take-off {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  4%,
+  100% {
+    opacity: 0;
+    translate: 6px -14px;
+  }
+}
+@keyframes crow-fly-route {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    scale: 0.6;
+  }
+  4%,
+  96% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes crow-land {
+  0%,
+  96% {
+    opacity: 0;
+    translate: -6px -14px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes crow-wingbeat {
+  50% {
+    scale: 0.58 1;
   }
 }
 
@@ -1246,9 +1556,25 @@ main > section:last-child {
   justify-content: center;
   aspect-ratio: 16 / 10;
   padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  background: var(--surface);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--ring) border-box;
   overflow: hidden;
+  translate: 0 0;
+}
+.project-card:is(:hover, :focus-within) .project-image-container {
+  --ring: var(--sheen);
+  box-shadow: 0 20px 44px -28px color-mix(in oklab, var(--sheen-1) 65%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-image-container {
+    transition: translate 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease-out;
+  }
+  .project-card:is(:hover, :focus-within) .project-image-container {
+    translate: 0 -2px;
+  }
 }
 .project-image-container img {
   display: block;
@@ -1292,7 +1618,7 @@ main > section:last-child {
   font-size: var(--step-0);
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
   text-underline-offset: 0.25em;
 }
 .project-links a:visited {
@@ -1301,6 +1627,10 @@ main > section:last-child {
 .project-links a:hover {
   color: var(--coral-text);
   text-decoration-color: currentColor;
+}
+.project-links a[target="_blank"]::after {
+  content: " ↗";
+  content: " ↗" / "";
 }
 
 @media (min-width: 900px) {
@@ -1313,17 +1643,33 @@ main > section:last-child {
 
 /* ── Writing ── */
 .writing-card-link {
+  position: relative;
   display: block;
   height: 100%;
+  padding: 4.75rem 1.4rem 1.5rem;
   color: inherit;
   text-decoration: none;
-  border-radius: 4px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .writing-card-link {
+    transition: border-color 200ms ease-out, translate 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (hover: hover) {
+  .writing-card-link:hover {
+    translate: 0 -2px;
+    border-color: color-mix(in oklab, var(--accent) 50%, transparent);
+  }
 }
 .writing-card-link:visited {
   color: inherit;
 }
 .writing-card-link:focus-visible {
-  outline-offset: 6px;
+  outline-offset: 4px;
 }
 .writing-card .card-header :is(h3, h4) {
   margin: 0 0 0.6rem;
@@ -1361,15 +1707,13 @@ main > section:last-child {
 
 /* Both writing sets are real three-part series, so they get numbers. */
 .writing-series {
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-  border-radius: calc(var(--radius) + 6px);
-  background: var(--surface);
+  padding: 0;
 }
 .writing-series + .writing-series {
-  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  margin-top: clamp(2.5rem, 6vh, 3.5rem);
 }
 .series-heading {
-  margin: 0 0 2rem;
+  margin: 0 0 1.25rem;
   font-size: var(--step-3);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1388,37 +1732,45 @@ main > section:last-child {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 2.25rem;
+  gap: 1rem;
   counter-reset: part;
 }
 .series-list .writing-card {
   counter-increment: part;
   position: relative;
-  padding-left: 3.25rem;
 }
-.series-list .writing-card::before {
-  content: counter(part);
-  content: counter(part) / "";
+/* Outlined part numbers inside the link so they lift with the card on hover
+   and never get occluded by its stacking context; the sheen fills them on
+   hover and focus. */
+.series-list .writing-card-link::before {
+  content: counter(part, decimal-leading-zero);
+  content: counter(part, decimal-leading-zero) / "";
   position: absolute;
-  left: 0;
-  top: -0.2rem;
+  left: 1.4rem;
+  top: 1.3rem;
   font-family: var(--font-display);
-  font-size: 2.6rem;
+  font-size: 2.75rem;
   font-weight: 700;
+  letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--accent);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--muted);
+  pointer-events: none;
 }
-.series-list .writing-card:first-child::before {
-  color: var(--coral-text);
+.series-list .writing-card:first-child .writing-card-link::before {
+  -webkit-text-stroke-color: var(--coral-text);
+}
+.series-list .writing-card-link:is(:hover, :focus-visible)::before {
+  -webkit-text-stroke-color: transparent;
+  background: var(--sheen);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 @media (min-width: 900px) {
   .series-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
-  }
-  .series-list .writing-card {
-    padding: 3.75rem 0 0;
+    gap: 1.25rem;
   }
 }
 
@@ -1468,17 +1820,26 @@ main > section:last-child {
   letter-spacing: -0.035em;
   line-height: 1.15;
   color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: var(--coral);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.18em;
+  text-decoration: none;
+  padding-bottom: 0.08em;
+  background:
+    var(--sheen) 0 100% / 0% 3px no-repeat,
+    linear-gradient(var(--coral), var(--coral)) 0 100% / 100% 3px no-repeat;
   overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-email a {
+    transition: background-size 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease-out;
+  }
+}
+.contact-email a:is(:hover, :focus-visible) {
+  background-size: 100% 3px, 100% 3px;
 }
 .contact-email a:visited {
   color: var(--text);
 }
 .contact-email a:hover {
-  color: var(--coral-text);
+  color: var(--text);
 }
 .contact-row {
   display: flex;
@@ -1502,21 +1863,28 @@ main > section:last-child {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--ring) border-box;
   color: var(--text);
-  transition: border-color 0.2s, color 0.2s;
+  scale: 1;
+  transition: color 180ms ease-out, scale 140ms ease-out;
 }
 .icon-bar a svg {
   width: 18px;
   height: 18px;
 }
-.icon-bar a:hover {
-  border-color: var(--coral);
+.icon-bar a:is(:hover, :focus-visible) {
+  --ring: var(--sheen);
   color: var(--coral-text);
+}
+.icon-bar a:active {
+  scale: 0.95;
 }
 
 /* The mail icon's flap can open above the envelope, so let it draw
-   outside the icon's box. When the guide firefly dives in (see
+   outside the icon's box. When the guide crow lands on it (see
    websitescripts.js) the flap flicks open, snaps shut and the icon
    glows once. */
 .icon-bar .mail svg {
@@ -1594,25 +1962,39 @@ body > footer p {
   cursor: pointer;
   box-shadow: 0 8px 20px -10px rgba(6, 4, 20, 0.5);
   z-index: 40;
+  scale: 1;
+  transition: border-color 180ms ease-out, color 180ms ease-out, scale 140ms ease-out;
 }
 .fab-top svg {
   width: 18px;
   height: 18px;
+  translate: 0 0;
 }
-.fab-top:hover {
-  border-color: var(--coral);
+.fab-top:is(:hover, :focus-visible) {
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
   color: var(--coral-text);
+}
+.fab-top:active {
+  scale: 0.95;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fab-top svg {
+    transition: translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fab-top:is(:hover, :focus-visible) svg {
+    translate: 0 -2px;
+  }
 }
 
 html.no-scroll-timeline .fab-top {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s, visibility 0.2s;
+  transition: opacity 0.2s, visibility 0.2s, border-color 180ms ease-out, color 180ms ease-out, scale 140ms ease-out;
 }
 @media (prefers-reduced-motion: no-preference) {
   html.no-scroll-timeline .fab-top {
     translate: 0 16px;
-    transition: opacity 0.3s, visibility 0.3s, translate 0.3s;
+    transition: opacity 0.22s, visibility 0.22s, translate 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out, color 180ms ease-out, scale 140ms ease-out;
   }
 }
 html.no-scroll-timeline .fab-top.visible {
@@ -1621,7 +2003,7 @@ html.no-scroll-timeline .fab-top.visible {
   translate: 0 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll(root)) {
+  @supports (animation-timeline: scroll(root)) and (animation-range: 0% 100%) {
     .fab-top {
       animation: fab-in linear both;
       animation-timeline: scroll(root);
@@ -1645,7 +2027,7 @@ html.no-scroll-timeline .fab-top.visible {
 /* ── Agent-driven focus: highlights + guide sprite ─────────────
    site-focus.js adds .is-agent-focused (+ data-agent-focus) to
    whatever the chat or an external agent is talking about; the
-   guide sprite (the firefly) flies to the same element. Both are
+   guide crow flies to the same element and perches on it. Both are
    decorative — the scroll and live region carry the meaning. */
 .agent-focus-live {
   position: absolute;
@@ -1660,14 +2042,23 @@ html.no-scroll-timeline .fab-top.visible {
 }
 
 .is-agent-focused {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--coral-text);
   outline-offset: 10px;
   border-radius: var(--radius);
+}
+.project-card.is-agent-focused .project-image-container {
+  --ring: var(--sheen);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--coral) 20%, transparent),
+    0 0 36px 4px color-mix(in oklab, var(--coral) 26%, transparent);
 }
 .tech-category li.is-agent-focused {
   outline-offset: 2px;
   border-radius: 4px;
   color: var(--coral-text);
+}
+.writing-card.is-agent-focused {
+  border-radius: 16px;
+  outline-offset: 4px;
 }
 .tech-category.is-agent-focused {
   outline-offset: 0;
@@ -1695,25 +2086,89 @@ html.no-scroll-timeline .fab-top.visible {
   }
 }
 
-/* The firefly's overlay: fixed, click-through, under the chat panel. */
-.guide-sprite-canvas {
+/* The guide crow's layer: fixed, click-through, under the chat panel.
+   guide-sprite.js moves the flyer along an offset-path and places the
+   perched crow; the coral eye and glow mark it as the agent's. */
+.guide-crow {
   position: fixed;
   inset: 0;
   z-index: 58;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  color: var(--text);
+  --eye: var(--coral);
 }
-.guide-sprite-canvas.is-flying {
+.guide-crow svg {
+  display: block;
+  overflow: visible;
+}
+.guide-crow-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  opacity: 0;
+  offset-anchor: 50% 50%;
+  offset-rotate: auto 90deg; /* the silhouette's head points up */
+}
+.guide-crow-flyer svg {
+  width: 100%;
+  height: auto;
+}
+.guide-crow.is-flying .guide-crow-flyer svg {
+  animation: crow-wingbeat 0.34s ease-in-out infinite;
+}
+.guide-crow-perch {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  opacity: 0;
+  filter: drop-shadow(0 0 12px color-mix(in oklab, var(--coral) 50%, transparent));
+}
+.guide-crow-perch.is-perched {
   opacity: 1;
 }
-.guide-sprite-canvas.is-parked {
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .guide-sprite-canvas {
-    display: none;
+
+/* ── Forced Colors Mode (Windows High Contrast) ───────────────
+   Gradient text, gradient rings and masked backgrounds are stripped
+   by forced colors; restore system-color borders, underlines and text. */
+@media (forced-colors: active) {
+  .hero h1 em,
+  .series-list .writing-card-link::before,
+  .series-list .writing-card-link:is(:hover, :focus-visible)::before {
+    color: CanvasText;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-stroke: 0;
+  }
+  .nav-brand::before,
+  .nav-brand:is(:hover, :focus-visible)::before {
+    background: currentColor;
+    forced-color-adjust: none;
+  }
+  .nav-links::before {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .project-image-container,
+  .icon-bar a {
+    border-color: ButtonBorder;
+  }
+  .icon-bar a:is(:hover, :focus-visible) {
+    border-color: Highlight;
+  }
+  .contact-email a {
+    background: none;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  .is-agent-focused,
+  .project-card.is-agent-focused,
+  .tech-category li.is-agent-focused {
+    outline: 2px solid Highlight;
   }
 }

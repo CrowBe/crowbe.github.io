@@ -81,6 +81,7 @@ fabTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
 const fabScrollDriven =
   window.CSS &&
   CSS.supports("animation-timeline: scroll()") &&
+  CSS.supports("animation-range: 0% 100%") &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!fabScrollDriven) {
   document.documentElement.classList.add("no-scroll-timeline");
@@ -91,17 +92,17 @@ if (!fabScrollDriven) {
   handleFabVisibility();
 }
 
-// ── Two small moments with the guide firefly ──
-// The firefly normally only flies when the chat or an agent points at
+// ── Two small moments with the guide crow ──
+// The crow normally only flies when the chat or an agent points at
 // something. It also makes two one-off visits per browsing session:
-//   1. the first time the projects come into view, it finds the first
-//      project's title (the one you can try live) and pops beside it;
-//   2. when someone reaches the bottom of the page, it spirals into the
+//   1. the first time the projects come into view, it perches on the
+//      first project (the one you can try live);
+//   2. when someone reaches the bottom of the page, it lands on the
 //      mail icon and the envelope seals.
 // guide-sprite.js does the flying and skips both under reduced motion.
 (() => {
   if (!("IntersectionObserver" in window)) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const firstTime = (key) => {
     try {
@@ -110,7 +111,10 @@ if (!fabScrollDriven) {
     } catch (e) {}
     return true;
   };
-  const visit = (detail) => document.dispatchEvent(new CustomEvent("guide-visit", { detail }));
+  const visit = (detail) => {
+    if (reduced.matches) return;
+    document.dispatchEvent(new CustomEvent("guide-visit", { detail }));
+  };
   const whenSeen = (target, options, run) => {
     if (!target) return;
     const observer = new IntersectionObserver((entries) => {
@@ -137,7 +141,6 @@ if (!fabScrollDriven) {
         visit({
           element: mail,
           anchor: mail,
-          dive: true,
           onArrive: () => {
             mail.classList.remove("is-sealed");
             void mail.offsetWidth; // restart the animation if it ran before
@@ -149,12 +152,16 @@ if (!fabScrollDriven) {
   });
 })();
 
-// ── Career route trail ──
+// ── Career route trail and its crow ──
 // Draws a wandering, dotted trail through each waypoint in the
 // "How I got here" list, like a walking track on a map. Each leg bulges
 // to alternate sides so the line meanders without ever leaving its
 // gutter. Decorative only: the list reads the same without it, and
 // CSS shows a straight dotted line until .has-trail is added.
+//
+// The same path is the route crow's flight line: CSS perches the crow on
+// the first waypoint and, where scroll timelines exist, flies it along
+// the trail as the page scrolls (index.css, "The route crow").
 (() => {
   const list = document.querySelector(".route-list");
   if (!list || !("ResizeObserver" in window)) return;
@@ -164,9 +171,26 @@ if (!fabScrollDriven) {
   svg.setAttribute("class", "route-line");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  const path = document.createElementNS(NS, "path");
-  svg.appendChild(path);
-  list.prepend(svg);
+  // The trail takes the plumage sheen, top to bottom.
+  svg.innerHTML =
+    '<defs><linearGradient id="route-sheen" gradientUnits="userSpaceOnUse" x1="0" x2="0">' +
+    ["--sheen-1", "--sheen-2", "--sheen-3", "--sheen-1"]
+      .map((token, i) => `<stop offset="${i / 3}" style="stop-color: var(${token})"/>`)
+      .join("") +
+    "</linearGradient></defs><path/>";
+  const gradient = svg.querySelector("linearGradient");
+  const path = svg.querySelector("path");
+
+  const SPRITE = "/resources/icons/crows.svg";
+  const crow = document.createElement("div");
+  crow.className = "route-crow";
+  crow.setAttribute("aria-hidden", "true");
+  crow.innerHTML =
+    `<svg class="route-crow-perch" viewBox="0 0 64 64"><use href="${SPRITE}#perch"/></svg>` +
+    `<div class="route-crow-flyer"><svg viewBox="0 0 64 44"><use href="${SPRITE}#fly"/></svg></div>` +
+    `<svg class="route-crow-land" viewBox="0 0 64 64"><use href="${SPRITE}#perch"/></svg>`;
+  const flyer = crow.querySelector(".route-crow-flyer");
+  list.prepend(svg, crow);
 
   // Fixed, hand-picked wobble so the trail looks walked, not generated.
   const WOBBLE = [1, 0.65, 1.2, 0.8, 1.05, 0.7];
@@ -202,6 +226,16 @@ if (!fabScrollDriven) {
         ` ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
     }
     path.setAttribute("d", d);
+
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    gradient.setAttribute("y1", first.y.toFixed(1));
+    gradient.setAttribute("y2", last.y.toFixed(1));
+    list.style.setProperty("--crow-x0", `${first.x.toFixed(1)}px`);
+    list.style.setProperty("--crow-y0", `${first.y.toFixed(1)}px`);
+    list.style.setProperty("--crow-x1", `${last.x.toFixed(1)}px`);
+    list.style.setProperty("--crow-y1", `${last.y.toFixed(1)}px`);
+    flyer.style.offsetPath = `path("${d}")`;
     list.classList.add("has-trail");
   };
 
@@ -490,6 +524,7 @@ if (heroEl && heroMotionToggle) {
     new IntersectionObserver(
       (entries) => {
         visible = entries[0].isIntersecting;
+        hero.classList.toggle("is-offscreen", !visible);
         setRunning(shouldRun());
       },
       { threshold: 0.01 }
