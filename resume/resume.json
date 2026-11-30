@@ -18,8 +18,8 @@
       },
       {
         "label": "Portfolio",
-        "url": "https://crowbe.github.io",
-        "text": "crowbe.github.io"
+        "url": "https://ben.smartlikeacrow.com",
+        "text": "ben.smartlikeacrow.com"
       }
     ]
   },
@@ -226,8 +226,8 @@
       "status": "Live",
       "stack": "On-device LLM, WebMCP, tool use",
       "link": {
-        "url": "https://crowbe.github.io",
-        "text": "crowbe.github.io"
+        "url": "https://ben.smartlikeacrow.com",
+        "text": "ben.smartlikeacrow.com"
       },
       "summary": "An on-device browser model answers questions about my work through explicit site functions, with the same capabilities exposed as WebMCP tools and connected to page-level interactions.",
       "image": "resources/images/portfolio-agent-demo.png",
@@ -237,8 +237,8 @@
   ],
   "writing": {
     "link": {
-      "url": "https://crowbe.github.io/writing/",
-      "text": "crowbe.github.io/writing"
+      "url": "https://ben.smartlikeacrow.com/writing/",
+      "text": "ben.smartlikeacrow.com/writing"
     },
     "note": "AI-drafted with Claude and ChatGPT; I direct, source and edit.",
     "series": [
@@ -249,15 +249,15 @@
         "parts": [
           {
             "title": "AI Is Getting Better Faster Than Organisations Are",
-            "url": "https://crowbe.github.io/writing/hr-next-sociotechnical-moment.html"
+            "url": "https://ben.smartlikeacrow.com/writing/hr-next-sociotechnical-moment.html"
           },
           {
             "title": "AI Agents Make Management More Important, Not Less",
-            "url": "https://crowbe.github.io/writing/when-agents-join-the-team-managers-matter-differently.html"
+            "url": "https://ben.smartlikeacrow.com/writing/when-agents-join-the-team-managers-matter-differently.html"
           },
           {
             "title": "Agents Get Better by Becoming More Human",
-            "url": "https://crowbe.github.io/writing/borrowed-patterns.html"
+            "url": "https://ben.smartlikeacrow.com/writing/borrowed-patterns.html"
           }
         ]
       },
@@ -268,15 +268,15 @@
         "parts": [
           {
             "title": "Personal Agents Make Experience More Important Than Content Acquisition",
-            "url": "https://crowbe.github.io/writing/agentic-content-apps.html"
+            "url": "https://ben.smartlikeacrow.com/writing/agentic-content-apps.html"
           },
           {
             "title": "The Hard Part of Letting Agents Gather Content",
-            "url": "https://crowbe.github.io/writing/why-agentic-content-apps-arent-everywhere.html"
+            "url": "https://ben.smartlikeacrow.com/writing/why-agentic-content-apps-arent-everywhere.html"
           },
           {
             "title": "Trustworthy Agentic Apps Need Device-First Architecture",
-            "url": "https://crowbe.github.io/writing/architecting-agentic-content-apps.html"
+            "url": "https://ben.smartlikeacrow.com/writing/architecting-agentic-content-apps.html"
           }
         ]
       }
