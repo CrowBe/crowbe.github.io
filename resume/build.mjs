@@ -128,6 +128,13 @@ const renderHtml = (r) => {
   return `<!doctype html>
 <html lang="en">
 <head>
+    <meta name="theme-color" content="#0B1020">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/resources/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/resources/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/resources/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/resources/icons/site.webmanifest">
 <meta charset="utf-8">
 <title>${esc(b.name)} — Resume</title>
 <meta name="author" content="${esc(b.name)}">

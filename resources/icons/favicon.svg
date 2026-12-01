@@ -1,20 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="BC — Ben Crow">
-  <defs>
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;display=swap");
-    </style>
-  </defs>
-  <!-- Dark navy rounded-square background -->
-  <rect width="100" height="100" rx="14" ry="14" fill="#0a2463"/>
-  <!-- BC monogram — Montserrat Bold, coral, matching nav brand -->
-  <text
-    x="50"
-    y="67"
-    text-anchor="middle"
-    font-family="Montserrat, 'Arial Black', Arial, sans-serif"
-    font-weight="700"
-    font-size="44"
-    letter-spacing="2"
-    fill="#fe5f55"
-  >BC</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Smart Like a Crow">
+  <rect width="512" height="512" rx="112" fill="#0B1020"/>
+  <g>
+    <path fill="#F7F5F0" d="M255 184C216 144 178 102 156 58C152 48 161 44 169 52L222 112L210 62C208 53 217 50 224 58L264 118L262 78C262 69 271 68 276 77C284 104 282 132 270 162C264 174 260 180 255 184Z"/>
+    <path fill="#F7F5F0" d="M374 162C358 176 350 202 334 230C310 270 272 294 224 316C210 323 202 332 196 346C184 378 174 408 164 436C162 442 155 443 151 436L136 400L112 446C107 453 100 450 100 442L106 394L76 418C70 422 64 415 70 407C106 366 144 326 182 284C146 280 108 270 68 250C58 245 60 236 71 235L134 230L54 198C44 193 46 184 58 184L134 190L54 148C46 142 50 133 62 136L142 156L78 106C70 98 76 89 88 94C156 122 214 162 256 202C282 178 304 144 330 126C348 114 370 114 392 122C422 126 448 138 466 154C456 156 446 156 434 157C412 159 390 161 374 162Z"/>
+    <circle cx="378" cy="136" r="9" fill="#FE5F55"/>
+  </g>
 </svg>
