@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Even if cheaper frontier models erase today's memory crutches, four barriers still keep personal agents trapped in chat loops: orchestration handoffs, lab incentives, verification boundaries and niche hardware.">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("color-scheme") || localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            document.querySelector('meta[name="color-scheme"]').content = stored;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Fira+Code:wght@400..600&display=swap">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/index.css">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/writing.css">
+    <meta name="theme-color" content="#0B1020">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/resources/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/resources/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/resources/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/resources/icons/site.webmanifest">
+    <title>What Still Keeps Us Trapped in the Chat Loop | Ben Crow</title>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/resources/*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <nav aria-label="Primary">
+        <div class="nav-surface">
+            <div class="nav-inner">
+                <a href="/" class="nav-brand">Ben Crow</a>
+                <button type="button" class="nav-toggle" popovertarget="nav-links" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                <div id="nav-links" class="nav-links" popover>
+                    <a href="/#about">About</a>
+                    <a href="/#projects">Projects</a>
+                    <a href="/#writing">Writing</a>
+                    <a href="/#contact">Contact</a>
+                    <button type="button" class="theme-toggle" aria-label="Change theme">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="contrast-bar"></div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-page" tabindex="-1">
+        <a href="/writing/" class="article-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Writing
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span class="article-series">Getting Away from the Chat Loop — Part 2 of 3</span>
+            </div>
+            <h1 style="view-transition-name: vt-title-chatloop2">What Still Keeps Us Trapped in the Chat Loop</h1>
+            <p class="article-lede">
+                A tiered, self-optimising personal agent stack is visible on paper. In practice, four stubborn barriers
+                explain why we are still babysitting single-model threads — and point to what has to unlock next.
+            </p>
+        </header>
+
+        <aside class="series-disclaimer">
+            <p>This is a three-part series — <em>Getting Away from the Chat Loop: Rethinking the personal agent stack</em>. Reading order:
+                <a href="/writing/self-optimising-harnesses.html">Part 1: Self-Optimising Harnesses Are Inevitable</a>
+                &rarr; <strong>Part 2: What Still Keeps Us Trapped in the Chat Loop</strong> (you are here)
+                &rarr; <a href="/writing/personal-agents-without-the-infra-headache.html">Part 3: Personal Agents Without Being Your Own Infrastructure Engineer</a>
+            </p>
+        </aside>
+
+        <article class="article-body">
+
+            <h2>First, Concede Half of the Bitter Lesson</h2>
+
+            <p>
+                Any argument for a multi-tier personal agent stack immediately runs into a fair objection inspired by Rich
+                Sutton's
+                <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener noreferrer">Bitter Lesson</a>:
+                aren't we just building baroque plumbing that next year's faster, cheaper frontier model will quietly wipe out?
+            </p>
+
+            <p>
+                Half of that criticism is completely right. A large portion of today's "agent engineering" exists only as
+                crutches for small, degrading context windows: bespoke memory hierarchies, lossy compaction heuristics,
+                fragile retrieval glue and hand-rolled summaries. If fast, Opus-level System 1 models gain genuinely
+                effective multi-million-token context windows — the direction models such as
+                <a href="https://subq.ai" target="_blank" rel="noopener noreferrer">SubQ Savant</a>
+                aim at with sparse attention and a nominal four-million-token window, assuming that depth actually holds up
+                under real-world workloads — a lot of memory-management machinery will become dead weight overnight.
+            </p>
+
+            <p>
+                Yet conceding the crutches leaves the load-bearing architecture intact. Even if frontier tokens get ten times
+                cheaper, centralised cloud APIs alone don't give you sub-second voice interaction, deterministic auditability,
+                device-session privacy, independence from vendor lock-in or personal adaptation over traces you never want to
+                hand to a model provider. In fact, cheaper frontier inference makes the downward-compilation loop from
+                <a href="/writing/self-optimising-harnesses.html">Part 1</a> easier to run.
+            </p>
+
+            <p>
+                The real reason we're still trapped supervising single-model chat loops isn't that the tiered vision is
+                obsolete. It's that four genuine barriers still sit in the way.
+            </p>
+
+            <figure class="article-figure">
+                <img src="/resources/images/chatloop-2-barriers.svg" alt="Diagram mapping four barriers between a single chat loop and a tiered personal stack: Orchestration, Lab Incentives, Verification and Hardware, with the four corresponding unlocks pushing up from below." width="800" height="350" loading="lazy" />
+                <figcaption>Better models will erase memory crutches, yet four structural walls still have to be solved.</figcaption>
+            </figure>
+
+            <h2>The Orchestration and Handoff Trilemma</h2>
+
+            <p>
+                The hardest unsolved architectural problem in personal agents is cleanly handing off work from a long-running
+                conversational and orchestration thread to scoped task threads — whether to read or to act — and then
+                managing the live back-and-forth between the user and those dispatched workers.
+            </p>
+
+            <p>
+                Right now, every option hits a wall:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Put a frontier model in the main loop</strong> and it feels fluid. It reads implicit intent,
+                    frames delegations naturally and handles messy follow-ups. Yet it is expensive, slow, token-hungry and
+                    reintroduces the long-thread bloat and compaction problem you were trying to escape.
+                </li>
+                <li>
+                    <strong>Replace it with typed System 1 extraction and decision models</strong> — the bet I've been
+                    testing in
+                    <a href="https://github.com/CrowBe/weave" target="_blank" rel="noopener noreferrer">Weave</a> — and the
+                    architecture stays cheap, legible and bounded. The honest truth is that I haven't yet found the tuning
+                    that makes it feel anywhere near as capable as having a frontier model sitting in the loop.
+                </li>
+                <li>
+                    <strong>Lean on a fast, four-million-token System 1 orchestrator</strong> and you may finally retire
+                    lossy compaction — yet massive context doesn't automatically remove orchestration overhead. Deciding what
+                    slice of a long thread a worker actually needs, mediating clarifications or approvals without playing
+                    telephone, and re-integrating results cleanly can still burn as many orchestration tokens as the task
+                    itself.
+                </li>
+            </ul>
+
+            <p>
+                What needs to unlock here isn't only a longer, cheaper System 1 context window, important as that is. It's
+                a much cleaner protocol for slicing context on dispatch and mediating live user-to-worker back-and-forth so
+                the orchestrator stays sharp without becoming a second tax on every task.
+            </p>
+
+            <h2>Frontier Lab Incentives Pull the Other Way</h2>
+
+            <p>
+                The second barrier isn't technical at all; it's structural. The loop that makes a personal tiered stack truly
+                compelling — a frontier-managed system that autonomously and losslessly compiles your routine workload downward
+                into deterministic code, routers and user-owned edge models — runs directly against the business model of pure
+                closed frontier labs.
+            </p>
+
+            <p>
+                Closed labs make money when their frontier model stays on the throne of the main loop, their hosted harness
+                holds your traces and every routine turn stays metered. They also don't ship competitive open-weight edge
+                siblings for you to compile downward into. You can see those incentives play out in ordinary product choices.
+                When Anthropic lowered Claude Code's default auto-compaction threshold to roughly 400k tokens on 1M-context
+                sessions, they almost certainly understood the cost-and-sharpness trade-off earlier — yet in a frontier race,
+                making a product feel maximally powerful outweighs making it cost-effective until usage pressure forces a
+                blunt throttle inside the single-model loop.
+            </p>
+
+            <p>
+                It is also why recurring community theories that closed frontier models subtly sandbag machine-learning or
+                training work are worth noticing even while remaining completely unproven. You don't have to treat those
+                claims as fact to see why they spread so easily: the underlying incentive clash is legible enough that people
+                find them immediately plausible.
+            </p>
+
+            <p>
+                That shifts the question to who <em>is</em> structurally aligned to build this loop. Google sits in an unusual
+                position: closed frontier models at the top, research like
+                <a href="https://github.com/google-research/harness2" target="_blank" rel="noopener noreferrer">Harness²</a>,
+                a first-class open-weight edge family in Gemma (with Gemma 4 already tunable today and future open releases
+                potentially pushing that frontier further), accessible fine-tuning compute and broad harness and browser
+                distribution. Because its business isn't solely per-token API margin, a frontier model orchestrating,
+                escalating and fine-tuning open-weight edge models inside one ecosystem actually strengthens its hand.
+            </p>
+
+            <p>
+                Even there, a tension remains: a seamless single-ecosystem loop could easily turn into a friendlier walled
+                garden unless the traces, adapters and capability pools stay genuinely portable. Open-weight frontier teachers
+                and user-owned gateways remain the insurance policy against that lock-in.
+            </p>
+
+            <h2>The Verification and Losslessness Boundary</h2>
+
+            <p>
+                One reason local-first execution rarely sticks in practice is that the human gets stuck acting as the router.
+                You point a coding tool at a small local model, watch it silently degrade or enter a tool-call death spiral,
+                get frustrated and switch everything back to the cloud.
+            </p>
+
+            <p>
+                Open-source projects such as
+                <a href="https://github.com/ashhart/TensorFold" target="_blank" rel="noopener noreferrer">TensorFold</a>
+                and
+                <a href="https://github.com/ashhart/Cortheon" target="_blank" rel="noopener noreferrer">Cortheon</a>
+                point toward a cleaner boundary: fast local serving wrapped in sandboxed execution verification, death-spiral
+                backtracking and speculative verify-or-escalate routing. When a local model passes mechanical checks, you pay
+                zero cloud calls; when it stalls or gets falsified, traffic escalates automatically and the rescue trace feeds
+                the tuning loop.
+            </p>
+
+            <p>
+                As Cortheon's own benchmarks honestly document, though, mechanical verification shines where executable or
+                formal invariants exist — code, compilers, tests, mathematics and typed schemas. Proving that a downward-compiled
+                skill, router or edge adapter is genuinely lossless on fuzzy, open-ended personal judgement is a much harder
+                problem. Extending contrastive probing beyond code without drifting into self-justifying evals is one of the
+                big unlocks still ahead.
+            </p>
+
+            <h2>The Hardware and Niche Hobbyist Wall</h2>
+
+            <p>
+                Finally, there is an uncomfortable adoption reality. Requiring users to own local or edge hardware immediately
+                narrows this architecture to a niche audience. Running local inference well today means thinking about unified
+                memory bandwidth, quantisation trade-offs, thermal envelopes and shifting cloud-versus-local economics — the
+                moving numbers I've been tracking in
+                <a href="https://localai.smartlikeacrow.com" target="_blank" rel="noopener noreferrer">LocalMaxxing</a>
+                (<a href="https://github.com/CrowBe/localmaxxing" target="_blank" rel="noopener noreferrer">GitHub</a>).
+            </p>
+
+            <p>
+                I'll happily admit I'm fairly niche for wanting local hardware and enjoying that tinkering. Most people do not
+                want a workstation under their desk, do not want to benchmark inference engines and will take a slightly worse
+                cloud default over managing their own infrastructure every single time.
+            </p>
+
+            <p>
+                If getting out of the chat loop requires every person to become their own infrastructure engineer, the whole
+                vision stays a hobbyist curiosity. <a href="/writing/personal-agents-without-the-infra-headache.html">Part 3</a>
+                looks at the shifts — from ambient hybrid routing and AI-native hardware to voice-first dynamic interfaces and
+                shared household stacks — that could make this genuinely usable for ordinary people.
+            </p>
+
+            <div class="article-closing">
+                Cheaper frontier models will erase today's memory hacks, not the orchestration, incentive and usability walls behind them.
+            </div>
+
+        </article>
+
+        <footer class="article-footer">
+            <p class="process-note">Note on process: every piece here is drafted with AI. I direct, source and edit for style, accuracy and cohesion — extending agentic patterns from code into writing.</p>
+            <p>Part 2 of a three-part series: Getting Away from the Chat Loop.</p>
+            <p>
+                <a href="/writing/self-optimising-harnesses.html">&larr; Part 1: Self-Optimising Harnesses Are Inevitable</a>
+                &nbsp;&nbsp;&nbsp;
+                <a href="/writing/personal-agents-without-the-infra-headache.html">Part 3: Personal Agents Without Being Your Own Infrastructure Engineer &rarr;</a>
+            </p>
+            <p><a href="/writing/">All writing</a></p>
+        </footer>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Benjamin Crow.</p>
+    </footer>
+
+    <button type="button" class="fab-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+    </button>
+
+    <script defer src="/resources/scripts/writingscripts.js"></script>
+    <script defer src="/resources/scripts/view-transitions.js"></script>
+</body>
+</html>

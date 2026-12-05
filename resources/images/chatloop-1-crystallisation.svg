@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-label="Downward compilation ladder from frontier exploration through Code Mode, recursive harnesses, structured traces, tabular System 1 models and edge adapters, gated by lossless checks">
+  <rect width="800" height="440" rx="12" fill="#17141d"/>
+
+  <!-- Header -->
+  <text x="400" y="30" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7fa3" letter-spacing="2">DOWNWARD COMPILATION IN A SELF-OPTIMISING HARNESS</text>
+
+  <!-- Tier 1: Frontier Exploration -->
+  <rect x="190" y="48" width="420" height="48" rx="8" fill="#1d1a2e" stroke="#5b4f96" stroke-width="1.5"/>
+  <text x="400" y="69" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#c3b8e8" letter-spacing="1">FRONTIER EXPLORATION (SYSTEM 2)</text>
+  <text x="400" y="86" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#8b82ad">Novel problems · Ambiguous judgement · Escalated failures</text>
+
+  <!-- Split arrows down -->
+  <line x1="295" y1="96" x2="220" y2="128" stroke="#6b7fa3" stroke-width="1.5"/>
+  <polygon points="215,122 214,133 225,129" fill="#6b7fa3"/>
+  <text x="206" y="114" text-anchor="end" font-family="'Courier New',monospace" font-size="9" fill="#6b7fa3">repeatable logic</text>
+
+  <line x1="505" y1="96" x2="580" y2="128" stroke="#6b7fa3" stroke-width="1.5"/>
+  <polygon points="575,129 586,133 585,122" fill="#6b7fa3"/>
+  <text x="594" y="114" text-anchor="start" font-family="'Courier New',monospace" font-size="9" fill="#6b7fa3">messy session traces</text>
+
+  <!-- Left Branch: Code & Harness Path -->
+  <rect x="44" y="134" width="332" height="54" rx="6" fill="#201c29" stroke="#3e3860" stroke-width="1.2"/>
+  <text x="210" y="154" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#9fb2d4" letter-spacing="1">EPHEMERAL SCRIPT (CODE MODE)</text>
+  <text x="210" y="172" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#7c859e">Session-bound deterministic script over typed APIs</text>
+
+  <line x1="210" y1="188" x2="210" y2="212" stroke="#6b7fa3" stroke-width="1.5"/>
+  <polygon points="204,209 210,220 216,209" fill="#6b7fa3"/>
+
+  <rect x="44" y="220" width="332" height="66" rx="6" fill="#1a1e2e" stroke="#3e5380" stroke-width="1.5"/>
+  <text x="210" y="241" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#8cb4f0" letter-spacing="1">PERSISTENT HARNESS &amp; CAPABILITIES</text>
+  <text x="210" y="259" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#7c96bd">Recursive skills &amp; prompts (Harness²)</text>
+  <text x="210" y="274" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#7c96bd">Contracted, tested deterministic tools</text>
+
+  <!-- Right Branch: Data & Model Tuning Path -->
+  <rect x="424" y="134" width="332" height="54" rx="6" fill="#1b2620" stroke="#3d6e4f" stroke-width="1.2"/>
+  <text x="590" y="154" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#82c99a" letter-spacing="1">NORMALISED STRUCTURED DATA</text>
+  <text x="590" y="172" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6ca380">Durable personal traces, schemas &amp; eval suites</text>
+
+  <!-- durable badge -->
+  <rect x="652" y="125" width="94" height="17" rx="8" fill="#1b3e26" stroke="#3d6e4f" stroke-width="0.6"/>
+  <text x="699" y="137" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#82c99a">durable asset</text>
+
+  <line x1="590" y1="188" x2="590" y2="212" stroke="#6b7fa3" stroke-width="1.5"/>
+  <polygon points="584,209 590,220 596,209" fill="#6b7fa3"/>
+
+  <rect x="424" y="220" width="332" height="66" rx="6" fill="#1a1e2e" stroke="#3e5380" stroke-width="1.5"/>
+  <text x="590" y="241" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#8cb4f0" letter-spacing="1">SPECIALISED MODEL LAYERS</text>
+  <text x="590" y="259" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#7c96bd">Tabular / task System 1 classifiers &amp; routers</text>
+  <text x="590" y="274" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#7c96bd">Recompilable edge &amp; harness LoRA adapters</text>
+
+  <!-- Converge into Lossless Admission Gate -->
+  <line x1="210" y1="286" x2="295" y2="314" stroke="#6b7fa3" stroke-width="1.5"/>
+  <polygon points="290,318 302,316 294,307" fill="#6b7fa3"/>
+  <line x1="590" y1="286" x2="505" y2="314" stroke="#6b7fa3" stroke-width="1.5"/>
+  <polygon points="506,307 498,316 510,318" fill="#6b7fa3"/>
+
+  <rect x="140" y="316" width="520" height="54" rx="8" fill="#2a1f24" stroke="#fe5f55" stroke-width="1.4"/>
+  <text x="400" y="337" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#ff8a82" letter-spacing="1.5">LOSSLESS ADMISSION &amp; POLICY GATE</text>
+  <text x="400" y="355" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#c79592">Non-regression evals · Explicit permissions · Provenance &amp; rollback</text>
+
+  <!-- Escalation feedback loop on right margin -->
+  <path d="M 660 343 L 774 343 L 774 72 L 620 72" fill="none" stroke="#fe5f55" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <polygon points="622,66 611,72 622,78" fill="#fe5f55"/>
+  <text x="766" y="208" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#fe5f55" transform="rotate(-90 766 208)">fail / uncertain → escalate</text>
+
+  <!-- Bottom note -->
+  <text x="400" y="399" text-anchor="middle" font-family="'Courier New',monospace" font-size="11" fill="#7abd7a">Passed paths become the fast, cheap default; failures route back upward.</text>
+  <text x="400" y="418" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6c6d85">Weights and scripts are recompilable artefacts. Traces, contracts and evals endure.</text>
+</svg>

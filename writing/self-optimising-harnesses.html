@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Supervising chat loops turns the human into the bottleneck. Code Mode and Harness² point to self-optimising harnesses that compile repeated reasoning downward into code, rules and model layers.">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("color-scheme") || localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            document.querySelector('meta[name="color-scheme"]').content = stored;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Fira+Code:wght@400..600&display=swap">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/index.css">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/writing.css">
+    <meta name="theme-color" content="#0B1020">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/resources/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/resources/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/resources/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/resources/icons/site.webmanifest">
+    <title>Self-Optimising Harnesses Are Inevitable | Ben Crow</title>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/resources/*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <nav aria-label="Primary">
+        <div class="nav-surface">
+            <div class="nav-inner">
+                <a href="/" class="nav-brand">Ben Crow</a>
+                <button type="button" class="nav-toggle" popovertarget="nav-links" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                <div id="nav-links" class="nav-links" popover>
+                    <a href="/#about">About</a>
+                    <a href="/#projects">Projects</a>
+                    <a href="/#writing">Writing</a>
+                    <a href="/#contact">Contact</a>
+                    <button type="button" class="theme-toggle" aria-label="Change theme">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="contrast-bar"></div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-page" tabindex="-1">
+        <a href="/writing/" class="article-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Writing
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span class="article-series">Getting Away from the Chat Loop — Part 1 of 3</span>
+            </div>
+            <h1 style="view-transition-name: vt-title-chatloop1">Self-Optimising Harnesses Are Inevitable</h1>
+            <p class="article-lede">
+                Rethinking the personal agent stack starts with admitting how exhausting today's chat loops have become.
+                Code Mode and Harness² point to what replaces static, hand-maintained harnesses next.
+            </p>
+        </header>
+
+        <aside class="series-disclaimer">
+            <p>This is a three-part series — <em>Getting Away from the Chat Loop: Rethinking the personal agent stack</em>. Reading order:
+                <strong>Part 1: Self-Optimising Harnesses Are Inevitable</strong> (you are here)
+                &rarr; <a href="/writing/what-keeps-us-in-the-chat-loop.html">Part 2: What Still Keeps Us Trapped in the Chat Loop</a>
+                &rarr; <a href="/writing/personal-agents-without-the-infra-headache.html">Part 3: Personal Agents Without Being Your Own Infrastructure Engineer</a>
+            </p>
+        </aside>
+
+        <article class="article-body">
+
+            <h2>The Human Becomes the Bottleneck</h2>
+
+            <p>
+                Spend a few months pushing hard to become an AI-accelerated developer and a strange feeling creeps in.
+                The models are fast. The tools are capable. You can have three or four threads running in parallel.
+                And yet by late afternoon your head is fried.
+            </p>
+
+            <p>
+                You become the bottleneck. You are constantly context-switching between chat threads, answering clarifying
+                questions, noticing when a session has drifted, patching markdown rule files so an agent stops repeating the
+                same mistake, and keeping one eye on usage limits. A lot of engineers working closely with coding agents
+                report the same mental pressure.
+            </p>
+
+            <p>
+                That matters far beyond software engineering. If motivated developers who are actively trying to make agentic
+                workflows succeed feel that level of friction, ordinary people will never adopt personal agents that feel
+                like this. Nobody wants a proactive assistant that constantly harasses them in a chat thread, loses the plot
+                halfway through a task or stops dead to ask for a credit refill.
+            </p>
+
+            <p>
+                Something structural has to change. Right now, a huge share of practical agent work goes into hand-authoring
+                static harnesses: rules files, skills, scripts, tool wrappers and review checks. Two recent developments —
+                <strong>Code Mode</strong> and Google Research's <strong>Harness²</strong> — look like separate engineering
+                tricks on the surface. Read them together and they point to a clear prediction: static, hand-maintained
+                harnesses are a transitional phase, and self-optimising harnesses are inevitable.
+            </p>
+
+            <h2>Code Mode Is Session-Bound Crystallisation</h2>
+
+            <p>
+                In standard tool use, a language model behaves like a slow, expensive state machine. It emits one JSON tool
+                call, waits for a payload, drags that payload back into its context window, decides the next call and repeats.
+                Every loop iteration burns tokens, adds latency and invites drift.
+            </p>
+
+            <p>
+                <a href="https://blog.cloudflare.com/code-mode/" target="_blank" rel="noopener noreferrer">Code Mode</a>
+                (also adopted as programmatic tool calling) flips that pattern. Instead of stepping through fifteen tool calls
+                one turn at a time, the model writes a short script against typed tool bindings, runs loops and filtering
+                inside a sandbox and brings only the distilled result back into context.
+            </p>
+
+            <p>
+                Viewed through a wider lens, Code Mode is a proof of concept for <strong>crystallisation</strong> — turning
+                repeated probabilistic reasoning into deterministic code. It proves that current models are already much better
+                at compiling a multi-step procedure into a small typed program than at simulating execution turn by turn inside
+                their own attention window.
+            </p>
+
+            <p>
+                Its catch is lifespan. Code Mode is strictly session-bound. The moment the task finishes, that compiled script
+                evaporates. Tomorrow, when a nearly identical problem shows up, the model pays frontier tokens to rediscover
+                and rewrite the same logic from scratch.
+            </p>
+
+            <h2>Harness² Crosses the Persistence Boundary</h2>
+
+            <p>
+                If Code Mode compiles work <em>within</em> a session, Google Research and Northwestern University's
+                <a href="https://github.com/google-research/harness2" target="_blank" rel="noopener noreferrer">Harness²</a>
+                is an early research signal showing what happens when that loop crosses <em>between</em> sessions.
+            </p>
+
+            <p>
+                Harness² leaves the underlying model weights completely frozen and treats the surrounding harness — system
+                prompts, guardrails, memory blocks, tool guidance, subagents, skills and custom scripts — as an editable
+                surface. On an unseen task, it runs a contrastive <em>Propose–Probe–Compose</em> cycle to refine its execution
+                harness without needing a ground-truth answer key. Above that, a second recursive layer extracts general
+                lessons from past edits to update the continual harness for future work.
+            </p>
+
+            <p>
+                Harness² is still a research framework rather than a finished consumer product, and it shouldn't be mistaken
+                for one. What makes it significant is the direction it confirms. Once a system can compile today's procedure
+                into code and recursively refine tomorrow's skills, prompts and scripts from observed behaviour, asking a
+                human to manually curate every harness file stops scaling. Our job shifts from writing every rule by hand to
+                governing the loop that writes and tests them.
+            </p>
+
+            <h2>From Code Composition to Model Layers</h2>
+
+            <p>
+                Harness² deliberately stops at frozen weights, yet the same downward-compilation pressure doesn't have to stop
+                at prompts and scripts. Not every recurring pattern collapses cleanly into rigid deterministic code. Plenty of
+                useful personal decisions sit in the middle: classifying an incoming request, estimating whether a small local
+                model will handle a task cleanly, ranking what deserves your attention or adapting to the quirks of a specific
+                coding harness.
+            </p>
+
+            <p>
+                This is where the extension from code composition to model tuning becomes mechanically plausible — and it does
+                not only mean fine-tuning smaller language models. Almost every conversation about "System 1" models assumes a
+                smaller, faster LLM. Yet emerging small-data machine learning models — tabular foundation models, lightweight
+                classifiers and personal rankers — are bringing structured ML down from enterprise "big data" scale to the
+                hundreds or thousands of rows a single person actually generates.
+            </p>
+
+            <p>
+                Historically, individuals couldn't use those models because real life doesn't arrive as a clean warehouse table.
+                LLMs remove that bottleneck. Put the pieces together and you get a cheap, fast mechanical pipeline:
+                <strong>messy interaction traces &rarr; LLM-normalised structured data &rarr; specialised model layers.</strong>
+                Normalised traces can feed a tabular System 1 model that classifies and routes work in milliseconds, or build
+                a personal recommendation algorithm on the fly around your own data rather than a platform's engagement metrics.
+                The same traces can feed repeatable LoRA or reinforcement-learning updates for small edge models tuned to a
+                specific harness or role.
+            </p>
+
+            <figure class="article-figure">
+                <img src="/resources/images/chatloop-1-crystallisation.svg" alt="Diagram showing frontier System 2 exploration branching into ephemeral Code Mode scripts that graduate into persistent Harness² rules and contracted tools, and messy traces normalised into durable structured data that feeds tabular System 1 classifiers and recompilable edge LoRA adapters, all passing through a lossless admission and policy gate with upward escalation on failure." width="800" height="440" loading="lazy" />
+                <figcaption>Downward compilation extends from ephemeral scripts to durable capabilities, tabular routers and recompilable edge adapters.</figcaption>
+            </figure>
+
+            <p>
+                I've been exploring fragments of this pipeline across a few small personal projects — capability
+                crystallisation in
+                <a href="https://github.com/CrowBe/weave" target="_blank" rel="noopener noreferrer">Weave</a>,
+                centralised tool and telemetry pooling in
+                <a href="https://github.com/CrowBe/AgentFabric" target="_blank" rel="noopener noreferrer">AgentFabric</a>,
+                and repeatable harness- and edge-tuning loops in
+                <a href="https://github.com/CrowBe/harness-adapters-pipeline" target="_blank" rel="noopener noreferrer">harness-adapters-pipeline</a>
+                and
+                <a href="https://github.com/CrowBe/edge-agent-lab" target="_blank" rel="noopener noreferrer">edge-agent-lab</a>.
+                None of those prove the end state on their own; they're early testbeds for seeing where the seams actually sit.
+            </p>
+
+            <p>
+                One immediate objection to personal model tuning is model churn: why tune an adapter for today's open-weight
+                model if a better base model lands six months later and makes your weights obsolete? The answer is to treat
+                weights and scripts as <strong>disposable build artefacts</strong>. Your durable personal asset isn't a LoRA
+                checkpoint. It's the normalised trace corpus, the evaluation suite and the capability contracts. When a stronger
+                base model arrives, a frontier-managed loop recompiles your edge layers from the durable source.
+            </p>
+
+            <h2>Self-Optimising Must Mean Lossless, Not Permissionless</h2>
+
+            <p>
+                "Self-optimising" can easily sound like reckless self-modifying software. If a harness rewrites its own
+                instructions, promotes scripts and updates routing models without hard boundaries, it will quietly drift,
+                game its own metrics or turn into an unreadable pile of prompt spaghetti.
+            </p>
+
+            <p>
+                Three constraints separate disciplined downward compilation from chaos:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Separate creation, admission and authority.</strong> An optimiser can propose a new script, skill,
+                    router or adapter, yet it must never silently mint new permissions or rewrite its own evaluation criteria
+                    to declare victory.
+                </li>
+                <li>
+                    <strong>Lossless promotion within verifiable bounds.</strong> "Lossless" doesn't mean mathematical
+                    perfection on subjective taste — that doesn't exist. It means a cheaper local or crystallised path only
+                    takes traffic when measured non-regression gates hold, paired with mechanical verification and automatic
+                    escalation upward when uncertainty or failure appears (a pattern already visible in open-source local
+                    stacks such as
+                    <a href="https://github.com/ashhart/TensorFold" target="_blank" rel="noopener noreferrer">TensorFold</a>
+                    and
+                    <a href="https://github.com/ashhart/Cortheon" target="_blank" rel="noopener noreferrer">Cortheon</a>).
+                </li>
+                <li>
+                    <strong>Defence against trace poisoning and loss of legibility.</strong> Once live traces feed tomorrow's
+                    harness or adapter, a prompt-injected email or malicious webpage stops being a one-off annoyance and risks
+                    compiling straight into your agent's reflexes. Provenance, quarantined untrusted inputs, inspectable diffs
+                    and fast rollback aren't optional polish — they're the price of entry.
+                </li>
+            </ul>
+
+            <p>
+                Viewed that way, self-optimising harnesses aren't sci-fi self-improving AI. They're software engineering
+                applying an old habit to a new medium: taking work a frontier model had to reason through once, turning the
+                repeatable parts into cheaper, faster, tested layers underneath, and freeing the human from babysitting every
+                turn of a chat loop.
+            </p>
+
+            <p>
+                If the direction is that clear, an obvious question follows: why are we still stuck supervising single-model
+                chat threads today — and won't cheaper frontier APIs simply render all this machinery unnecessary? That's
+                what <a href="/writing/what-keeps-us-in-the-chat-loop.html">Part 2</a> tackles next.
+            </p>
+
+            <div class="article-closing">
+                Code Mode compiles work for a session. Self-optimising harnesses compile what works into the stack itself.
+            </div>
+
+        </article>
+
+        <footer class="article-footer">
+            <p class="process-note">Note on process: every piece here is drafted with AI. I direct, source and edit for style, accuracy and cohesion — extending agentic patterns from code into writing.</p>
+            <p>Part 1 of a three-part series: Getting Away from the Chat Loop.</p>
+            <p>
+                <a href="/writing/what-keeps-us-in-the-chat-loop.html">Part 2: What Still Keeps Us Trapped in the Chat Loop &rarr;</a>
+            </p>
+            <p><a href="/writing/">All writing</a></p>
+        </footer>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Benjamin Crow.</p>
+    </footer>
+
+    <button type="button" class="fab-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+    </button>
+
+    <script defer src="/resources/scripts/writingscripts.js"></script>
+    <script defer src="/resources/scripts/view-transitions.js"></script>
+</body>
+</html>

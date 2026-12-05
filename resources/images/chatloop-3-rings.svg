@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img" aria-label="Three scaling zones for personal agents: single-user ambient stack on AI-native hardware, shared household stack with per-user adapters and roles, and external agent-to-agent negotiation across deterministic trust boundaries">
+  <rect width="800" height="380" rx="12" fill="#17141d"/>
+
+  <!-- Header -->
+  <text x="400" y="30" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7fa3" letter-spacing="2">FROM DIY INFRASTRUCTURE TO AMBIENT PERSONAL SYSTEMS</text>
+
+  <!-- Column 1: Single User Ambient -->
+  <rect x="28" y="54" width="232" height="214" rx="8" fill="#1d1a2e" stroke="#4e4380" stroke-width="1.4"/>
+  <text x="144" y="77" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#c3b8e8" letter-spacing="1">1. PERSONAL SURFACE</text>
+  <line x1="46" y1="87" x2="242" y2="87" stroke="#4e4380" stroke-width="0.6" stroke-dasharray="3,3"/>
+
+  <rect x="44" y="100" width="200" height="44" rx="5" fill="#25203a" stroke="#5b4f96" stroke-width="1"/>
+  <text x="144" y="119" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#d5ccf2">Voice + Dynamic UI</text>
+  <text x="144" y="135" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#9a90bd">cards over parallel threads</text>
+
+  <rect x="44" y="156" width="200" height="44" rx="5" fill="#25203a" stroke="#5b4f96" stroke-width="1"/>
+  <text x="144" y="175" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#d5ccf2">Ambient Hybrid Routing</text>
+  <text x="144" y="191" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#9a90bd">local edge + personal cloud</text>
+
+  <rect x="44" y="212" width="200" height="42" rx="5" fill="#201c29" stroke="#3a3a58" stroke-width="1"/>
+  <text x="144" y="230" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#9fb2d4">AI-Native Silicon &amp; OS</text>
+  <text x="144" y="245" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#6d7894">firmware-resident System 1</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="260" y1="161" x2="278" y2="161" stroke="#6b7fa3" stroke-width="1.5"/>
+  <polygon points="274,155 284,161 274,167" fill="#6b7fa3"/>
+
+  <!-- Column 2: Shared Household -->
+  <rect x="284" y="54" width="232" height="214" rx="8" fill="#1b2620" stroke="#3d6e4f" stroke-width="1.4"/>
+  <text x="400" y="77" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#82c99a" letter-spacing="1">2. SHARED HOUSEHOLD</text>
+  <line x1="302" y1="87" x2="498" y2="87" stroke="#3d6e4f" stroke-width="0.6" stroke-dasharray="3,3"/>
+
+  <rect x="300" y="100" width="94" height="50" rx="5" fill="#1d3325" stroke="#4c8a62" stroke-width="1"/>
+  <text x="347" y="120" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#a2deb6">User A</text>
+  <text x="347" y="136" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" fill="#6fa682">SWE adapter</text>
+
+  <rect x="406" y="100" width="94" height="50" rx="5" fill="#1d3325" stroke="#4c8a62" stroke-width="1"/>
+  <text x="453" y="120" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#a2deb6">User B</text>
+  <text x="453" y="136" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" fill="#6fa682">ML/DS adapter</text>
+
+  <rect x="300" y="162" width="200" height="42" rx="5" fill="#1a2c22" stroke="#3d6e4f" stroke-width="1"/>
+  <text x="400" y="180" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#82c99a">Scoped Roles &amp; Vaults</text>
+  <text x="400" y="195" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#6ca380">isolated secrets · shared home</text>
+
+  <rect x="300" y="214" width="200" height="40" rx="5" fill="#201c29" stroke="#3a3a58" stroke-width="1"/>
+  <text x="400" y="232" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#9fb2d4">One Shared Base Stack</text>
+  <text x="400" y="246" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#6d7894">shared silicon &amp; base weights</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="516" y1="161" x2="534" y2="161" stroke="#fe5f55" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="530,155 540,161 530,167" fill="#fe5f55"/>
+
+  <!-- Column 3: External Agent-to-Agent -->
+  <rect x="540" y="54" width="232" height="214" rx="8" fill="#2a1c20" stroke="#994242" stroke-width="1.4"/>
+  <text x="656" y="77" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#ff8a82" letter-spacing="1">3. EXTERNAL AGENTS</text>
+  <line x1="558" y1="87" x2="754" y2="87" stroke="#994242" stroke-width="0.6" stroke-dasharray="3,3"/>
+
+  <rect x="556" y="100" width="200" height="44" rx="5" fill="#332024" stroke="#b34d4d" stroke-width="1"/>
+  <text x="656" y="119" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#f0b0ab">Counterparty Agents</text>
+  <text x="656" y="135" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#c28580">marketplaces · scheduling</text>
+
+  <rect x="556" y="156" width="200" height="44" rx="5" fill="#332024" stroke="#b34d4d" stroke-width="1"/>
+  <text x="656" y="175" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#f0b0ab">Disclosure &amp; Injection</text>
+  <text x="656" y="191" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#c28580">untrusted inputs quarantined</text>
+
+  <rect x="556" y="212" width="200" height="42" rx="5" fill="#201c29" stroke="#fe5f55" stroke-width="1.2"/>
+  <text x="656" y="230" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#ff8a82">Deterministic Policy</text>
+  <text x="656" y="245" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#c79592">hard caps &amp; human sign-off</text>
+
+  <!-- Bottom spanning governance bar -->
+  <rect x="28" y="288" width="744" height="44" rx="8" fill="#1a1e2e" stroke="#2e3e63" stroke-width="1.2"/>
+  <text x="400" y="307" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#8cb4f0" letter-spacing="1.5">HUMAN GOVERNANCE WITHOUT MICRO-SUPERVISION</text>
+  <text x="400" y="323" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#7c96bd">Legible state · Inspectable routing · Explicit authority · Portable personal traces</text>
+
+  <!-- Caption -->
+  <text x="400" y="358" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#6c6d85">Infrastructure complexity sinks beneath the surface; boundaries and ownership stay visible.</text>
+</svg>

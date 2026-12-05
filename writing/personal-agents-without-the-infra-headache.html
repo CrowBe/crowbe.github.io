@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ambient hybrid routing, AI-native hardware, voice-first dynamic interfaces and household-scale sharing sketch a path from DIY agent setups to everyday personal systems.">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("color-scheme") || localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            document.querySelector('meta[name="color-scheme"]').content = stored;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Fira+Code:wght@400..600&display=swap">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/index.css">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/writing.css">
+    <meta name="theme-color" content="#0B1020">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/resources/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/resources/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/resources/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/resources/icons/site.webmanifest">
+    <title>Personal Agents Without Being Your Own Infrastructure Engineer | Ben Crow</title>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/resources/*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <nav aria-label="Primary">
+        <div class="nav-surface">
+            <div class="nav-inner">
+                <a href="/" class="nav-brand">Ben Crow</a>
+                <button type="button" class="nav-toggle" popovertarget="nav-links" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                <div id="nav-links" class="nav-links" popover>
+                    <a href="/#about">About</a>
+                    <a href="/#projects">Projects</a>
+                    <a href="/#writing">Writing</a>
+                    <a href="/#contact">Contact</a>
+                    <button type="button" class="theme-toggle" aria-label="Change theme">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="contrast-bar"></div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-page" tabindex="-1">
+        <a href="/writing/" class="article-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Writing
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span class="article-series">Getting Away from the Chat Loop — Part 3 of 3</span>
+            </div>
+            <h1 style="view-transition-name: vt-title-chatloop3">Personal Agents Without Being Your Own Infrastructure Engineer</h1>
+            <p class="article-lede">
+                Getting from constrained, niche DIY setups to flexible, cost-effective personal agents means letting
+                ambient infrastructure sink beneath the surface while rethinking interfaces, hardware and multi-user trust.
+            </p>
+        </header>
+
+        <aside class="series-disclaimer">
+            <p>This is a three-part series — <em>Getting Away from the Chat Loop: Rethinking the personal agent stack</em>. Reading order:
+                <a href="/writing/self-optimising-harnesses.html">Part 1: Self-Optimising Harnesses Are Inevitable</a>
+                &rarr; <a href="/writing/what-keeps-us-in-the-chat-loop.html">Part 2: What Still Keeps Us Trapped in the Chat Loop</a>
+                &rarr; <strong>Part 3: Personal Agents Without Being Your Own Infrastructure Engineer</strong> (you are here)
+            </p>
+        </aside>
+
+        <article class="article-body">
+
+            <h2>Back to the Consumer Bar</h2>
+
+            <p>
+                <a href="/writing/self-optimising-harnesses.html">Part 1</a> started with a simple test: if motivated
+                developers feel the cognitive strain of supervising chat loops, ordinary people will never adopt personal
+                agents that constantly interrupt them in a text box or halt mid-task for a credit refill.
+                <a href="/writing/what-keeps-us-in-the-chat-loop.html">Part 2</a> added a second test: ordinary people are
+                not going to buy local AI workstations or tune quantised models on a weekend either.
+            </p>
+
+            <p>
+                For tiered, self-optimising personal agents to escape the enthusiast niche, the experience has to become more
+                capable, more flexible and more cost-effective <em>while asking less</em> of the person using it. Four shifts
+                already showing early signs point to how that bridge could form.
+            </p>
+
+            <figure class="article-figure">
+                <img src="/resources/images/chatloop-3-rings.svg" alt="Diagram showing three scaling layers of personal agents: a personal voice and dynamic UI surface backed by ambient hybrid routing and AI-native hardware, a shared household stack with per-user adapters and scoped vaults on one base stack, and external agent-to-agent interactions bounded by deterministic policy and disclosure limits." width="800" height="380" loading="lazy" />
+                <figcaption>As ambient infrastructure handles the plumbing, the real design questions move to interfaces, household sharing and external trust boundaries.</figcaption>
+            </figure>
+
+            <h2>Ambient Edge Inference and Hybrid Auto-Routing</h2>
+
+            <p>
+                The most consumer-plausible path to edge inference isn't convincing millions of people to run local servers on
+                <code>localhost:8080</code>. It is an extension of hybrid auto-routing already appearing in mainstream tools.
+                GitHub Copilot Fusion's experimental local routing offers an early glimpse: on Windows, managed OS runtimes
+                like Windows ML can quietly absorb lightweight tasks while heavy reasoning stays in the cloud, with no manual
+                model switching required.
+            </p>
+
+            <p>
+                Notice why this is economically plausible where pure closed frontier labs stall. Operating-system vendors,
+                hardware makers and subscription platforms <em>do</em> have a margin and latency incentive to offload routine
+                inference onto idle user silicon. For the person using the laptop, local compute stops being a hobby and
+                becomes ambient infrastructure.
+            </p>
+
+            <p>
+                The other bridge is separating <strong>architectural ownership</strong> from physically owning desk silicon.
+                A lightweight personal control plane — the direction I've been poking at with
+                <a href="https://github.com/CrowBe/cloud-weave" target="_blank" rel="noopener noreferrer">cloud-weave</a> —
+                can hold your routing policy, normalised traces and personal specialist tier even when inference runs across
+                a mix of local devices and cheap single-tenant cloud compute. The fork that matters isn't laptop versus cloud;
+                it's whether ambient edge compute only protects a vendor's margins, or compounds into personal capabilities and
+                adapters that belong to you.
+            </p>
+
+            <h2>Hardware and Firmware Won't Stay Frozen</h2>
+
+            <p>
+                When local AI feels cramped and painful today, we're usually measuring AI-native workloads forced through
+                pre-AI computer architecture. Assuming personal computers have reached their final form — a general-purpose
+                CPU, a bolted-on GPU or NPU, a narrow memory bus, an SSD and a user-space inference daemon running on top of
+                a legacy OS — is almost certainly naive.
+            </p>
+
+            <p>
+                Local decode is bounded by memory bandwidth far more than raw floating-point throughput. Over the next several
+                hardware cycles, it is easy to imagine personal machines built around wider near-memory compute, native
+                low-bit and sparse-model datapaths, persistent state caches and instant adapter swapping. Just as interesting
+                is what happens at the firmware and OS layer. Minimalist experiments such as
+                <a href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener noreferrer">llm.asm</a> —
+                booting a quantised Qwen model straight on bare metal in roughly 24 kilobytes of assembly with no Linux kernel
+                or standard library — aren't practical consumer products, yet they hint at a future where a small System 1
+                model sits at the OS or firmware level itself: always warm, zero-copy and hardware-isolated alongside your keys.
+            </p>
+
+            <h2>Outgrowing the Text Thread</h2>
+
+            <p>
+                Half the mental exhaustion of supervising agents today is an interface mismatch. We are trying to multiplex
+                concurrent background tasks, clarifying questions, approvals and evolving state through a single linear scroll
+                of chat bubbles.
+            </p>
+
+            <p>
+                Early local coordinator tools such as
+                <a href="https://github.com/infinitary-labs/infinitary-apps" target="_blank" rel="noopener noreferrer">Infinitary</a>
+                and
+                <a href="https://github.com/kunchenguid/firstmate" target="_blank" rel="noopener noreferrer">First Mate</a>
+                point in a much healthier direction: a single primary coordinator dispatching background workers and surfacing
+                results through dynamic UI cards, with voice treated as a first-class way to talk to the system. They are
+                unlikely to be the final form of agent interfaces, yet they expose how primitive text-box chat threads still
+                look.
+            </p>
+
+            <p>
+                Making voice first-class also feeds directly back into the stack beneath it. Text chat hides slow inference;
+                you send a message and tab away. Voice breaks immediately if every turn waits several seconds on a frontier
+                reasoning round-trip. Sub-second edge and System 1 models stop looking like a cost optimisation and become a
+                basic usability requirement.
+            </p>
+
+            <h2>Scaling Past One Person: Households and External Agents</h2>
+
+            <p>
+                Real life isn't single-player, and expanding personal agents beyond one enthusiast immediately reveals two
+                very different multi-user zones.
+            </p>
+
+            <p>
+                The first is <strong>trusted shared infrastructure</strong>. Both my wife and I work in related technical
+                fields — machine learning and data science for her, software engineering for me. We want the same kind of
+                personal agent stack running without doubling up hardware, gateways and maintenance. That pushes a personal
+                capability layer like
+                <a href="https://github.com/CrowBe/AgentFabric" target="_blank" rel="noopener noreferrer">AgentFabric</a>
+                beyond a single operator into explicit roles, scoped credentials and isolated trace stores: shared base
+                silicon, shared base models and a shared household namespace for home admin, paired with hot-swapped per-user
+                LoRA adapters and separate tabular personalisation models so my work traces never pollute hers. Sharing a base
+                stack across a household also cuts the per-person hardware and setup burden dramatically.
+            </p>
+
+            <p>
+                The second zone is <strong>reaching other people through their agents</strong> — crossing an untrusted or
+                semi-trusted boundary. Emerging examples like second-hand marketplace agents negotiating price and pickup on
+                buyers' and sellers' behalf make the problem concrete. Here you aren't sharing a gateway; you're facing an
+                adversarial boundary. Your agent needs to know your walk-away price without leaking it, resist prompt
+                injection (and keep untrusted counterparty messages out of the trace pipeline that optimises your own stack),
+                navigate tier asymmetry if the other side escalates to a stronger negotiator, and sit inside hard
+                deterministic commitment gates so it can never share your address or agree to payment without explicit human
+                sign-off.
+            </p>
+
+            <h2>In Charge Without Being the Bottleneck</h2>
+
+            <p>
+                There is one last tension worth keeping in view even if all of the plumbing works. When a self-optimising
+                personal stack compiles your routines into reflexes, routes your work silently and builds its own personal
+                recommendation models from your traces, convenience can quietly harden into an echo chamber of your past
+                habits — or hide consequential decisions behind smooth automation.
+            </p>
+
+            <p>
+                The point of getting away from the chat loop isn't to hand over judgement and hope for the best. It's to move
+                humans out of frantic turn-by-turn micro-supervision and into calm, legible governance: clear boundaries,
+                inspectable state, explicit approval where stakes are real, and ambient systems underneath that absorb the
+                repetition without demanding your attention every thirty seconds.
+            </p>
+
+            <div class="article-closing">
+                The chat box was a useful starting line. Personal agents only get good when the loop gets quiet enough to live with.
+            </div>
+
+        </article>
+
+        <footer class="article-footer">
+            <p class="process-note">Note on process: every piece here is drafted with AI. I direct, source and edit for style, accuracy and cohesion — extending agentic patterns from code into writing.</p>
+            <p>Part 3 of a three-part series: Getting Away from the Chat Loop.</p>
+            <p>
+                <a href="/writing/what-keeps-us-in-the-chat-loop.html">&larr; Part 2: What Still Keeps Us Trapped in the Chat Loop</a>
+            </p>
+            <p><a href="/writing/">All writing</a></p>
+        </footer>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Benjamin Crow.</p>
+    </footer>
+
+    <button type="button" class="fab-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+    </button>
+
+    <script defer src="/resources/scripts/writingscripts.js"></script>
+    <script defer src="/resources/scripts/view-transitions.js"></script>
+</body>
+</html>
