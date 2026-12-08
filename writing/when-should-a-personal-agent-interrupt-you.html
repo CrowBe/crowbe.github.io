@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The cost of a user's attention changes from moment to moment. Treating attention as a first-class design variable alongside compute and autonomy shows what living with a personal agent could feel like.">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("color-scheme") || localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            document.querySelector('meta[name="color-scheme"]').content = stored;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Fira+Code:wght@400..600&display=swap">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/index.css">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/writing.css">
+    <meta name="theme-color" content="#0B1020">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/resources/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/resources/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/resources/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/resources/icons/site.webmanifest">
+    <title>When Should a Personal Agent Interrupt You? | Ben Crow</title>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/resources/*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <nav aria-label="Primary">
+        <div class="nav-surface">
+            <div class="nav-inner">
+                <a href="/" class="nav-brand">Ben Crow</a>
+                <button type="button" class="nav-toggle" popovertarget="nav-links" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                <div id="nav-links" class="nav-links" popover>
+                    <a href="/#about">About</a>
+                    <a href="/#projects">Projects</a>
+                    <a href="/#writing">Writing</a>
+                    <a href="/#contact">Contact</a>
+                    <button type="button" class="theme-toggle" aria-label="Change theme">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="contrast-bar"></div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-page" tabindex="-1">
+        <a href="/writing/" class="article-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Writing
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span class="article-series">Getting Away from the Chat Loop — Part 4 of 4</span>
+            </div>
+            <h1 style="view-transition-name: vt-title-chatloop4">When Should a Personal Agent Interrupt You?</h1>
+            <p class="article-lede">
+                I'd happily answer a question five seconds after delegating a task that I'd find genuinely frustrating
+                twenty minutes later. The cost of getting a user's attention belongs in the design of the agent harness.
+            </p>
+        </header>
+
+        <aside class="series-disclaimer">
+            <p>This is a four-part series — <em>Getting Away from the Chat Loop: Rethinking the personal agent stack</em>. Reading order:
+                <a href="/writing/self-optimising-harnesses.html">Part 1: Self-Optimising Harnesses Are Inevitable</a>
+                &rarr; <a href="/writing/what-keeps-us-in-the-chat-loop.html">Part 2: What Still Keeps Us Trapped in the Chat Loop</a>
+                &rarr; <a href="/writing/personal-agents-without-the-infra-headache.html">Part 3: Personal Agents Without Being Your Own Infrastructure Engineer</a>
+                &rarr; <strong>Part 4: When Should a Personal Agent Interrupt You?</strong> (you are here)
+            </p>
+        </aside>
+
+        <article class="article-body">
+
+            <h2>The Same Question Twice</h2>
+
+            <p>
+                Suppose I ask my personal agent to compare sandbox providers for
+                <a href="https://github.com/CrowBe/weave" target="_blank" rel="noopener noreferrer">Weave</a>.
+                Five seconds later, while I'm still looking at the thread, it asks: <em>"Which repo? The original Weave
+                repo or the cloud MVP?"</em> Easy. I tap the original and keep talking.
+            </p>
+
+            <p>
+                Now replay that exact same question twenty minutes later, halfway through reviewing a pull request.
+                Suddenly I have to reload what I asked, remember why the repository mattered to the comparison and wonder
+                how much work has already gone down the wrong path. The model's uncertainty is identical in both moments.
+                The cost of resolving it has changed completely.
+            </p>
+
+            <p>
+                <a href="/writing/self-optimising-harnesses.html">Part 1</a> started with the cognitive strain of
+                supervising chat loops. <a href="/writing/what-keeps-us-in-the-chat-loop.html">Part 2</a> named the
+                handoff and verification walls that keep us trapped there.
+                <a href="/writing/personal-agents-without-the-infra-headache.html">Part 3</a> looked at how the
+                underlying infrastructure can sink out of sight. Even if all of that plumbing works, one practical question
+                decides whether a personal agent is actually pleasant to live with: how much attention does it demand to
+                manage?
+            </p>
+
+            <h2>I'd Quite Like to Keep the Chat</h2>
+
+            <p>
+                Getting away from the chat loop does not mean giving up conversation. I'm quite happy talking to an agent
+                throughout the day across voice, text and small interactive controls. What breaks down is a
+                <em>synchronous blocking loop</em>, where stepping away from the chat halts the work or forces me to
+                babysit every turn.
+            </p>
+
+            <p>
+                The design pattern I've been sketching in Weave splits live conversation from parallel reasoning and
+                execution. Walk one message around the loop: the interaction thread stays immediately responsive — it can
+                acknowledge the request right away without waiting on slow reasoning. Every user message also lands in an
+                <strong>outbox</strong>. A fast interpretation pass classifies intent, links related work and either asks
+                a quick clarifying question or dispatches parallel action threads directly.
+            </p>
+
+            <p>
+                Beside those workers sits one persistent <strong>orchestrator</strong> per user. It watches the full loop,
+                combines evidence against the latest objective, checks for pending steering before publishing anything
+                (the exact kind of race condition documented in
+                <a href="https://github.com/infinitary-labs/infinitary-apps/blob/c9229d1e0a6e202b149d770233681644d402ceb4/src/core/prompts/contract-revisions/unread-steer-filing-refusal.md" target="_blank" rel="noopener noreferrer">Infinitary's unread-steering contract</a>)
+                and keeps a <strong>live inbox</strong> current. Workers return evidence to the orchestrator rather than
+                talking over each other in your chat scroll.
+            </p>
+
+            <figure class="article-figure">
+                <img src="/resources/images/chatloop-4-architecture.svg" alt="Diagram showing one live interaction thread above an outbox and live inbox, with fast interpretation dispatching parallel action threads for pricing, repo checks and benchmarks while a persistent per-user orchestrator watches the loop, checks pending steering and updates the inbox over shared durable events." width="800" height="430" loading="lazy" />
+                <figcaption>One responsive conversation on top; parallel interpretation, execution and supervision underneath.</figcaption>
+            </figure>
+
+            <h2>Three Decisions We Can Make Independently</h2>
+
+            <p>
+                Most agent harnesses quietly bundle compute, user attention and autonomy into a single slider: "hard task"
+                means big model, more back-and-forth and looser guardrails. Separating those three axes makes the design
+                space much clearer:
+            </p>
+
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="axes-table-caption">
+                <table class="comparison-table">
+                    <caption id="axes-table-caption" class="visually-hidden">Three independent harness decisions: computational effort, user attention and execution autonomy</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Tier</th>
+                            <th scope="col">Computational effort</th>
+                            <th scope="col">User attention</th>
+                            <th scope="col">Execution autonomy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Lowest</th>
+                            <td data-label="Computational effort">Deterministic code</td>
+                            <td data-label="User attention">Invisible</td>
+                            <td data-label="Execution autonomy">Prescribed action</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Light</th>
+                            <td data-label="Computational effort">Fast structured inference</td>
+                            <td data-label="User attention">Ambient indication</td>
+                            <td data-label="Execution autonomy">Bounded choice</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Medium</th>
+                            <td data-label="Computational effort">Generative inference</td>
+                            <td data-label="User attention">Inspectable interpretation</td>
+                            <td data-label="Execution autonomy">Flexible execution</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Highest</th>
+                            <td class="highlight" data-label="Computational effort">Extended reasoning</td>
+                            <td class="highlight" data-label="User attention">Active clarification</td>
+                            <td class="highlight" data-label="Execution autonomy">Delegated planning</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Read down each column independently. A tangled research question might deserve extended reasoning and
+                <em>zero</em> interruption. Publishing a one-line change to a public repo might take deterministic code
+                and still require an explicit human sign-off.
+            </p>
+
+            <p>
+                This extends <a href="/writing/self-optimising-harnesses.html">Part 1's</a> downward-compilation idea in a
+                useful direction. Moving repeated reasoning into cheaper code and routers matters — yet sometimes I'd
+                deliberately spend <em>more</em> on inference to buy back a context switch.
+            </p>
+
+            <h2>Inspectable Dispatches and In-Flight Corrections</h2>
+
+            <p>
+                Start with an ordinary chronological conversation. As my message is classified, a small ambient annotation
+                appears underneath it: <em>"Comparing providers · Cloud MVP."</em> I spot the wrong assumption straight
+                away.
+            </p>
+
+            <p>
+                Tapping that annotation opens the dispatch packet: the inferred objective, selected sources, assumptions
+                and which action threads received the work. I can edit one field directly, or just send a plain follow-up:
+                <em>"Use the original Weave repo."</em> The conversation stays unblocked while the harness links my
+                correction to the existing objective and creates a new revision.
+            </p>
+
+            <p>
+                Crucially, a revision doesn't mean throwing everything away. Work splits by relevance: provider pricing
+                research stays intact, while the integration check redirects to the original repository. Before anything
+                reaches me, the orchestrator checks evidence against the latest revision and replaces or withdraws any
+                stale update already sitting in the inbox, keeping the earlier interpretation inspectable in history.
+            </p>
+
+            <p>
+                There is a harder truth to acknowledge here, though: most people will rarely open a dispatch packet. An
+                inspectable mistake can still become a silent failure if nobody looks. Transparency is necessary, yet the
+                harness itself has to judge when material uncertainty deserves to be surfaced.
+            </p>
+
+            <h2>When the Clarification Window Closes</h2>
+
+            <p>
+                Treat the clarification window as a live hypothesis rather than a fixed timer. It can close in seconds if
+                I switch to another topic, and reopen hours later when I come back to the thread. Consequential
+                ambiguities should be caught early while asking is cheap.
+            </p>
+
+            <figure class="article-figure">
+                <img src="/resources/images/chatloop-4-attention.svg" alt="Diagram comparing three moments for the same repository ambiguity: five seconds later offer quick choices, twenty minutes later check recent work and spend extra reasoning first, and if still uncertain continue independent pricing work while holding affected steps, with a bottom guardrail stating that material harm overrides timing." width="800" height="350" loading="lazy" />
+                <figcaption>The same uncertainty warrants a quick tap while you're engaged and deeper investigation once your attention has moved.</figcaption>
+            </figure>
+
+            <p>
+                Once that window closes, the trade-off flips. Check recent work and traces first, consult a stronger model
+                if it can settle the question, and keep unaffected branches moving. If uncertainty remains, ask a narrower
+                question at the next natural opening — remembering that waiting can also be expensive, and that an answer
+                sometimes arrives from new evidence before the question is ever delivered.
+            </p>
+
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="attention-table-caption">
+                <table class="comparison-table">
+                    <caption id="attention-table-caption" class="visually-hidden">Five levels of user attention and what the user experiences</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Attention level</th>
+                            <th scope="col">What you experience</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Silent</th>
+                            <td data-label="What you experience">A decision is recorded in history for later inspection.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Ambient</th>
+                            <td data-label="What you experience">A task label or inline status updates while you keep talking.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Surface</th>
+                            <td data-label="What you experience">A changed assumption becomes visible on the task card.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Converse</th>
+                            <td data-label="What you experience">The agent asks at the next natural opening.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Interrupt</th>
+                            <td class="highlight" data-label="What you experience">A time-sensitive or high-consequence decision needs you now.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Consequences always override timing. If waiting risks material harm — spending money without sign-off,
+                deleting state, sending an external message — the agent must interrupt. High model confidence never
+                grants permission.
+            </p>
+
+            <h2>Whose Turn Is It — and What You See When You Come Back</h2>
+
+            <p>
+                A concrete example of <a href="/writing/self-optimising-harnesses.html">Part 1's</a> shift towards
+                deterministic code already shows up in Kun Chen's
+                <a href="https://github.com/infinitary-labs/infinitary-apps" target="_blank" rel="noopener noreferrer">Infinitary</a>.
+                Its <a href="https://github.com/infinitary-labs/infinitary-apps/blob/c9229d1e0a6e202b149d770233681644d402ceb4/src/core/orchestrator/reportSort.ts" target="_blank" rel="noopener noreferrer">report routing</a>
+                used to ask another model to read a worker's report and guess who should act next. The host now settles
+                many of those transitions directly in code by checking durable facts: who replied last, whether an
+                explicit request is still outstanding and whether the objective has moved on.
+            </p>
+
+            <p>
+                Extend our sandbox-provider example to see why that matters. Suppose I also asked for a small benchmark
+                run, and the free tier quota runs out mid-task. Whose turn is it? Only the paid benchmark needs my
+                permission; the provider pricing comparison can still finish, verify its sources and publish. Collapsing
+                the whole objective into a single <em>"waiting for user"</em> label hides half the answer. Tracking
+                ownership per branch separates <strong>responsibility</strong> (whose move it is) from
+                <strong>interruption</strong> (when to tap me on the shoulder).
+            </p>
+
+            <p>
+                When I finally finish my pull-request review and look back, I don't want to scroll through twenty minutes
+                of tool calls. Borrowing from Infinitary's
+                <a href="https://github.com/infinitary-labs/infinitary-apps/blob/c9229d1e0a6e202b149d770233681644d402ceb4/src/renderer/src/design/cards/CardStack.tsx" target="_blank" rel="noopener noreferrer">card stack</a>,
+                <a href="https://github.com/infinitary-labs/infinitary-apps/blob/c9229d1e0a6e202b149d770233681644d402ceb4/src/core/orchestrator/automaticChoice.ts" target="_blank" rel="noopener noreferrer">visible automatic choices</a>
+                and <a href="https://github.com/infinitary-labs/infinitary-apps/blob/c9229d1e0a6e202b149d770233681644d402ceb4/src/core/storage/inboxStore.ts" target="_blank" rel="noopener noreferrer">durable inbox</a>,
+                a live attention deck surfaces only three things: decisions that still matter, results ready to use and
+                an inspectable record of choices made on my behalf.
+            </p>
+
+            <figure class="article-figure">
+                <img src="/resources/images/chatloop-4-deck.svg" alt="Live attention deck showing three cards: Needs You to approve a paid benchmark up to $5 (auto-withdrawn if free quota resets), Ready with the completed provider comparison, and Resolved Automatically showing the repository choice with review and correct actions." width="800" height="370" loading="lazy" />
+                <figcaption>Decisions that still matter, results ready to use and automatic choices kept visible — without scrolling through twenty minutes of logs.</figcaption>
+            </figure>
+
+            <p>
+                Now watch the payoff of keeping that inbox live. Suppose the free benchmark quota resets before I ever
+                tap <em>Approve up to $5</em>. A new fact removes the blocker: the runtime withdraws the spending prompt
+                everywhere, resumes the benchmark within scope and attaches the verified numbers to the comparison. I
+                never get asked a stale question.
+            </p>
+
+            <h2>What Would Convince Me It Works</h2>
+
+            <p>
+                A clean diagram is easy to fall in love with; the test is whether it actually cuts supervision load
+                without hiding mistakes. The evaluation I want to run — building on structured
+                <a href="https://github.com/infinitary-labs/infinitary-apps/blob/c9229d1e0a6e202b149d770233681644d402ceb4/docs/dispatch-extractor.md" target="_blank" rel="noopener noreferrer">dispatch evaluation</a>
+                — compares immediate clarification against context-sensitive escalation on the same set of ambiguous
+                tasks. Measure interruptions, total time spent supervising, rework, missed opportunities to intervene,
+                latency and inference cost side by side.
+            </p>
+
+            <p>
+                User corrections give sharp, targeted feedback on routing, retrieval and timing. Just as important is
+                independently sampling <em>uncorrected</em> work. Silence tells us very little: a quiet agent might be
+                reading your intent well, or it might simply be burying bad assumptions behind a tidy summary.
+            </p>
+
+            <p>
+                Back to that pull request. Ideally I finish the review uninterrupted, glance at the comparison card and
+                immediately see which repository was checked. If the harness couldn't establish that with confidence, I
+                want to know before I rely on its recommendation — not after.
+            </p>
+
+            <div class="article-closing">
+                Abstract away as much as possible without obscuring failure.
+            </div>
+
+        </article>
+
+        <footer class="article-footer">
+            <p class="process-note">Note on process: every piece here is drafted with AI. I direct, source and edit for style, accuracy and cohesion — extending agentic patterns from code into writing.</p>
+            <p>Part 4 of a four-part series: Getting Away from the Chat Loop.</p>
+            <p>
+                <a href="/writing/personal-agents-without-the-infra-headache.html">&larr; Part 3: Personal Agents Without Being Your Own Infrastructure Engineer</a>
+            </p>
+            <p><a href="/writing/">All writing</a></p>
+        </footer>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Benjamin Crow.</p>
+    </footer>
+
+    <button type="button" class="fab-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+    </button>
+
+    <script defer src="/resources/scripts/writingscripts.js"></script>
+    <script defer src="/resources/scripts/view-transitions.js"></script>
+</body>
+</html>

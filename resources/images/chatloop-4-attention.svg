@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" role="img" aria-label="Diagram showing how the cost of resolving the same ambiguity changes over time: five seconds later offer a quick choice, twenty minutes later spend extra inference first, if still uncertain continue independent work and hold affected steps, with material harm able to override timing">
+  <rect width="800" height="350" rx="12" fill="#17141d"/>
+
+  <!-- Header -->
+  <text x="400" y="28" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7fa3" letter-spacing="2">WHEN IS IT WORTH ASKING? — SAME AMBIGUITY, DIFFERENT COST</text>
+
+  <!-- Shared Ambiguity Banner -->
+  <rect x="130" y="44" width="540" height="44" rx="8" fill="#1a1e2e" stroke="#3e5380" stroke-width="1.3"/>
+  <text x="400" y="63" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#8cb4f0" letter-spacing="1">IDENTICAL MODEL UNCERTAINTY</text>
+  <text x="400" y="79" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#b4c8e8">"Which Weave repository should I use — the original or the cloud MVP?"</text>
+
+  <!-- Down arrows to 3 columns -->
+  <line x1="250" y1="88" x2="144" y2="112" stroke="#6b7fa3" stroke-width="1.3"/>
+  <polygon points="141,106 138,116 149,113" fill="#6b7fa3"/>
+  <line x1="400" y1="88" x2="400" y2="110" stroke="#6b7fa3" stroke-width="1.3"/>
+  <polygon points="394,107 400,117 406,107" fill="#6b7fa3"/>
+  <line x1="550" y1="88" x2="656" y2="112" stroke="#6b7fa3" stroke-width="1.3"/>
+  <polygon points="651,113 662,116 659,106" fill="#6b7fa3"/>
+
+  <!-- Column 1: 5 Seconds Later -->
+  <rect x="28" y="116" width="232" height="148" rx="8" fill="#1b2620" stroke="#3d6e4f" stroke-width="1.4"/>
+  <text x="144" y="138" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#82c99a" letter-spacing="0.8">5 SECONDS LATER</text>
+  <text x="144" y="154" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#a2deb6">Still on topic</text>
+  <line x1="46" y1="165" x2="242" y2="165" stroke="#3d6e4f" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <text x="144" y="186" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#9bc7aa">Clarification window is open.</text>
+  <text x="144" y="206" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#9bc7aa">Offer both repos as a quick</text>
+  <text x="144" y="222" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#9bc7aa">choice — a tap resolves it</text>
+  <text x="144" y="238" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#9bc7aa">faster than extra research.</text>
+
+  <!-- Column 2: 20 Minutes Later -->
+  <rect x="284" y="116" width="232" height="148" rx="8" fill="#26201a" stroke="#b38442" stroke-width="1.4"/>
+  <text x="400" y="138" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#f0c47a" letter-spacing="0.8">20 MINUTES LATER</text>
+  <text x="400" y="154" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#e6cfa3">Attention has moved</text>
+  <line x1="302" y1="165" x2="498" y2="165" stroke="#b38442" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <text x="400" y="186" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#d1b588">Context switch is expensive.</text>
+  <text x="400" y="206" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#d1b588">Check recent work and traces</text>
+  <text x="400" y="222" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#d1b588">first; spend more reasoning</text>
+  <text x="400" y="238" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#d1b588">if it can settle the issue.</text>
+
+  <!-- Column 3: Still Uncertain -->
+  <rect x="540" y="116" width="232" height="148" rx="8" fill="#1d1a2e" stroke="#5b4f96" stroke-width="1.4"/>
+  <text x="656" y="138" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#c3b8e8" letter-spacing="0.8">STILL UNCERTAIN?</text>
+  <text x="656" y="154" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#b4aad6">Split by branch</text>
+  <line x1="558" y1="165" x2="754" y2="165" stroke="#5b4f96" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <text x="656" y="186" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#a297c7">Continue independent work</text>
+  <text x="656" y="202" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#a297c7">(provider pricing).</text>
+  <text x="656" y="222" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#a297c7">Hold affected steps; ask at</text>
+  <text x="656" y="238" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#a297c7">the next natural opening.</text>
+
+  <!-- Bottom Override Guardrail -->
+  <rect x="28" y="282" width="744" height="48" rx="8" fill="#2a1f24" stroke="#fe5f55" stroke-width="1.4"/>
+  <text x="400" y="302" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#ff8a82" letter-spacing="1.4">CONSEQUENCES CAN OVERRIDE TIMING</text>
+  <text x="400" y="319" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#d9a7a4">Interrupt when waiting risks material harm. Confidence alone never grants permission.</text>
+</svg>

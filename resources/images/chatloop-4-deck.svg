@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" role="img" aria-label="Live attention deck showing three cards when returning to an agent: a pending spending decision that auto-withdraws if free quota resets, a completed provider comparison ready to open, and an inspectable record of an automatic choice">
+  <rect width="800" height="370" rx="12" fill="#17141d"/>
+
+  <!-- Header -->
+  <text x="400" y="28" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7fa3" letter-spacing="2">WHILE YOU WERE AWAY — LIVE ATTENTION DECK</text>
+  <text x="400" y="48" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#8b94ad">1 decision  ·  1 ready result  ·  1 automatic choice</text>
+
+  <!-- Card 1: Needs You -->
+  <rect x="28" y="66" width="232" height="222" rx="8" fill="#26201a" stroke="#b38442" stroke-width="1.5"/>
+  <rect x="44" y="80" width="84" height="18" rx="4" fill="#3a2c1c" stroke="#b38442" stroke-width="0.8"/>
+  <text x="86" y="93" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="9" font-weight="700" fill="#f0c47a" letter-spacing="0.9">NEEDS YOU</text>
+
+  <text x="44" y="122" text-anchor="start" font-family="'Trebuchet MS',Arial,sans-serif" font-size="13" font-weight="700" fill="#f7e3bd">Approve a paid</text>
+  <text x="44" y="139" text-anchor="start" font-family="'Trebuchet MS',Arial,sans-serif" font-size="13" font-weight="700" fill="#f7e3bd">benchmark?</text>
+  <text x="44" y="164" text-anchor="start" font-family="'Courier New',monospace" font-size="9.5" fill="#d1b588">Free quota ran out.</text>
+  <text x="44" y="179" text-anchor="start" font-family="'Courier New',monospace" font-size="9.5" fill="#d1b588">Pricing is already ready.</text>
+
+  <rect x="44" y="198" width="112" height="24" rx="4" fill="#3d301e" stroke="#d49e50" stroke-width="1"/>
+  <text x="100" y="214" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#f7e3bd">Approve up to $5</text>
+  <rect x="164" y="198" width="80" height="24" rx="4" fill="#201c29" stroke="#5b5368" stroke-width="0.9"/>
+  <text x="204" y="214" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#a8a0b8">Skip run</text>
+
+  <line x1="44" y1="238" x2="244" y2="238" stroke="#664d28" stroke-width="0.7" stroke-dasharray="3,3"/>
+  <text x="44" y="256" text-anchor="start" font-family="'Courier New',monospace" font-size="8.5" fill="#ff9e96">Auto-withdrawn everywhere</text>
+  <text x="44" y="270" text-anchor="start" font-family="'Courier New',monospace" font-size="8.5" fill="#ff9e96">if free quota resets first.</text>
+
+  <!-- Card 2: Ready -->
+  <rect x="284" y="66" width="232" height="222" rx="8" fill="#1a1e2e" stroke="#3e5380" stroke-width="1.5"/>
+  <rect x="300" y="80" width="60" height="18" rx="4" fill="#1e2942" stroke="#4f6da8" stroke-width="0.8"/>
+  <text x="330" y="93" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="9" font-weight="700" fill="#8cb4f0" letter-spacing="0.9">READY</text>
+
+  <text x="300" y="122" text-anchor="start" font-family="'Trebuchet MS',Arial,sans-serif" font-size="13" font-weight="700" fill="#d4e4fc">Provider</text>
+  <text x="300" y="139" text-anchor="start" font-family="'Trebuchet MS',Arial,sans-serif" font-size="13" font-weight="700" fill="#d4e4fc">comparison</text>
+  <text x="300" y="164" text-anchor="start" font-family="'Courier New',monospace" font-size="9.5" fill="#93aed6">Two options fit the</text>
+  <text x="300" y="179" text-anchor="start" font-family="'Courier New',monospace" font-size="9.5" fill="#93aed6">original Weave repo.</text>
+
+  <rect x="300" y="198" width="110" height="24" rx="4" fill="#233252" stroke="#5b80c9" stroke-width="1"/>
+  <text x="355" y="214" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#d4e4fc">Open comparison</text>
+  <rect x="418" y="198" width="82" height="24" rx="4" fill="#201c29" stroke="#5b5368" stroke-width="0.9"/>
+  <text x="459" y="214" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#a8a0b8">Evidence</text>
+
+  <line x1="300" y1="238" x2="500" y2="238" stroke="#314266" stroke-width="0.7" stroke-dasharray="3,3"/>
+  <text x="300" y="256" text-anchor="start" font-family="'Courier New',monospace" font-size="8.5" fill="#7c96bd">Completed independently</text>
+  <text x="300" y="270" text-anchor="start" font-family="'Courier New',monospace" font-size="8.5" fill="#7c96bd">while the benchmark waited.</text>
+
+  <!-- Card 3: Resolved Automatically -->
+  <rect x="540" y="66" width="232" height="222" rx="8" fill="#1b2620" stroke="#3d6e4f" stroke-width="1.5"/>
+  <rect x="556" y="80" width="146" height="18" rx="4" fill="#1b3a25" stroke="#4c8a62" stroke-width="0.8"/>
+  <text x="629" y="93" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="9" font-weight="700" fill="#82c99a" letter-spacing="0.8">RESOLVED AUTOMATICALLY</text>
+
+  <text x="556" y="122" text-anchor="start" font-family="'Trebuchet MS',Arial,sans-serif" font-size="13" font-weight="700" fill="#ccefd8">Used the original</text>
+  <text x="556" y="139" text-anchor="start" font-family="'Trebuchet MS',Arial,sans-serif" font-size="13" font-weight="700" fill="#ccefd8">repository</text>
+  <text x="556" y="164" text-anchor="start" font-family="'Courier New',monospace" font-size="9.5" fill="#89bd9b">Your correction named it.</text>
+  <text x="556" y="179" text-anchor="start" font-family="'Courier New',monospace" font-size="9.5" fill="#89bd9b">Reused provider pricing.</text>
+
+  <rect x="556" y="198" width="112" height="24" rx="4" fill="#1d3827" stroke="#4c8a62" stroke-width="1"/>
+  <text x="612" y="214" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#ccefd8">Review dispatch</text>
+  <rect x="676" y="198" width="80" height="24" rx="4" fill="#201c29" stroke="#5b5368" stroke-width="0.9"/>
+  <text x="716" y="214" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#a8a0b8">Correct</text>
+
+  <line x1="556" y1="238" x2="756" y2="238" stroke="#2d523b" stroke-width="0.7" stroke-dasharray="3,3"/>
+  <text x="556" y="256" text-anchor="start" font-family="'Courier New',monospace" font-size="8.5" fill="#6ca380">Automatic choices stay</text>
+  <text x="556" y="270" text-anchor="start" font-family="'Courier New',monospace" font-size="8.5" fill="#6ca380">visible and reversible.</text>
+
+  <!-- Bottom note -->
+  <rect x="28" y="304" width="744" height="46" rx="8" fill="#1d1a2e" stroke="#4e4380" stroke-width="1.2"/>
+  <text x="400" y="324" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#c3b8e8">Each card opens the same objective, dispatch packet and revision history.</text>
+  <text x="400" y="340" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#8b82ad">Act in seconds without scrolling through twenty minutes of agent logs — conversation stays one tap away.</text>
+</svg>
