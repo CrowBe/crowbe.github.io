@@ -8,7 +8,7 @@
   <title>The Night Route — Ben Crow</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Fira+Code:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/resources/icons/favicon.svg">
   <link rel="stylesheet" href="./styles.css">
@@ -33,53 +33,58 @@
     <div id="frame-169" class="frame-169">
 
       <!-- Scene 1: Cover — Sydney Harbour Night Roost -->
-      <section class="scene" id="scene-1" data-scene="1" aria-label="The Night Route opening cover">
-        <img class="layer z-scene" id="s1-scene" src="./assets/layers/s1-scene-3840.webp" alt="Moonlit Sydney Harbour at deep indigo night with the Harbour Bridge and Opera House glowing across the water" width="3840" height="2160" fetchpriority="high">
+      <section class="scene is-active" id="scene-1" data-scene="1" aria-label="The Night Route opening cover">
+        <img class="layer z-scene" id="s1-scene" src="./assets/layers/s1-scene-1920.webp" srcset="./assets/layers/s1-scene-1280.webp 1280w, ./assets/layers/s1-scene-1920.webp 1920w, ./assets/layers/s1-scene-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="Moonlit Sydney Harbour at deep indigo night with the Harbour Bridge and Opera House glowing across the water" width="3840" height="2160" fetchpriority="high" decoding="sync">
         <div class="cover-title-plane" id="cover-title-plane">
           <h1 class="cover-title" id="cover-title" data-qa-label="cover-title: NIGHT ROUTE">NIGHT ROUTE</h1>
         </div>
-        <img class="layer z-mid" id="s1-mid" src="./assets/layers/s1-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160" fetchpriority="high">
-        <img class="layer z-near" id="s1-near" src="./assets/layers/s1-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160" fetchpriority="high">
+        <img class="layer z-mid" id="s1-mid" src="./assets/layers/s1-mid-1920.webp" srcset="./assets/layers/s1-mid-1280.webp 1280w, ./assets/layers/s1-mid-1920.webp 1920w, ./assets/layers/s1-mid-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" decoding="async">
+        <img class="layer z-near" id="s1-near" src="./assets/layers/s1-near-1920.webp" srcset="./assets/layers/s1-near-1280.webp 1280w, ./assets/layers/s1-near-1920.webp 1920w, ./assets/layers/s1-near-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" decoding="async">
       </section>
 
       <!-- Scene 2: The Field — Outdoor Guide (Blue Mountains) -->
-      <section class="scene" id="scene-2" data-scene="2" aria-label="The Field: outdoor adventure leadership">
-        <img class="layer z-scene" id="s2-scene" src="./assets/layers/s2-scene-3840.webp" alt="Blue Mountains sandstone escarpment under an indigo night sky with a glowing camp lantern in the valley" width="3840" height="2160">
-        <img class="layer z-mid" id="s2-mid" src="./assets/layers/s2-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
-        <img class="layer z-near" id="s2-near" src="./assets/layers/s2-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      <section class="scene" id="scene-2" data-scene="2" aria-label="The Field: outdoor adventure leadership" aria-hidden="true">
+        <img class="layer z-scene" id="s2-scene" src="./assets/layers/s2-scene-1920.webp" srcset="./assets/layers/s2-scene-1280.webp 1280w, ./assets/layers/s2-scene-1920.webp 1920w, ./assets/layers/s2-scene-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="Blue Mountains sandstone escarpment under an indigo night sky with a glowing camp lantern in the valley" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+        <img class="layer z-mid" id="s2-mid" src="./assets/layers/s2-mid-1920.webp" srcset="./assets/layers/s2-mid-1280.webp 1280w, ./assets/layers/s2-mid-1920.webp 1920w, ./assets/layers/s2-mid-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+        <img class="layer z-near" id="s2-near" src="./assets/layers/s2-near-1920.webp" srcset="./assets/layers/s2-near-1280.webp 1280w, ./assets/layers/s2-near-1920.webp 1920w, ./assets/layers/s2-near-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
       </section>
 
       <!-- Scene 3: The Turn — Japan Freelance & Production Engineering -->
-      <section class="scene" id="scene-3" data-scene="3" aria-label="The Turn: Python in Japan to production systems">
-        <img class="layer z-scene" id="s3-scene" src="./assets/layers/s3-scene-3840.webp" alt="Rain-slick Japanese alleyway with warm paper lanterns and dark tiled rooftops under an indigo evening sky" width="3840" height="2160">
-        <img class="layer z-mid" id="s3-mid" src="./assets/layers/s3-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
-        <img class="layer z-near" id="s3-near" src="./assets/layers/s3-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      <section class="scene" id="scene-3" data-scene="3" aria-label="The Turn: Python in Japan to production systems" aria-hidden="true">
+        <img class="layer z-scene" id="s3-scene" src="./assets/layers/s3-scene-1920.webp" srcset="./assets/layers/s3-scene-1280.webp 1280w, ./assets/layers/s3-scene-1920.webp 1920w, ./assets/layers/s3-scene-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="Rain-slick Japanese alleyway with warm paper lanterns and dark tiled rooftops under an indigo evening sky" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+        <img class="layer z-mid" id="s3-mid" src="./assets/layers/s3-mid-1920.webp" srcset="./assets/layers/s3-mid-1280.webp 1280w, ./assets/layers/s3-mid-1920.webp 1920w, ./assets/layers/s3-mid-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+        <img class="layer z-near" id="s3-near" src="./assets/layers/s3-near-1920.webp" srcset="./assets/layers/s3-near-1280.webp 1280w, ./assets/layers/s3-near-1920.webp 1920w, ./assets/layers/s3-near-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
       </section>
 
       <!-- Scene 4: The Harness — Applied AI, Coach & Agentic Tools -->
-      <section class="scene" id="scene-4" data-scene="4" aria-label="The Harness: building trustworthy agentic systems">
-        <img class="layer z-scene" id="s4-scene" src="./assets/layers/s4-scene-3840.webp" alt="Nocturnal Sydney engineering studio with tall windows, a 3D floorplan on screen, and a warm coral desk lamp" width="3840" height="2160">
-        <img class="layer z-mid" id="s4-mid" src="./assets/layers/s4-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
-        <img class="layer z-near" id="s4-near" src="./assets/layers/s4-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      <section class="scene" id="scene-4" data-scene="4" aria-label="The Harness: building trustworthy agentic systems" aria-hidden="true">
+        <img class="layer z-scene" id="s4-scene" src="./assets/layers/s4-scene-1920.webp" srcset="./assets/layers/s4-scene-1280.webp 1280w, ./assets/layers/s4-scene-1920.webp 1920w, ./assets/layers/s4-scene-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="Nocturnal Sydney engineering studio with tall windows, a 3D floorplan on screen, and a warm coral desk lamp" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+        <img class="layer z-mid" id="s4-mid" src="./assets/layers/s4-mid-1920.webp" srcset="./assets/layers/s4-mid-1280.webp 1280w, ./assets/layers/s4-mid-1920.webp 1920w, ./assets/layers/s4-mid-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+        <img class="layer z-near" id="s4-near" src="./assets/layers/s4-near-1920.webp" srcset="./assets/layers/s4-near-1280.webp 1280w, ./assets/layers/s4-near-1920.webp 1920w, ./assets/layers/s4-near-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
       </section>
 
       <!-- Scene 5: Finale — Pre-Dawn Sydney Headland -->
-      <section class="scene" id="scene-5" data-scene="5" aria-label="The Roost: pre-dawn Sydney headland finale">
-        <img class="layer z-scene" id="s5-scene" src="./assets/layers/s5-scene-3840.webp" alt="Sydney coastal sandstone headland looking out over the Pacific Ocean at pre-dawn indigo blue hour" width="3840" height="2160">
-        <img class="layer z-mid" id="s5-mid" src="./assets/layers/s5-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
-        <img class="layer z-near" id="s5-near" src="./assets/layers/s5-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      <section class="scene" id="scene-5" data-scene="5" aria-label="The Roost: pre-dawn Sydney headland finale" aria-hidden="true">
+        <img class="layer z-scene" id="s5-scene" src="./assets/layers/s5-scene-1920.webp" srcset="./assets/layers/s5-scene-1280.webp 1280w, ./assets/layers/s5-scene-1920.webp 1920w, ./assets/layers/s5-scene-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="Sydney coastal sandstone headland looking out over the Pacific Ocean at pre-dawn indigo blue hour" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+        <img class="layer z-mid" id="s5-mid" src="./assets/layers/s5-mid-1920.webp" srcset="./assets/layers/s5-mid-1280.webp 1280w, ./assets/layers/s5-mid-1920.webp 1920w, ./assets/layers/s5-mid-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+        <img class="layer z-near" id="s5-near" src="./assets/layers/s5-near-1920.webp" srcset="./assets/layers/s5-near-1280.webp 1280w, ./assets/layers/s5-near-1920.webp 1920w, ./assets/layers/s5-near-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
       </section>
 
       <!-- Physical One-Way Transition Wipes -->
-      <img class="layer z-wipe" id="w12-trunk" src="./assets/layers/w12-trunk-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
-      <img class="layer z-wipe" id="w23-beam" src="./assets/layers/w23-beam-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
-      <img class="layer z-wipe" id="w34-column" src="./assets/layers/w34-column-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
-      <img class="layer z-wipe z-door" id="w45-left" src="./assets/layers/w45-left-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
-      <img class="layer z-wipe z-door" id="w45-right" src="./assets/layers/w45-right-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      <img class="layer z-wipe" id="w12-trunk" src="./assets/layers/w12-trunk-1920.webp" srcset="./assets/layers/w12-trunk-1280.webp 1280w, ./assets/layers/w12-trunk-1920.webp 1920w, ./assets/layers/w12-trunk-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+      <img class="layer z-wipe" id="w23-beam" src="./assets/layers/w23-beam-1920.webp" srcset="./assets/layers/w23-beam-1280.webp 1280w, ./assets/layers/w23-beam-1920.webp 1920w, ./assets/layers/w23-beam-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+      <img class="layer z-wipe" id="w34-column" src="./assets/layers/w34-column-1920.webp" srcset="./assets/layers/w34-column-1280.webp 1280w, ./assets/layers/w34-column-1920.webp 1920w, ./assets/layers/w34-column-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+      <img class="layer z-wipe z-door" id="w45-left" src="./assets/layers/w45-left-1920.webp" srcset="./assets/layers/w45-left-1280.webp 1280w, ./assets/layers/w45-left-1920.webp 1920w, ./assets/layers/w45-left-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+      <img class="layer z-wipe z-door" id="w45-right" src="./assets/layers/w45-right-1920.webp" srcset="./assets/layers/w45-right-1280.webp 1280w, ./assets/layers/w45-right-1920.webp 1920w, ./assets/layers/w45-right-3840.webp 3840w" sizes="(max-width: 900px) 960px, 108vw" alt="" aria-hidden="true" width="3840" height="2160" loading="lazy" fetchpriority="low" decoding="async">
+    </div>
+
+    <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+      <span>Scroll to explore</span>
+      <span class="scroll-cue-chevron"></span>
     </div>
 
     <!-- Editorial Copy Overlays (Viewport-Anchored for Elastic Framing) -->
-    <div class="copy-layer" aria-live="polite">
+    <div class="copy-layer" id="copy-layer" aria-live="polite">
       <article class="copy-beat copy-left" id="copy-2" data-beat="2">
         <h2>Eight years guiding people through uncertain terrain</h2>
         <p>Before software, I coordinated multi-day outdoor programs: logistics, participant safety, and real-time risk calls in the field. Systems thinking started on the trail.</p>
@@ -113,7 +118,7 @@
 
   <div class="scroll-track" id="scroll-track" aria-hidden="true"></div>
 
-  <dialog id="contact-dialog" class="night-dialog" aria-labelledby="contact-dialog-title">
+  <dialog id="contact-dialog" class="night-dialog" closedby="any" aria-labelledby="contact-dialog-title">
     <div class="dialog-head">
       <h2 id="contact-dialog-title">Get in touch</h2>
       <button type="button" class="dialog-close" data-close-dialog aria-label="Close contact dialog">&times;</button>

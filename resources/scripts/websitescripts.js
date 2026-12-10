@@ -276,9 +276,21 @@ if (heroEl && heroMotionToggle) {
 
   let gl = null;
   try {
-    gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" });
+    gl = canvas.getContext("webgl2", {
+      antialias: false,
+      alpha: false,
+      powerPreference: "low-power",
+      failIfMajorPerformanceCaveat: true,
+    });
   } catch (e) {}
   if (!gl) return;
+
+  // Bail out to the smooth CSS gradient fallback on software rasterizers (e.g. SwiftShader/llvmpipe).
+  const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = String(
+    (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) || ""
+  );
+  if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) return;
 
   const VERT = `#version 300 es
   void main() {
@@ -427,17 +439,18 @@ if (heroEl && heroMotionToggle) {
     false
   );
 
-  const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
-  const resize = () => {
-    const w = Math.round(hero.clientWidth * dpr());
-    const h = Math.round(hero.clientHeight * dpr());
+  // Atmospheric FBM flow is low-frequency; 1x CSS resolution avoids 4x pixel fill cost on HiDPI/mobile GPUs.
+  const dpr = () => Math.min(window.devicePixelRatio || 1, 1);
+  const applySize = (cssW, cssH) => {
+    const w = Math.max(1, Math.round(cssW * dpr()));
+    const h = Math.max(1, Math.round(cssH * dpr()));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
     }
   };
-  resize();
+  const resize = () => applySize(hero.clientWidth, hero.clientHeight);
 
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
@@ -470,11 +483,29 @@ if (heroEl && heroMotionToggle) {
   const isStatic = () => heroMotionPaused || reduceMotionQuery.matches;
   const shouldRun = () => visible && !document.hidden && !isStatic();
 
+  let slowFrames = 0;
+  let lastDrawMs = 0;
   const loop = (now) => {
     if (contextLost) return;
+    if (now - lastDrawMs < 30) {
+      rafId = requestAnimationFrame(loop);
+      return;
+    }
+    lastDrawMs = now;
+    const t0 = performance.now();
     lastFrameSec = now / 1000;
     draw(lastFrameSec);
     reveal();
+    if (performance.now() - t0 > 50) {
+      slowFrames += 1;
+      if (slowFrames >= 2) {
+        rafId = 0;
+        hero.classList.remove("webgl");
+        return;
+      }
+    } else {
+      slowFrames = 0;
+    }
     rafId = requestAnimationFrame(loop);
   };
   const setRunning = (run) => {
@@ -486,10 +517,19 @@ if (heroEl && heroMotionToggle) {
     }
   };
 
-  window.addEventListener("resize", () => {
+  if ("ResizeObserver" in window) {
+    new ResizeObserver((entries) => {
+      const box = entries[0]?.contentRect;
+      if (box) applySize(box.width, box.height);
+      if (isStatic()) draw(pausedTimeSec);
+    }).observe(hero);
+  } else {
     resize();
-    if (isStatic()) draw(pausedTimeSec);
-  });
+    window.addEventListener("resize", () => {
+      resize();
+      if (isStatic()) draw(pausedTimeSec);
+    });
+  }
   hero.addEventListener("pointermove", (e) => {
     if (isStatic()) return;
     const rect = hero.getBoundingClientRect();
