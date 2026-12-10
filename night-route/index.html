@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Night Route — an interactive 4K multi-plane 2.5D scroll story by Ben Crow, Senior Software Engineer (AI) in Sydney.">
+  <meta name="theme-color" content="#0B1020">
+  <title>The Night Route — Ben Crow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Fira+Code:wght@400..600&display=swap">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/resources/icons/favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="stage-loader" class="stage-loader" aria-live="polite">
+    <div class="loader-inner">
+      <span class="loader-mark">Ben Crow</span>
+      <span class="loader-bar" aria-hidden="true"><span></span></span>
+    </div>
+  </div>
+
+  <header id="corner-header" class="corner-header" inert>
+    <button type="button" id="brand-home" class="brand-mark" data-qa-label="brand: Ben Crow">Ben Crow</button>
+    <div class="header-actions">
+      <a href="/" class="btn-ghost" data-qa-label="nav: Full Portfolio">Full Portfolio</a>
+      <button type="button" class="btn-solid" data-open-dialog="contact-dialog" data-qa-label="nav: Contact">Contact</button>
+    </div>
+  </header>
+
+  <main id="parallax-stage" class="stage" aria-label="The Night Route visual story">
+    <div id="frame-169" class="frame-169">
+
+      <!-- Scene 1: Cover — Sydney Harbour Night Roost -->
+      <section class="scene" id="scene-1" data-scene="1" aria-label="The Night Route opening cover">
+        <img class="layer z-scene" id="s1-scene" src="./assets/layers/s1-scene-3840.webp" alt="Moonlit Sydney Harbour at deep indigo night with the Harbour Bridge and Opera House glowing across the water" width="3840" height="2160" fetchpriority="high">
+        <div class="cover-title-plane" id="cover-title-plane">
+          <h1 class="cover-title" id="cover-title" data-qa-label="cover-title: NIGHT ROUTE">NIGHT ROUTE</h1>
+        </div>
+        <img class="layer z-mid" id="s1-mid" src="./assets/layers/s1-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160" fetchpriority="high">
+        <img class="layer z-near" id="s1-near" src="./assets/layers/s1-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160" fetchpriority="high">
+      </section>
+
+      <!-- Scene 2: The Field — Outdoor Guide (Blue Mountains) -->
+      <section class="scene" id="scene-2" data-scene="2" aria-label="The Field: outdoor adventure leadership">
+        <img class="layer z-scene" id="s2-scene" src="./assets/layers/s2-scene-3840.webp" alt="Blue Mountains sandstone escarpment under an indigo night sky with a glowing camp lantern in the valley" width="3840" height="2160">
+        <img class="layer z-mid" id="s2-mid" src="./assets/layers/s2-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+        <img class="layer z-near" id="s2-near" src="./assets/layers/s2-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      </section>
+
+      <!-- Scene 3: The Turn — Japan Freelance & Production Engineering -->
+      <section class="scene" id="scene-3" data-scene="3" aria-label="The Turn: Python in Japan to production systems">
+        <img class="layer z-scene" id="s3-scene" src="./assets/layers/s3-scene-3840.webp" alt="Rain-slick Japanese alleyway with warm paper lanterns and dark tiled rooftops under an indigo evening sky" width="3840" height="2160">
+        <img class="layer z-mid" id="s3-mid" src="./assets/layers/s3-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+        <img class="layer z-near" id="s3-near" src="./assets/layers/s3-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      </section>
+
+      <!-- Scene 4: The Harness — Applied AI, Coach & Agentic Tools -->
+      <section class="scene" id="scene-4" data-scene="4" aria-label="The Harness: building trustworthy agentic systems">
+        <img class="layer z-scene" id="s4-scene" src="./assets/layers/s4-scene-3840.webp" alt="Nocturnal Sydney engineering studio with tall windows, a 3D floorplan on screen, and a warm coral desk lamp" width="3840" height="2160">
+        <img class="layer z-mid" id="s4-mid" src="./assets/layers/s4-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+        <img class="layer z-near" id="s4-near" src="./assets/layers/s4-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      </section>
+
+      <!-- Scene 5: Finale — Pre-Dawn Sydney Headland -->
+      <section class="scene" id="scene-5" data-scene="5" aria-label="The Roost: pre-dawn Sydney headland finale">
+        <img class="layer z-scene" id="s5-scene" src="./assets/layers/s5-scene-3840.webp" alt="Sydney coastal sandstone headland looking out over the Pacific Ocean at pre-dawn indigo blue hour" width="3840" height="2160">
+        <img class="layer z-mid" id="s5-mid" src="./assets/layers/s5-mid-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+        <img class="layer z-near" id="s5-near" src="./assets/layers/s5-near-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      </section>
+
+      <!-- Physical One-Way Transition Wipes -->
+      <img class="layer z-wipe" id="w12-trunk" src="./assets/layers/w12-trunk-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      <img class="layer z-wipe" id="w23-beam" src="./assets/layers/w23-beam-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      <img class="layer z-wipe" id="w34-column" src="./assets/layers/w34-column-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      <img class="layer z-wipe z-door" id="w45-left" src="./assets/layers/w45-left-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+      <img class="layer z-wipe z-door" id="w45-right" src="./assets/layers/w45-right-3840.webp" alt="" aria-hidden="true" width="3840" height="2160">
+    </div>
+
+    <!-- Editorial Copy Overlays (Viewport-Anchored for Elastic Framing) -->
+    <div class="copy-layer" aria-live="polite">
+      <article class="copy-beat copy-left" id="copy-2" data-beat="2">
+        <h2>Eight years guiding people through uncertain terrain</h2>
+        <p>Before software, I coordinated multi-day outdoor programs: logistics, participant safety, and real-time risk calls in the field. Systems thinking started on the trail.</p>
+      </article>
+
+      <article class="copy-beat copy-right" id="copy-3" data-beat="3">
+        <h2>From Python in Japan to production systems</h2>
+        <p>After a coding intensive and freelance builds from Japan, I spent four years shipping React and Rails systems, cutting issue resolution times and modernising legacy stacks.</p>
+      </article>
+
+      <article class="copy-beat copy-left" id="copy-4" data-beat="4">
+        <h2>Building agents teams can actually trust</h2>
+        <p>At Culture Amp I work on Coach, shipping audited human-in-the-loop approvals across four product domains and building the team's agent harness. Outside work, I build Weave, ScrolLess, and Reno Layouts.</p>
+      </article>
+
+      <article class="copy-beat copy-center" id="copy-5" data-beat="5">
+        <h2>Still charting the night route from Sydney</h2>
+        <p>Explore the full portfolio, read my notes on agentic systems, or drop me a line if you want to talk AI engineering.</p>
+        <div class="finale-actions">
+          <a href="/" class="btn-solid">Explore Portfolio</a>
+          <a href="/writing/" class="btn-ghost">Read Writing</a>
+          <button type="button" class="btn-ghost" data-open-dialog="contact-dialog">Contact &amp; Resume</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </main>
+
+  <div class="scroll-track" id="scroll-track" aria-hidden="true"></div>
+
+  <dialog id="contact-dialog" class="night-dialog" aria-labelledby="contact-dialog-title">
+    <div class="dialog-head">
+      <h2 id="contact-dialog-title">Get in touch</h2>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close contact dialog">&times;</button>
+    </div>
+    <p class="dialog-lead">Based in Sydney and always open to a chat about agentic systems, harnesses, and AI engineering.</p>
+    <ul class="dialog-links">
+      <li><a href="mailto:bennycrow91@gmail.com">bennycrow91@gmail.com</a></li>
+      <li><a href="/resources/Benjamin_Crow_Resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume (PDF)</a></li>
+      <li><a href="https://github.com/CrowBe" target="_blank" rel="noopener noreferrer">GitHub (@CrowBe)</a></li>
+      <li><a href="https://www.linkedin.com/in/benjamin-crow1991" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+    <div class="dialog-foot">
+      <a href="/" class="btn-solid">Return to Portfolio</a>
+      <button type="button" class="btn-ghost" data-close-dialog>Close</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
