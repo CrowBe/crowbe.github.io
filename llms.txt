@@ -1,0 +1,38 @@
+# Ben Crow
+
+> Senior Software Engineer (AI) at Culture Amp in Sydney, Australia. Works on Coach (Culture Amp's agentic AI system), builds team agent harnesses, and writes about agentic systems, harnesses, and personal AI architecture.
+
+This site also exposes browser-native WebMCP tools (`get_summary`, `list_experience`, `list_skills`, `list_projects`, `list_writing`, `show_on_page`) when visited by a WebMCP-capable agent.
+
+## Core Pages
+
+- [Home](https://ben.smartlikeacrow.com/): Overview, career highlights, focus domains (Applied AI & Agentic Systems, Agent Harnesses & Leverage, Full-Stack Product & Systems, Local AI & Model Mechanics), selected projects, and writing.
+- [Experience](https://ben.smartlikeacrow.com/experience/): Full career timeline from outdoor education to Senior Software Engineer (AI) at Culture Amp.
+- [Projects](https://ben.smartlikeacrow.com/projects/): Active public projects including LocalMaxxing, Weave, Reno Layouts, ScrolLess, and AgentFabric.
+- [Writing](https://ben.smartlikeacrow.com/writing/): Essays and multi-part series on agent harnesses, organisational AI adoption, and device-first personal agents.
+- [The Night Route](https://ben.smartlikeacrow.com/night-route/): Interactive 2.5D scroll-driven career story.
+- [Resume (PDF)](https://ben.smartlikeacrow.com/resources/Benjamin_Crow_Resume.pdf): Downloadable resume.
+
+## Writing: Getting Away from the Chat Loop
+
+- [Self-Optimising Harnesses Are Inevitable](https://ben.smartlikeacrow.com/writing/self-optimising-harnesses.html): Part 1 of 4 — compiling repeated agent reasoning downward into code, rules, and model layers.
+- [What Still Keeps Us Trapped in the Chat Loop](https://ben.smartlikeacrow.com/writing/what-keeps-us-in-the-chat-loop.html): Part 2 of 4 — orchestration handoffs, lab incentives, verification boundaries, and niche hardware.
+- [Personal Agents Without Being Your Own Infrastructure Engineer](https://ben.smartlikeacrow.com/writing/personal-agents-without-the-infra-headache.html): Part 3 of 4 — hybrid routing, AI-native hardware, voice-first dynamic interfaces, and household-scale sharing.
+- [When Should a Personal Agent Interrupt You?](https://ben.smartlikeacrow.com/writing/when-should-a-personal-agent-interrupt-you.html): Part 4 of 4 — treating user attention as a first-class harness variable.
+
+## Writing: When Agents Join the Team
+
+- [AI Is Getting Better Faster Than Organisations Are](https://ben.smartlikeacrow.com/writing/hr-next-sociotechnical-moment.html): Part 1 of 3 — organisational absorption of AI capacity.
+- [AI Agents Make Management More Important, Not Less](https://ben.smartlikeacrow.com/writing/when-agents-join-the-team-managers-matter-differently.html): Part 2 of 3 — how management shifts when agents join engineering teams.
+- [Agents Get Better by Becoming More Human](https://ben.smartlikeacrow.com/writing/borrowed-patterns.html): Part 3 of 3 — borrowing human coordination patterns in agent design.
+
+## Writing: Agentic Content Apps
+
+- [Personal Agents Make Experience More Important Than Content Acquisition](https://ben.smartlikeacrow.com/writing/agentic-content-apps.html): Part 1 of 3 — why personal agents shift value toward reading and curation experience.
+- [The Hard Part of Letting Agents Gather Content](https://ben.smartlikeacrow.com/writing/why-agentic-content-apps-arent-everywhere.html): Part 2 of 3 — authentication, trust, and platform barriers.
+- [Trustworthy Agentic Apps Need Device-First Architecture](https://ben.smartlikeacrow.com/writing/architecting-agentic-content-apps.html): Part 3 of 3 — keeping credentials and sessions on-device with encrypted relay.
+
+## Optional
+
+- [Sitemap](https://ben.smartlikeacrow.com/sitemap.xml): XML sitemap of all public pages.
+- [Robots & Content Signals](https://ben.smartlikeacrow.com/robots.txt): Crawler and Content Signals policy (`ai-train=yes, search=yes, ai-input=yes`).

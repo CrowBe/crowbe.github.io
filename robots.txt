@@ -1,0 +1,9 @@
+# Content Signals policy (https://contentsignals.org/)
+User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+Allow: /
+
+User-agent: Cloudflare-AI-Search
+Allow: /
+
+Sitemap: https://ben.smartlikeacrow.com/sitemap.xml
