@@ -1475,7 +1475,7 @@ main > section:last-child {
   left: calc(var(--crow-x1) - var(--crow-w) * 0.567);
   top: calc(var(--crow-y1) - 9px - var(--crow-w) * 0.91);
 }
-.route-crow-handoff {
+.route-crow .route-crow-handoff {
   left: calc(var(--crow-xh) - var(--crow-w) * 0.567);
   top: calc(var(--crow-yh) - 9px - var(--crow-w) * 0.91);
   display: none;
@@ -1500,8 +1500,8 @@ main > section:last-child {
   opacity: 0;
   animation: none;
 }
-.route-crow-flyer,
-.route-crow-land {
+.route-crow .route-crow-flyer,
+.route-crow .route-crow-land {
   display: none;
 }
 .route-crow-flyer {
@@ -1544,11 +1544,11 @@ main > section:last-child {
     .route-crow-perch {
       animation-name: crow-take-off;
     }
-    .route-crow-flyer {
+    .route-crow .route-crow-flyer {
       display: block;
       animation-name: crow-fly-route;
     }
-    .route-crow-land {
+    .route-crow .route-crow-land {
       display: block;
       animation-name: crow-land;
     }
