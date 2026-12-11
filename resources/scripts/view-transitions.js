@@ -22,9 +22,18 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Site depth: home (0) → writing index (1) → an article (2).
+  // Site depth: home (0) → index/subpage (1) → an article (2).
   function depthOf(pathname) {
-    if (pathname === "/writing/" || pathname === "/writing/index.html") return 1;
+    if (
+      pathname === "/writing/" ||
+      pathname === "/writing/index.html" ||
+      pathname === "/projects/" ||
+      pathname === "/projects/index.html" ||
+      pathname === "/experience/" ||
+      pathname === "/experience/index.html"
+    ) {
+      return 1;
+    }
     if (/^\/writing\/[^/]+\.html$/.test(pathname)) return 2; // any article file
     return 0; // home and everything else
   }
@@ -44,12 +53,31 @@
     }
   }
 
+  function isHome(pathname) {
+    return pathname === "/" || pathname === "/index.html";
+  }
+
+  function isExperience(pathname) {
+    return pathname === "/experience/" || pathname === "/experience/index.html";
+  }
+
   // Outgoing page: tag the transition just before this document is swapped out.
   window.addEventListener("pageswap", function (event) {
     if (!event.viewTransition || reduceMotion.matches) return;
     var activation = event.activation;
     var toPath = activation && activation.entry ? pathOf(activation.entry.url) : null;
     if (!toPath) return;
+
+    if (isHome(location.pathname) && isExperience(toPath)) {
+      var list = document.querySelector(".route-list");
+      if (list) {
+        if (typeof window.BenRouteTrailDraw === "function") window.BenRouteTrailDraw();
+        list.classList.add("is-route-handoff-out");
+      }
+      event.viewTransition.types.add("route-continue");
+      return;
+    }
+
     event.viewTransition.types.add(directionType(location.pathname, toPath));
   });
 
@@ -59,6 +87,20 @@
     var activation = window.navigation.activation;
     var fromPath = activation && activation.from ? pathOf(activation.from.url) : null;
     if (!fromPath) return;
+
+    if (isHome(fromPath) && isExperience(location.pathname)) {
+      var list = document.querySelector(".route-list");
+      if (list) {
+        if (typeof window.BenRouteTrailDraw === "function") window.BenRouteTrailDraw();
+        list.classList.add("is-route-handoff-in");
+        event.viewTransition.finished.finally(function () {
+          list.classList.remove("is-route-handoff-in");
+        });
+      }
+      event.viewTransition.types.add("route-continue");
+      return;
+    }
+
     event.viewTransition.types.add(directionType(fromPath, location.pathname));
   });
 })();

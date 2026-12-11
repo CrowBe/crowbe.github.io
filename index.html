@@ -125,8 +125,16 @@
             </div>
 
             <div class="route" aria-labelledby="route-title">
-                <h3 id="route-title" class="sub-title">How I got here</h3>
-                <ol class="route-list">
+                <div class="route-header">
+                    <h3 id="route-title" class="sub-title">How I got here</h3>
+                    <a href="/night-route/" class="night-route-cta">
+                        <span class="night-route-dot" aria-hidden="true"></span>
+                        <span>Take the night route</span>
+                        <span class="night-route-arrow" aria-hidden="true">&rarr;</span>
+                        <span class="visually-hidden"> — interactive 2.5D visual story of my career</span>
+                    </a>
+                </div>
+                <ol class="route-list is-compact">
                     <li class="route-stop is-now">
                         <p class="route-when"><span class="route-year" aria-hidden="true">2026</span><span class="route-range">Sep 2026 – now</span></p>
                         <h4 class="route-role">Senior Software Engineer (AI)</h4>
@@ -145,25 +153,11 @@
                         <p class="route-org">Mars United Commerce</p>
                         <p class="route-note">Cut issue time-to-resolution by about 40%, drove the major Ruby and Rails upgrades that cleared security vulnerabilities, and trimmed local dev startup by about 30%.</p>
                     </li>
-                    <li class="route-stop">
-                        <p class="route-when"><span class="route-year" aria-hidden="true">2020</span><span class="route-range">Dec 2020 – Jul 2022</span></p>
-                        <h4 class="route-role">Junior to Mid Software Engineer</h4>
-                        <p class="route-org">Mars United Commerce</p>
-                        <p class="route-note">Promoted to mid-level within six months. Migrated legacy codebases from Material-UI to Tailwind with zero production issues.</p>
-                    </li>
-                    <li class="route-stop is-turn">
-                        <p class="route-when"><span class="route-year" aria-hidden="true">2019</span><span class="route-range">2019 – 2020</span></p>
-                        <h4 class="route-role">Career change into software</h4>
-                        <p class="route-org">Coder Academy, then freelance</p>
-                        <p class="route-note">After teaching myself Python in 2018, I did a six-month coding intensive (MERN stack, Rails), freelanced from Japan, and contracted with a pre-launch startup: I owned its testing strategy and rebuilt chat, notifications and search from legacy jQuery into React.</p>
-                    </li>
-                    <li class="route-stop">
-                        <p class="route-when"><span class="route-year" aria-hidden="true">2011</span><span class="route-range">2011 – 2018</span></p>
-                        <h4 class="route-role">Guide, then Program Coordinator</h4>
-                        <p class="route-org">Outdoor education and adventure programs</p>
-                        <p class="route-note">Eight years across several organisations running multi-day programs: logistics, participant safety, coordinating teams and external stakeholders, and making real-time risk calls in the field.</p>
-                    </li>
                 </ol>
+                <div class="route-foot">
+                    <p class="route-foot-note">Earlier stops: Mars United Commerce (2020), Coder Academy &amp; freelancing in Japan (2019), and eight years in outdoor education (2011–2018).</p>
+                    <p class="route-view-all"><a href="/experience/#stop-2020">See full experience &rarr;</a></p>
+                </div>
             </div>
 
             <div class="tech-grid-wrapper">
@@ -224,37 +218,56 @@
     <section class="project-section" id="projects">
         <div class="wrap">
             <h2 class="section-title">Projects</h2>
-            <p class="section-tagline">Deployed tools and active work on agent runtimes, personal agents, and agent-native interfaces.</p>
+            <p class="section-tagline">Selected highlights from my work on local AI inference, agent runtimes, and agent-native interfaces.</p>
             <ul class="project-list">
                 <li>
                 <article class="project-card">
                     <div class="project-image-container">
-                        <img
-                            src="night-route/assets/layers/s1-scene-1280.webp"
-                            srcset="night-route/assets/layers/s1-scene-1280.webp 1280w, night-route/assets/layers/s1-scene-1920.webp 1920w"
-                            sizes="(max-width: 768px) 100vw, 480px"
-                            alt="Moonlit Sydney Harbour at deep indigo night from The Night Route interactive 2.5D scroll story"
-                            width="1280"
-                            height="720"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="resources/images/localmaxxing-concept.svg" alt="LocalMaxxing architecture: schema-validated YAML powering a Cloudflare Worker with an Astro Starlight wiki, decision engine, and Streamable HTTP MCP endpoint" width="1200" height="675" loading="lazy" />
                     </div>
                     <div class="project-body">
                         <header class="card-header">
-                            <h3 id="project-head-night-route">The Night Route</h3>
+                            <h3 id="project-head-localmaxxing">LocalMaxxing</h3>
                         </header>
                         <p class="project-description">
-                            An interactive 4K multi-plane 2.5D scroll story charting the route from outdoor guiding in the Blue Mountains and freelancing in Japan to building agentic AI systems in Sydney. Layered with bespoke native-RGBA artwork and physical wipe transitions.
+                            A data-first local AI inference knowledge base, interactive hardware and cloud decision engine, and Cloudflare-native MCP server. Built on schema-validated YAML with source citations and freshness checks, serving both an Astro Starlight wiki and a live Streamable HTTP MCP endpoint from a single Worker.
                         </p>
                         <div class="project-tags">
-                            <span>2.5D Parallax</span>
-                            <span>4K Multi-Plane</span>
-                            <span>Gemini Nano Banana</span>
-                            <span>Vanilla JS</span>
+                            <span>TypeScript</span>
+                            <span>Astro Starlight</span>
+                            <span>React</span>
+                            <span>Cloudflare Workers</span>
+                            <span>MCP</span>
                         </div>
                         <div class="project-links">
-                            <a href="/night-route/">Experience The Night Route<span class="visually-hidden"> interactive 2.5D scroll story</span></a>
+                            <a href="https://localai.smartlikeacrow.com/" target="_blank" rel="noopener noreferrer">Explore live<span class="visually-hidden"> (LocalMaxxing)</span></a>
+                            <a href="https://github.com/CrowBe/localmaxxing" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for LocalMaxxing</span></a>
+                        </div>
+                    </div>
+                </article>
+                </li>
+
+                <li>
+                <article class="project-card">
+                    <div class="project-image-container">
+                        <img src="resources/images/weave-concept.svg" alt="Weave architecture: Tapestry chat and Attention Deck over Loom deterministic runtime coordinating concurrent objectives with Fabric, Weft, and Gauge" width="1200" height="675" loading="lazy" />
+                    </div>
+                    <div class="project-body">
+                        <header class="card-header">
+                            <h3 id="project-head-weave">Weave</h3>
+                        </header>
+                        <p class="project-description">
+                            An agent delegation system built around one continuous conversation for many concurrent objectives. Independent work keeps moving in the background while you steer it in chat, with an Attention Deck surfacing decisions and blockers. Its deterministic runtime (Loom) tracks corrections, guards against stale results with revision checks, and enforces explicit execution permissions.
+                        </p>
+                        <div class="project-tags">
+                            <span>TypeScript</span>
+                            <span>Agent Runtime</span>
+                            <span>Loom &amp; Tapestry</span>
+                            <span>Concurrent Delegation</span>
+                            <span>Permissions</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/CrowBe/weave" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Weave</span></a>
                         </div>
                     </div>
                 </article>
@@ -290,93 +303,11 @@
                     </div>
                 </article>
                 </li>
-
-                <li>
-                <article class="project-card">
-                    <div class="project-image-container">
-                        <img src="resources/images/weave-concept.svg" alt="Weave concept: Jev weighs options, policy bounds action, and inference returns evidence" width="1200" height="675" loading="lazy" />
-                    </div>
-                    <div class="project-body">
-                        <header class="card-header">
-                            <h3 id="project-head-weave">Weave</h3>
-                        </header>
-                        <p class="project-description">
-                            An experimental goal-directed runtime for software that can build the capabilities it needs and improve how it works. Weave combines bounded model judgement with explicit authority, replayable evidence, capability crystallisation through TDD and measured optimisation.
-                        </p>
-                        <div class="project-tags">
-                            <span>TypeScript</span>
-                            <span>Agent Runtime</span>
-                            <span>Jev</span>
-                            <span>Evaluation</span>
-                            <span>Capability Crystallisation</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/CrowBe/weave" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Weave</span></a>
-                        </div>
-                    </div>
-                </article>
-                </li>
-
-                <li>
-                <article class="project-card">
-                    <div class="project-image-container">
-                        <picture>
-                            <source srcset="resources/images/scrolless-feed-current.avif" type="image/avif">
-                            <source srcset="resources/images/scrolless-feed-current.webp" type="image/webp">
-                            <img src="resources/images/scrolless-feed-current.png" alt="ScrolLess app showing a populated feed from several sources" width="390" height="844" loading="lazy" />
-                        </picture>
-                    </div>
-                    <div class="project-body">
-                        <header class="card-header">
-                            <h3 id="project-head-scrolless">ScrolLess</h3>
-                        </header>
-                        <p class="project-description">
-                            A device-first feed aggregator where a personal agent uses your logged-in browser sessions to collect content, while the server stays out of the platform-integration layer and relays encrypted payloads to the PWA.
-                        </p>
-                        <div class="project-tags">
-                            <span>Preact / TypeScript</span>
-                            <span>Fastify</span>
-                            <span>Personal Agents</span>
-                            <span>MCP</span>
-                            <span>Web Push</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/CrowBe/ScrolLess" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for ScrolLess</span></a>
-                            <a href="/writing/agentic-content-apps.html">Read the article<span class="visually-hidden"> on ScrolLess</span></a>
-                        </div>
-                    </div>
-                </article>
-                </li>
-
-                <li>
-                <article class="project-card">
-                    <div class="project-image-container">
-                        <picture>
-                            <source srcset="resources/images/portfolio-agent-demo.avif" type="image/avif">
-                            <source srcset="resources/images/portfolio-agent-demo.webp" type="image/webp">
-                            <img src="resources/images/portfolio-agent-demo.png" alt="Ask about Ben chat panel with a sample conversation using a mocked on-device model" width="1280" height="720" loading="lazy" />
-                        </picture>
-                    </div>
-                    <div class="project-body">
-                        <header class="card-header">
-                            <h3 id="project-head-portfolio-agent">This Site's Agent</h3>
-                        </header>
-                        <p class="project-description">
-                            The portfolio doubles as an agent-interface experiment: an on-device browser model can answer questions about my work through explicit site functions, with those same capabilities exposed as WebMCP tools and connected to page-level interactions.
-                        </p>
-                        <div class="project-tags">
-                            <span>On-device LLM</span>
-                            <span>WebMCP</span>
-                            <span>Tool Use</span>
-                            <span>Web APIs</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/CrowBe/crowbe.github.io" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for This Site's Agent</span></a>
-                        </div>
-                    </div>
-                </article>
-                </li>
             </ul>
+            <div class="projects-foot">
+                <p class="projects-foot-note">Also actively building AgentFabric, ScrolLess, Edge Agent Lab, Residual Survivors, and more.</p>
+                <p class="projects-view-all"><a href="/projects/">See all active projects &rarr;</a></p>
+            </div>
         </div>
     </section>
 
@@ -568,6 +499,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
     </button>
     <script defer src="resources/scripts/websitescripts.js"></script>
+    <script defer src="resources/scripts/route-trail.js"></script>
     <!-- site-focus builds the index of what agents can point at; site-tools
          and ask-ben both call into it, and guide-sprite animates the result. -->
     <script defer src="resources/scripts/site-focus.js"></script>

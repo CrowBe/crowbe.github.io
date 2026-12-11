@@ -33,10 +33,12 @@ const ABOUT_BEN = {
     "Technical leadership: code review, cross-team pairing, internal documentation, and developer education.",
   ],
   projects: [
+    "LocalMaxxing (live at localai.smartlikeacrow.com): data-first local AI inference knowledge base, interactive hardware/cloud decision engine, and Cloudflare-native Streamable HTTP MCP server backed by schema-validated YAML.",
+    "Weave (active development): agent delegation system built around one continuous conversation for many concurrent objectives, combining Loom (deterministic single-writer runtime with revision checks and scoped permissions) and Tapestry (chat plus Attention Deck).",
     "Reno Layouts (deployed): browser-based renovation floor-plan studio (TypeScript, React, three.js) where an agent edits the live 2D/3D model through WebMCP tools.",
-    "Weave (active development): goal-directed agent runtime that weighs available actions over explicit state, applies policy and authority boundaries, and requests inference as a tool when needed.",
-    "ScrolLess (active development): agent-powered feed aggregator with an end-to-end-encrypted relay — MCP server plus Fastify backend, Preact PWA client, and Web Push.",
-    "This site's agent (deployed): on-device browser model that answers questions about Ben's work through explicit site functions, also exposed as WebMCP tools.",
+    "ScrolLess (active development): self-hosted personal feed with a stopping point — MCP ingestion into finite swipe sessions with local explainable ranking and discovery slots.",
+    "AgentFabric (active development): persistent MCP gateway giving an operator one endpoint to authenticate, scope, and route tools, prompts, resources, and agent skills.",
+    "Full index of active public projects (including Edge Agent Lab, Residual Survivors, VerbEndings, Schedule My Agents, Hermes Jobs, and This Site's Agent) is at /projects/.",
   ],
   education: [
     "Coder Academy: Diploma of Information Technology (MERN stack, Ruby on Rails), 2019.",

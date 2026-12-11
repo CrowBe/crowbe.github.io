@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Index of active projects by Ben Crow across agent systems, local AI inference, web tools, and games.">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("color-scheme") || localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            document.querySelector('meta[name="color-scheme"]').content = stored;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Fira+Code:wght@400..600&display=swap">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/index.css">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/projects.css">
+    <meta name="theme-color" content="#0B1020">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/resources/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/resources/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/resources/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/resources/icons/site.webmanifest">
+    <title>Active Projects — Ben Crow</title>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/resources/*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <nav aria-label="Primary">
+        <div class="nav-surface">
+            <div class="nav-inner">
+                <a href="/" class="nav-brand">Ben Crow</a>
+                <button type="button" class="nav-toggle" popovertarget="nav-links" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                <div id="nav-links" class="nav-links" popover>
+                    <a href="/#about">About</a>
+                    <a href="/projects/" aria-current="page">Projects</a>
+                    <a href="/writing/">Writing</a>
+                    <a href="/#contact">Contact</a>
+                    <button type="button" class="theme-toggle" aria-label="Change theme">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="contrast-bar"></div>
+        </div>
+    </nav>
+
+    <div class="projects-hero">
+        <h1><em>Active Projects</em></h1>
+        <p>Public builds and ongoing experiments across agent systems, local AI inference, web tools, and games.</p>
+    </div>
+
+    <main id="main-content" class="projects-index" tabindex="-1">
+        <a href="/#projects" class="projects-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back to highlights
+        </a>
+
+        <p class="projects-intro-note">An index of active public repositories as of December 2026. Highlighted projects on the home page are marked Featured.</p>
+
+        <section class="projects-group" aria-labelledby="group-agents">
+            <h2 id="group-agents" class="projects-group-heading">Agent Systems &amp; Tools</h2>
+            <ul class="project-index-list">
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">AgentFabric</h3>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">A persistent MCP gateway that gives an operator one endpoint to authenticate, scope, and route tools, prompts, resources, and agent skills with lifecycle management.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">TypeScript · Node.js · MCP</span>
+                        <div class="project-index-links">
+                            <a href="https://github.com/CrowBe/AgentFabric" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for AgentFabric</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Weave</h3>
+                        <span class="project-index-badge">Featured</span>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">An agent delegation system built around one continuous conversation for many concurrent objectives. Combines Loom (a deterministic single-writer runtime with revision checks and scoped permissions) with Tapestry (chat plus an Attention Deck), Fabric capabilities, Weft traces, and Gauge evals.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">TypeScript · Agent Runtime · Loom &amp; Tapestry</span>
+                        <div class="project-index-links">
+                            <a href="https://github.com/CrowBe/weave" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Weave</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Schedule My Agents</h3>
+                        <span class="project-index-date">Nov 2026</span>
+                    </div>
+                    <p class="project-index-desc">A self-hosted bridge that lets you invite agents through your normal calendar instead of custom cron UIs, delivering signed MCP events when an invitation arrives and when scheduled work is due.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">TypeScript · MCP Events · Google Calendar</span>
+                        <div class="project-index-links">
+                            <a href="https://github.com/CrowBe/schedule-my-agents" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Schedule My Agents</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Hermes Jobs</h3>
+                        <span class="project-index-date">Nov 2026</span>
+                    </div>
+                    <p class="project-index-desc">A Hermes Agent plugin that bidirectionally syncs cron jobs with a dedicated Google Calendar. Moving an event can reschedule the underlying job after a dry run and confirmation.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">Python · Hermes Agent · Google Calendar</span>
+                        <div class="project-index-links">
+                            <a href="https://x.com/BenCrow95406267/status/2120070542216871938" target="_blank" rel="noopener noreferrer">Video demo<span class="visually-hidden"> for Hermes Jobs</span></a>
+                            <a href="https://github.com/CrowBe/hermes-jobs" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Hermes Jobs</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">ScrolLess</h3>
+                        <span class="project-index-date">Oct 2026</span>
+                    </div>
+                    <p class="project-index-desc">A self-hosted personal feed with a stopping point. An MCP-capable agent collects readable items from sources you choose into finite swipe sessions, with local explainable ranking (&ldquo;Why this card?&rdquo;) and configurable discovery slots.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">TypeScript · Fastify · Preact · SQLite · MCP</span>
+                        <div class="project-index-links">
+                            <a href="https://github.com/CrowBe/ScrolLess" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for ScrolLess</span></a>
+                            <a href="/writing/agentic-content-apps.html">Read the series<span class="visually-hidden"> on ScrolLess</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Skill Canvas</h3>
+                        <span class="project-index-date">Oct 2026</span>
+                    </div>
+                    <p class="project-index-desc">A browser-based Agent Skills workbench built with WebMCP and IndexedDB to visualize and lint skills, compare revisions, and record evaluations alongside a browser agent.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">TypeScript · WebMCP · IndexedDB</span>
+                        <div class="project-index-links">
+                            <a href="https://github.com/CrowBe/SkillCanvas" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Skill Canvas</span></a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="projects-group" aria-labelledby="group-local-ai">
+            <h2 id="group-local-ai" class="projects-group-heading">Local AI &amp; Inference</h2>
+            <ul class="project-index-list">
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">LocalMaxxing</h3>
+                        <span class="project-index-badge">Featured</span>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">Data-first local AI inference knowledge base, interactive hardware and cloud decision engine, and Cloudflare-native MCP server backed by schema-validated YAML and source citations.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">TypeScript · Astro Starlight · React · Cloudflare Workers · MCP</span>
+                        <div class="project-index-links">
+                            <a href="https://localai.smartlikeacrow.com/" target="_blank" rel="noopener noreferrer">Explore live<span class="visually-hidden"> (LocalMaxxing)</span></a>
+                            <a href="https://github.com/CrowBe/localmaxxing" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for LocalMaxxing</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Edge Agent Lab</h3>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">Model-agnostic workbench for building, benchmarking, and tuning low-latency local coding agents (llama.cpp + pi) on consumer edge hardware.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">Python · llama.cpp · pi</span>
+                        <div class="project-index-links">
+                            <a href="https://github.com/CrowBe/edge-agent-lab" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Edge Agent Lab</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Harness Adapters Pipeline</h3>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">A repeatable pipeline for LoRA fine-tuning sparse MoE models (Colab + Unsloth), evaluating them locally with gBench, and releasing adapters on Hugging Face for coding harnesses.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">Python · Unsloth · gBench · LoRA</span>
+                        <div class="project-index-links">
+                            <a href="https://github.com/CrowBe/harness-adapters-pipeline" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Harness Adapters Pipeline</span></a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="projects-group" aria-labelledby="group-web">
+            <h2 id="group-web" class="projects-group-heading">Web &amp; Agent-Native Interfaces</h2>
+            <ul class="project-index-list">
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Reno Layouts</h3>
+                        <span class="project-index-badge">Featured</span>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">Client-side 2D/3D renovation floor-plan studio, forked from Alza, where an agent works the same live model through WebMCP tools covering surveyed geometry, rough-in, tile set-out, and construction sheets.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">TypeScript · React · three.js · WebMCP</span>
+                        <div class="project-index-links">
+                            <a href="https://layout-bench.vercel.app/" target="_blank" rel="noopener noreferrer">Try it live<span class="visually-hidden"> (Reno Layouts)</span></a>
+                            <a href="https://github.com/CrowBe/layout-bench" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Reno Layouts</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">The AI Tool Box</h3>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">A searchable, filterable AI tools catalog backed by JSON entries in the repository, powered by a shared catalog engine driving search, filters, and detail views.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">TypeScript · Next.js · React</span>
+                        <div class="project-index-links">
+                            <a href="https://the-ai-tool-box.vercel.app/" target="_blank" rel="noopener noreferrer">Open catalog<span class="visually-hidden"> (The AI Tool Box)</span></a>
+                            <a href="https://github.com/CrowBe/TheAiToolBox" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for The AI Tool Box</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">This Site&rsquo;s Agent</h3>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">An agent-interface experiment built into this portfolio: an on-device browser model answers questions through explicit site functions, exposed as WebMCP tools that scroll and highlight the page.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">On-device LLM · WebMCP · Web APIs</span>
+                        <div class="project-index-links">
+                            <a href="https://github.com/CrowBe/crowbe.github.io" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for This Site&rsquo;s Agent</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Smart Like a Crow</h3>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">Umbrella landing page connecting my portfolio, LocalMaxxing, and ongoing software and local AI work.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">HTML · CSS · Cloudflare Workers</span>
+                        <div class="project-index-links">
+                            <a href="https://smartlikeacrow.com/" target="_blank" rel="noopener noreferrer">Visit site<span class="visually-hidden"> (Smart Like a Crow)</span></a>
+                            <a href="https://github.com/CrowBe/smartlikeacrow" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Smart Like a Crow</span></a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="projects-group" aria-labelledby="group-games">
+            <h2 id="group-games" class="projects-group-heading">Games &amp; Benchmarks</h2>
+            <ul class="project-index-list">
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Residual Survivors</h3>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">A mobile-first 2.5D pixel survival game set in the VerbEndings world. Steer around waves of enemies, auto-attack in your direction of movement, and survive a fifteen-minute run.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">TypeScript · PixiJS · Vite</span>
+                        <div class="project-index-links">
+                            <a href="https://residual-survivors.vercel.app/" target="_blank" rel="noopener noreferrer">Play live<span class="visually-hidden"> (Residual Survivors)</span></a>
+                            <a href="https://github.com/CrowBe/residual-survivors" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Residual Survivors</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">VerbEndings</h3>
+                        <span class="project-index-date">Dec 2026</span>
+                    </div>
+                    <p class="project-index-desc">A 3D Godot game where players draft verb pairs that define their abilities, then launch into rotating PvE, PvP, and puzzle trials. Includes a development wiki documenting the world and mechanics.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">Godot · GDScript</span>
+                        <div class="project-index-links">
+                            <a href="https://ben.smartlikeacrow.com/VerbEndings/" target="_blank" rel="noopener noreferrer">Dev wiki<span class="visually-hidden"> for VerbEndings</span></a>
+                            <a href="https://github.com/CrowBe/VerbEndings" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for VerbEndings</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project-index-item">
+                    <div class="project-index-head">
+                        <h3 class="project-index-name">Browser Games Bench</h3>
+                        <span class="project-index-date">Nov 2026</span>
+                    </div>
+                    <p class="project-index-desc">Evaluates coding models and harnesses by giving each the same prompt to build a browser game for a young child, playable side by side and targeting Safari on a first-generation iPad mini.</p>
+                    <div class="project-index-meta">
+                        <span class="project-index-stack">HTML · JavaScript · Agent Evals</span>
+                        <div class="project-index-links">
+                            <a href="https://github.com/CrowBe/browser-games-bench" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> for Browser Games Bench</span></a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Benjamin Crow.</p>
+    </footer>
+    <button type="button" class="fab-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+    </button>
+    <script defer src="/resources/scripts/writingscripts.js"></script>
+    <script defer src="/resources/scripts/view-transitions.js"></script>
+</body>
+</html>

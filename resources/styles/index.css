@@ -296,6 +296,48 @@
   :root:active-view-transition-type(backwards)::view-transition-new(root) {
     animation: vt-enter-left 0.36s both cubic-bezier(0.2, 0, 0.2, 1);
   }
+  /* Continuing down the career route (/ -> /experience/#stop-2020):
+     pages glide vertically along the trail while the crow flies across. */
+  :root:active-view-transition-type(route-continue)::view-transition-old(root) {
+    animation: vt-route-exit 0.36s both cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  :root:active-view-transition-type(route-continue)::view-transition-new(root) {
+    animation: vt-route-enter 0.44s both cubic-bezier(0.2, 0, 0, 1);
+  }
+  :root:active-view-transition-type(route-continue)::view-transition-group(route-crow-handoff) {
+    animation-duration: 0.68s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 100;
+  }
+  :root:active-view-transition-type(route-continue)::view-transition-image-pair(route-crow-handoff) {
+    animation: crow-handoff-arc 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes vt-route-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+}
+@keyframes vt-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+@keyframes crow-handoff-arc {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  38% {
+    transform: translate(18px, -28px) scale(1.22) rotate(-14deg);
+  }
+  72% {
+    transform: translate(8px, -12px) scale(1.08) rotate(6deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
 }
 @keyframes vt-exit-left {
   to {
@@ -1178,8 +1220,61 @@ main > section:last-child {
 .route {
   margin-top: clamp(4rem, 9vh, 6rem);
 }
-.route .sub-title {
+.route-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 2rem;
+  max-width: 60rem;
   margin-bottom: 3.75rem; /* headroom for the crow perched on "now" */
+}
+.route .sub-title {
+  margin-bottom: 0;
+}
+.night-route-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--ring) border-box;
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  translate: 0 0;
+  transition: color 180ms ease-out, box-shadow 200ms ease-out, translate 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.night-route-cta:visited {
+  color: var(--text);
+}
+.night-route-cta:is(:hover, :focus-visible) {
+  --ring: var(--sheen);
+  color: var(--coral-text);
+  box-shadow: 0 12px 28px -16px color-mix(in oklab, var(--sheen-1) 70%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .night-route-cta:is(:hover, :focus-visible) {
+    translate: 0 -1px;
+  }
+  .night-route-arrow {
+    transition: translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .night-route-cta:is(:hover, :focus-visible) .night-route-arrow {
+    translate: 3px 0;
+  }
+}
+.night-route-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--coral) 65%, transparent);
 }
 
 .route-list {
@@ -1367,7 +1462,8 @@ main > section:last-child {
   overflow: visible;
 }
 .route-crow-perch,
-.route-crow-land {
+.route-crow-land,
+.route-crow-handoff {
   position: absolute;
   width: var(--crow-w);
   height: var(--crow-w);
@@ -1378,6 +1474,31 @@ main > section:last-child {
 .route-crow-land {
   left: calc(var(--crow-x1) - var(--crow-w) * 0.567);
   top: calc(var(--crow-y1) - 9px - var(--crow-w) * 0.91);
+}
+.route-crow-handoff {
+  left: calc(var(--crow-xh) - var(--crow-w) * 0.567);
+  top: calc(var(--crow-yh) - 9px - var(--crow-w) * 0.91);
+  display: none;
+}
+.route-list.is-route-handoff-out .route-crow-land {
+  display: block;
+  opacity: 1;
+  animation: none;
+  view-transition-name: route-crow-handoff;
+}
+.route-list.is-route-handoff-out :is(.route-crow-perch, .route-crow-flyer) {
+  opacity: 0;
+  animation: none;
+}
+.route-list.is-route-handoff-in .route-crow-handoff {
+  display: block;
+  opacity: 1;
+  animation: none;
+  view-transition-name: route-crow-handoff;
+}
+.route-list.is-route-handoff-in :is(.route-crow-perch, .route-crow-flyer, .route-crow-land) {
+  opacity: 0;
+  animation: none;
 }
 .route-crow-flyer,
 .route-crow-land {
@@ -1433,9 +1554,43 @@ main > section:last-child {
     }
     .route-crow-flyer svg {
       animation-name: crow-wingbeat;
-      animation-iteration-count: 26;
+      animation-iteration-count: var(--route-flaps, 26);
     }
   }
+}
+.route-list.is-compact {
+  --route-flaps: 14;
+}
+.route-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  max-width: 60rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.route-foot-note {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 0.95em;
+  color: var(--muted);
+}
+.route-view-all {
+  margin: 0;
+}
+.route-view-all a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--accent);
+}
+.route-view-all a:visited {
+  color: var(--accent);
+}
+.route-view-all a:hover {
+  color: var(--coral-text);
 }
 @keyframes trail-follow {
   from {
@@ -1639,6 +1794,37 @@ main > section:last-child {
     gap: 3.5rem;
     align-items: center;
   }
+}
+
+.projects-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-top: clamp(2.75rem, 6vh, 4rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.projects-foot-note {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 0.95em;
+  color: var(--muted);
+}
+.projects-view-all {
+  margin: 0;
+}
+.projects-view-all a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--accent);
+}
+.projects-view-all a:visited {
+  color: var(--accent);
+}
+.projects-view-all a:hover {
+  color: var(--coral-text);
 }
 
 /* ── Writing ── */
@@ -2157,9 +2343,11 @@ html.no-scroll-timeline .fab-top.visible {
     forced-color-adjust: none;
   }
   .project-image-container,
+  .night-route-cta,
   .icon-bar a {
     border-color: ButtonBorder;
   }
+  .night-route-cta:is(:hover, :focus-visible),
   .icon-bar a:is(:hover, :focus-visible) {
     border-color: Highlight;
   }

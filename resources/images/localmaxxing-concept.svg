@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="lm-title lm-desc">
+  <title id="lm-title">LocalMaxxing: Schema-validated YAML knowledge base powering an interactive decision engine and MCP server</title>
+  <desc id="lm-desc">Structured YAML datasets for models, hardware, quantization and engines validate into a zero-FS runtime bundle served by a unified Cloudflare Worker as both an Astro Starlight wiki with interactive calculators and a Streamable HTTP MCP endpoint.</desc>
+  <defs>
+    <linearGradient id="lm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d112b"/>
+      <stop offset="100%" stop-color="#17214a"/>
+    </linearGradient>
+    <linearGradient id="lm-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d7cff"/>
+      <stop offset="50%" stop-color="#3fd0c9"/>
+      <stop offset="100%" stop-color="#a77aff"/>
+    </linearGradient>
+    <linearGradient id="lm-coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f95f5b"/>
+      <stop offset="100%" stop-color="#d84970"/>
+    </linearGradient>
+    <marker id="lm-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#8fa8ed"/>
+    </marker>
+    <marker id="lm-arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#3fd0c9"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#lm-bg)"/>
+  <circle cx="1010" cy="115" r="190" fill="#3d63c0" opacity="0.16"/>
+  <circle cx="200" cy="590" r="160" fill="#f95f5b" opacity="0.08"/>
+
+  <!-- Header -->
+  <text x="64" y="88" fill="#eceef9" font-family="'Familjen Grotesk', system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="-1">LocalMaxxing</text>
+  <text x="64" y="130" fill="#a3a9c5" font-family="'Familjen Grotesk', system-ui, sans-serif" font-size="24">Data-first local AI inference wiki, decision engine &amp; Cloudflare MCP</text>
+
+  <!-- Left column: Schema-validated YAML -->
+  <g font-family="'Familjen Grotesk', system-ui, sans-serif">
+    <rect x="64" y="186" width="290" height="412" rx="22" fill="#1b1f46" stroke="#4c5d9e" stroke-width="2.5"/>
+    <text x="92" y="234" fill="#acbaf5" font-size="16" font-weight="600" letter-spacing="1.4">SINGLE SOURCE OF TRUTH</text>
+    <text x="92" y="270" fill="#eceef9" font-size="28" font-weight="700">Validated YAML</text>
+
+    <g font-family="'Fira Code', monospace" font-size="17">
+      <rect x="92" y="298" width="234" height="44" rx="10" fill="#131735" stroke="#393e67"/>
+      <text x="110" y="326" fill="#3fd0c9">models.yaml</text>
+
+      <rect x="92" y="354" width="234" height="44" rx="10" fill="#131735" stroke="#393e67"/>
+      <text x="110" y="382" fill="#acbaf5">hardware.yaml</text>
+
+      <rect x="92" y="410" width="234" height="44" rx="10" fill="#131735" stroke="#393e67"/>
+      <text x="110" y="438" fill="#a77aff">quantization.yaml</text>
+
+      <rect x="92" y="466" width="234" height="44" rx="10" fill="#131735" stroke="#393e67"/>
+      <text x="110" y="494" fill="#f98b88">engines + sources</text>
+    </g>
+
+    <text x="92" y="550" fill="#a3a9c5" font-size="18">evidence_tier · observed_at</text>
+    <text x="92" y="576" fill="#a3a9c5" font-size="18">strict source_ids integrity</text>
+  </g>
+
+  <!-- Connector 1 -->
+  <path d="M354 392 H430" fill="none" stroke="#8fa8ed" stroke-width="3.5" marker-end="url(#lm-arrow)"/>
+
+  <!-- Middle column: Core Runtime Bundle -->
+  <g font-family="'Familjen Grotesk', system-ui, sans-serif">
+    <rect x="438" y="226" width="268" height="332" rx="26" fill="#1e234f" stroke="url(#lm-sheen)" stroke-width="3.5"/>
+    <text x="572" y="276" fill="#3fd0c9" font-size="16" font-weight="600" letter-spacing="1.4" text-anchor="middle">UNIFIED WORKER</text>
+    <text x="572" y="316" fill="#eceef9" font-size="32" font-weight="700" text-anchor="middle">@core/runtime</text>
+    <text x="572" y="354" fill="#a3a9c5" font-size="19" text-anchor="middle">zero-FS kb-bundle.json</text>
+
+    <rect x="468" y="384" width="208" height="48" rx="12" fill="url(#lm-coral)"/>
+    <text x="572" y="415" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">Decision Engine</text>
+
+    <text x="572" y="470" fill="#cdd0e2" font-size="18" text-anchor="middle">VRAM &amp; tok/s calculators</text>
+    <text x="572" y="498" fill="#cdd0e2" font-size="18" text-anchor="middle">Local vs. cloud economics</text>
+    <text x="572" y="526" fill="#cdd0e2" font-size="18" text-anchor="middle">llms.txt + llms-full.txt</text>
+  </g>
+
+  <!-- Connectors to Right Surfaces -->
+  <path d="M706 330 C746 330 746 284 786 284" fill="none" stroke="#8fa8ed" stroke-width="3.5" marker-end="url(#lm-arrow)"/>
+  <path d="M706 454 C746 454 746 500 786 500" fill="none" stroke="#3fd0c9" stroke-width="3.5" marker-end="url(#lm-arrow-teal)"/>
+
+  <!-- Right top: Astro Starlight Wiki -->
+  <g font-family="'Familjen Grotesk', system-ui, sans-serif">
+    <rect x="794" y="186" width="342" height="192" rx="22" fill="#1b1f46" stroke="#6d7cff" stroke-width="2.5"/>
+    <text x="822" y="232" fill="#acbaf5" font-size="16" font-weight="600" letter-spacing="1.4">FOR HUMANS</text>
+    <text x="822" y="270" fill="#eceef9" font-size="28" font-weight="700">Astro Starlight Wiki</text>
+    <text x="822" y="308" fill="#cdd0e2" font-size="19">5 interactive React dashboards</text>
+    <text x="822" y="338" fill="#a3a9c5" font-size="18">Pagefind search · KaTeX · recipes</text>
+    <text x="822" y="366" fill="#f98b88" font-family="'Fira Code', monospace" font-size="15">localai.smartlikeacrow.com</text>
+  </g>
+
+  <!-- Right bottom: MCP Server -->
+  <g font-family="'Familjen Grotesk', system-ui, sans-serif">
+    <rect x="794" y="406" width="342" height="192" rx="22" fill="#1b1f46" stroke="#3fd0c9" stroke-width="2.5"/>
+    <text x="822" y="452" fill="#3fd0c9" font-size="16" font-weight="600" letter-spacing="1.4">FOR AGENTS</text>
+    <text x="822" y="490" fill="#eceef9" font-size="28" font-weight="700">Cloudflare MCP</text>
+    <text x="822" y="528" fill="#cdd0e2" font-size="19">Streamable HTTP + local stdio</text>
+    <text x="822" y="558" fill="#a3a9c5" font-size="18">Query models, fit &amp; upgrade paths</text>
+    <text x="822" y="586" fill="#3fd0c9" font-family="'Fira Code', monospace" font-size="15">localai.smartlikeacrow.com/mcp</text>
+  </g>
+</svg>
