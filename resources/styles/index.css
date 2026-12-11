@@ -2110,32 +2110,148 @@ main > section:last-child {
 }
 
 
-/* Both writing sets are real three-part series, so they get numbers. */
+/* Both writing sets are real multi-part series, so they get numbers. */
+.writing-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+.writing-intro .section-tagline {
+  margin-bottom: 0;
+}
+.series-toggle-all {
+  appearance: none;
+  padding: 0.45rem 0.85rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.series-toggle-all[hidden] {
+  display: none;
+}
+.series-toggle-all[aria-expanded="true"] .series-toggle-all-expand,
+.series-toggle-all[aria-expanded="false"] .series-toggle-all-collapse {
+  display: none;
+}
+.series-toggle-all:focus-visible {
+  outline: 2px solid var(--coral-text);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .series-toggle-all:hover {
+    color: var(--coral-text);
+    border-color: color-mix(in oklab, var(--accent) 50%, transparent);
+  }
+}
+
 .writing-series {
   padding: 0;
 }
 .writing-series + .writing-series {
-  margin-top: clamp(2.5rem, 6vh, 3.5rem);
+  margin-top: 0.85rem;
 }
 .series-heading {
-  margin: 0 0 1.25rem;
-  font-size: var(--step-3);
+  margin: 0;
+  font-size: var(--step-2);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
 }
-.series-heading span {
+.series-trigger {
+  appearance: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.series-trigger:focus-visible {
+  outline: 2px solid var(--coral-text);
+  outline-offset: 3px;
+}
+.series-chevron {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.14em;
+  color: var(--muted);
+  rotate: 0deg;
+}
+.series-trigger[aria-expanded="false"] .series-chevron {
+  rotate: -90deg;
+}
+.series-heading-text {
   display: block;
-  margin-top: 0.35rem;
-  font-size: var(--step-0);
+  min-width: 0;
+}
+.series-title {
+  display: block;
+}
+.series-meta {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--step--1);
   font-weight: 500;
   letter-spacing: 0;
+  line-height: 1.4;
   color: var(--muted);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .series-trigger {
+    transition: border-color 180ms ease-out, color 180ms ease-out;
+  }
+  .series-chevron {
+    transition: rotate 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .series-trigger:hover {
+    border-color: color-mix(in oklab, var(--accent) 50%, transparent);
+  }
+  .series-trigger:hover .series-title,
+  .series-trigger:hover .series-chevron {
+    color: var(--coral-text);
+  }
+}
+
+.series-panel {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+  block-size: auto;
+}
+.series-panel[hidden="until-found"] {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .series-panel {
+    transition: block-size 280ms cubic-bezier(0.22, 1, 0.36, 1), content-visibility 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
 .series-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0.9rem 0 0.25rem;
   display: grid;
   gap: 1rem;
   counter-reset: part;
@@ -2173,7 +2289,31 @@ main > section:last-child {
   background-clip: text;
 }
 @media (min-width: 900px) {
+  .writing-series + .writing-series {
+    margin-top: clamp(2.5rem, 6vh, 3.5rem);
+  }
+  .series-heading {
+    font-size: var(--step-3);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .series-trigger {
+    padding: 0.25rem 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+  }
+  .series-chevron {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.2em;
+  }
+  .series-meta {
+    margin-top: 0.35rem;
+    font-size: var(--step-0);
+  }
   .series-list {
+    padding: 1.25rem 0 0;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
   }

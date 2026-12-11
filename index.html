@@ -373,9 +373,24 @@
     <section class="writing-section" id="writing">
         <div class="wrap">
             <h2 class="section-title">Writing</h2>
-            <p class="section-tagline">Notes on agentic AI and the software, workflows and human systems adapting around it.</p>
-            <div class="writing-series">
-                <h3 class="series-heading">Getting Away from the Chat Loop<span>Rethinking the personal agent stack · four-part series, December 2026</span></h3>
+            <div class="writing-intro">
+                <p class="section-tagline">Notes on agentic AI and the software, workflows and human systems adapting around it.</p>
+                <button type="button" class="series-toggle-all" aria-expanded="true" hidden>
+                    <span class="series-toggle-all-expand">Expand all</span>
+                    <span class="series-toggle-all-collapse">Collapse all</span>
+                </button>
+            </div>
+            <div class="writing-series" data-series-accordion>
+                <h3 class="series-heading">
+                    <button type="button" class="series-trigger" aria-expanded="true" aria-controls="series-panel-chat-loop">
+                        <svg class="series-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        <span class="series-heading-text">
+                            <span class="series-title">Getting Away from the Chat Loop</span>
+                            <span class="series-meta">Moving personal agents beyond turn-by-turn chat · 4 parts · December 2026</span>
+                        </span>
+                    </button>
+                </h3>
+                <div class="series-panel" id="series-panel-chat-loop">
                 <ol class="series-list">
                     <li class="writing-card">
                         <a href="/writing/self-optimising-harnesses.html" class="writing-card-link">
@@ -386,7 +401,7 @@
                                 <span class="writing-card-series"><span class="visually-hidden">Getting Away from the Chat Loop, </span>Part 1 of 4, start here</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                Supervising chat loops turns the human into the bottleneck. Code Mode and Harness² point to harnesses that compile repeated reasoning downward into code, rules and model layers.
+                                Supervising chat loops makes the human the bottleneck. Code Mode and Harness² point to harnesses that push repeated reasoning down into code, rules and faster models.
                             </p>
                         </a>
                     </li>
@@ -399,7 +414,7 @@
                                 <span class="writing-card-series"><span class="visually-hidden">Getting Away from the Chat Loop, </span>Part 2 of 4</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                Even if cheaper frontier models erase today's memory crutches, four barriers still stand in the way: orchestration handoffs, lab incentives, verification boundaries and niche hardware.
+                                Cheaper frontier models won't break the chat loop on their own. Four harder problems remain: messy handoffs, lab incentives, verification and hardware.
                             </p>
                         </a>
                     </li>
@@ -412,7 +427,7 @@
                                 <span class="writing-card-series"><span class="visually-hidden">Getting Away from the Chat Loop, </span>Part 3 of 4</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                Ambient hybrid routing, AI-native hardware, voice-first dynamic interfaces and household-scale sharing sketch a path from DIY setups to everyday personal agents.
+                                Most personal agent setups still feel like home-lab projects. Hybrid routing, voice-first interfaces, dedicated hardware and household sharing sketch what an everyday version could look like.
                             </p>
                         </a>
                     </li>
@@ -425,15 +440,25 @@
                                 <span class="writing-card-series"><span class="visually-hidden">Getting Away from the Chat Loop, </span>Part 4 of 4</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                The cost of a user's attention changes from moment to moment. Treating attention as a first-class harness variable alongside compute and autonomy shows what living with a personal agent could feel like.
+                                Your attention costs more at some moments than others. Designing around attention — not just compute and autonomy — changes what living with a personal agent feels like.
                             </p>
                         </a>
                     </li>
                 </ol>
+                </div>
             </div>
 
-            <div class="writing-series">
-                <h3 class="series-heading">When Agents Join the Team<span>A three-part series, May 2026</span></h3>
+            <div class="writing-series" data-series-accordion>
+                <h3 class="series-heading">
+                    <button type="button" class="series-trigger" aria-expanded="true" aria-controls="series-panel-agents-team">
+                        <svg class="series-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        <span class="series-heading-text">
+                            <span class="series-title">When Agents Join the Team</span>
+                            <span class="series-meta">What changes for teams and managers when agents arrive · 3 parts · May 2026</span>
+                        </span>
+                    </button>
+                </h3>
+                <div class="series-panel" id="series-panel-agents-team">
                 <ol class="series-list">
                     <li class="writing-card">
                         <a href="/writing/hr-next-sociotechnical-moment.html" class="writing-card-link">
@@ -444,7 +469,7 @@
                                 <span class="writing-card-series"><span class="visually-hidden">When Agents Join the Team, </span>Part 1 of 3, start here</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                AI can expand individual capacity faster than organisations learn to absorb it. The efficiency gain is real, and so is the work required to capture it.
+                                AI expands individual capacity faster than organisations can absorb it. Turning that extra output into real progress takes deliberate work on workflows and habits.
                             </p>
                         </a>
                     </li>
@@ -457,7 +482,7 @@
                                 <span class="writing-card-series"><span class="visually-hidden">When Agents Join the Team, </span>Part 2 of 3</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                Agents can automate administrative work done by managers, yet navigating uneven AI adoption makes good management more valuable.
+                                Agents can take over plenty of management admin, but uneven AI adoption makes coaching, clarity and judgement matter more than ever.
                             </p>
                         </a>
                     </li>
@@ -470,15 +495,25 @@
                                 <span class="writing-card-series"><span class="visually-hidden">When Agents Join the Team, </span>Part 3 of 3</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                As agents become more capable, we're turning proven human patterns for thinking and working into software.
+                                As agents get more capable, the best engineering gains come from turning proven human ways of thinking and working into software.
                             </p>
                         </a>
                     </li>
                 </ol>
+                </div>
             </div>
 
-            <div class="writing-series">
-                <h3 class="series-heading">Agentic Content Apps<span>A three-part series, April 2026</span></h3>
+            <div class="writing-series" data-series-accordion>
+                <h3 class="series-heading">
+                    <button type="button" class="series-trigger" aria-expanded="true" aria-controls="series-panel-content-apps">
+                        <svg class="series-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        <span class="series-heading-text">
+                            <span class="series-title">Agentic Content Apps</span>
+                            <span class="series-meta">When personal agents handle the feeds, not the app · 3 parts · April 2026</span>
+                        </span>
+                    </button>
+                </h3>
+                <div class="series-panel" id="series-panel-content-apps">
                 <ol class="series-list">
                     <li class="writing-card">
                         <a href="/writing/agentic-content-apps.html" class="writing-card-link">
@@ -489,7 +524,7 @@
                                 <span class="writing-card-series"><span class="visually-hidden">Agentic Content Apps, </span>Part 1 of 3, start here</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                Personal agents can move the integration layer out of content apps, leaving apps to compete on curation and experience instead.
+                                When personal agents handle fetching content, apps stop competing on integrations and have to win on curation and experience.
                             </p>
                         </a>
                     </li>
@@ -502,7 +537,7 @@
                                 <span class="writing-card-series"><span class="visually-hidden">Agentic Content Apps, </span>Part 2 of 3</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                The pattern is technically visible, yet platform access, trust, reliability, setup and product design still stand in the way.
+                                The architecture works today, but platform lock-in, trust, reliability and setup friction still keep it out of everyday use.
                             </p>
                         </a>
                     </li>
@@ -515,11 +550,12 @@
                                 <span class="writing-card-series"><span class="visually-hidden">Agentic Content Apps, </span>Part 3 of 3</span>
                             </p>
                             <p class="writing-card-excerpt">
-                                A walkthrough of the ScrolLess architecture: deterministic MCP workflows, a blind relay and on-device storage that enforces data ownership.
+                                How ScrolLess works under the hood: deterministic MCP workflows, a blind relay, and on-device storage so your data stays yours.
                             </p>
                         </a>
                     </li>
                 </ol>
+                </div>
             </div>
 
             <div class="writing-foot">

@@ -76,104 +76,148 @@
     </div>
 
     <main id="main-content" class="writing-list" tabindex="-1">
-        <p class="process-note">Note on process: every piece here is drafted with AI. I direct, source and edit for style, accuracy and cohesion — extending agentic patterns from code into writing.</p>
+        <div class="writing-list-bar">
+            <p class="process-note">Note on process: every piece here is drafted with AI. I direct, source and edit for style, accuracy and cohesion — extending agentic patterns from code into writing.</p>
+            <button type="button" class="series-toggle-all" aria-expanded="true" hidden>
+                <span class="series-toggle-all-expand">Expand all</span>
+                <span class="series-toggle-all-collapse">Collapse all</span>
+            </button>
+        </div>
 
-        <h2 class="list-heading">Series: Getting Away from the Chat Loop</h2>
-        <p class="article-excerpt">Rethinking the personal agent stack.</p>
+        <div class="writing-series-group" data-series-accordion>
+            <h2 class="list-heading">
+                <button type="button" class="series-trigger" aria-expanded="true" aria-controls="writing-series-chat-loop">
+                    <svg class="series-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span class="series-heading-text">
+                        <span class="series-title">Getting Away from the Chat Loop</span>
+                        <span class="series-meta">Moving personal agents beyond turn-by-turn chat · 4 parts · December 2026</span>
+                    </span>
+                </button>
+            </h2>
+            <div class="series-panel" id="writing-series-chat-loop">
+                <div class="series-cards">
+                    <a href="/writing/self-optimising-harnesses.html" class="article-card">
+                        <div class="article-meta">
+                            <span>December 2026</span>
+                            <span class="article-series">Getting Away from the Chat Loop — Part 1 of 4 — Start here</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-chatloop1">Self-Optimising Harnesses Are Inevitable</h3>
+                        <p class="article-excerpt">Supervising chat loops makes the human the bottleneck. Code Mode and Harness² point to harnesses that push repeated reasoning down into code, rules and faster models.</p>
+                    </a>
 
-        <a href="/writing/self-optimising-harnesses.html" class="article-card">
-            <div class="article-meta">
-                <span>December 2026</span>
-                <span class="article-series">Getting Away from the Chat Loop — Part 1 of 4 — Start here</span>
+                    <a href="/writing/what-keeps-us-in-the-chat-loop.html" class="article-card">
+                        <div class="article-meta">
+                            <span>December 2026</span>
+                            <span class="article-series">Getting Away from the Chat Loop — Part 2 of 4</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-chatloop2">What Still Keeps Us Trapped in the Chat Loop</h3>
+                        <p class="article-excerpt">Cheaper frontier models won't break the chat loop on their own. Four harder problems remain: messy handoffs, lab incentives, verification and hardware.</p>
+                    </a>
+
+                    <a href="/writing/personal-agents-without-the-infra-headache.html" class="article-card">
+                        <div class="article-meta">
+                            <span>December 2026</span>
+                            <span class="article-series">Getting Away from the Chat Loop — Part 3 of 4</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-chatloop3">Personal Agents Without Being Your Own Infrastructure Engineer</h3>
+                        <p class="article-excerpt">Most personal agent setups still feel like home-lab projects. Hybrid routing, voice-first interfaces, dedicated hardware and household sharing sketch what an everyday version could look like.</p>
+                    </a>
+
+                    <a href="/writing/when-should-a-personal-agent-interrupt-you.html" class="article-card">
+                        <div class="article-meta">
+                            <span>December 2026</span>
+                            <span class="article-series">Getting Away from the Chat Loop — Part 4 of 4</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-chatloop4">When Should a Personal Agent Interrupt You?</h3>
+                        <p class="article-excerpt">Your attention costs more at some moments than others. Designing around attention — not just compute and autonomy — changes what living with a personal agent feels like.</p>
+                    </a>
+                </div>
             </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-chatloop1">Self-Optimising Harnesses Are Inevitable</h3>
-            <p class="article-excerpt">Supervising chat loops turns the human into the bottleneck. Code Mode and Harness² point to harnesses that compile repeated reasoning downward into code, rules and model layers.</p>
-        </a>
+        </div>
 
-        <a href="/writing/what-keeps-us-in-the-chat-loop.html" class="article-card">
-            <div class="article-meta">
-                <span>December 2026</span>
-                <span class="article-series">Getting Away from the Chat Loop — Part 2 of 4</span>
+        <div class="writing-series-group" data-series-accordion>
+            <h2 class="list-heading">
+                <button type="button" class="series-trigger" aria-expanded="true" aria-controls="writing-series-agents-team">
+                    <svg class="series-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span class="series-heading-text">
+                        <span class="series-title">When Agents Join the Team</span>
+                        <span class="series-meta">What changes for teams and managers when agents arrive · 3 parts · May 2026</span>
+                    </span>
+                </button>
+            </h2>
+            <div class="series-panel" id="writing-series-agents-team">
+                <div class="series-cards">
+                    <a href="/writing/hr-next-sociotechnical-moment.html" class="article-card">
+                        <div class="article-meta">
+                            <span>May 2026</span>
+                            <span class="article-series">When Agents Join the Team — Part 1 of 3 — Start here</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-hr">AI Is Getting Better Faster Than Organisations Are</h3>
+                        <p class="article-excerpt">AI expands individual capacity faster than organisations can absorb it. Turning that extra output into real progress takes deliberate work on workflows and habits.</p>
+                    </a>
+
+                    <a href="/writing/when-agents-join-the-team-managers-matter-differently.html" class="article-card">
+                        <div class="article-meta">
+                            <span>May 2026</span>
+                            <span class="article-series">When Agents Join the Team — Part 2 of 3</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-managers">AI Agents Make Management More Important, Not Less</h3>
+                        <p class="article-excerpt">Agents can take over plenty of management admin, but uneven AI adoption makes coaching, clarity and judgement matter more than ever.</p>
+                    </a>
+
+                    <a href="/writing/borrowed-patterns.html" class="article-card">
+                        <div class="article-meta">
+                            <span>May 2026</span>
+                            <span class="article-series">When Agents Join the Team — Part 3 of 3</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-borrowed">Agents Get Better by Becoming More Human</h3>
+                        <p class="article-excerpt">As agents get more capable, the best engineering gains come from turning proven human ways of thinking and working into software.</p>
+                    </a>
+                </div>
             </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-chatloop2">What Still Keeps Us Trapped in the Chat Loop</h3>
-            <p class="article-excerpt">Even if cheaper frontier models erase today's memory crutches, four barriers still stand in the way: orchestration handoffs, lab incentives, verification boundaries and niche hardware.</p>
-        </a>
+        </div>
 
-        <a href="/writing/personal-agents-without-the-infra-headache.html" class="article-card">
-            <div class="article-meta">
-                <span>December 2026</span>
-                <span class="article-series">Getting Away from the Chat Loop — Part 3 of 4</span>
+        <div class="writing-series-group" data-series-accordion>
+            <h2 class="list-heading">
+                <button type="button" class="series-trigger" aria-expanded="true" aria-controls="writing-series-content-apps">
+                    <svg class="series-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span class="series-heading-text">
+                        <span class="series-title">Agentic Content Apps</span>
+                        <span class="series-meta">When personal agents handle the feeds, not the app · 3 parts · April 2026</span>
+                    </span>
+                </button>
+            </h2>
+            <div class="series-panel" id="writing-series-content-apps">
+                <div class="series-cards">
+                    <a href="/writing/agentic-content-apps.html" class="article-card">
+                        <div class="article-meta">
+                            <span>April 2026</span>
+                            <span class="article-series">Agentic Content Apps — Part 1 of 3 — Start here</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-aca1">Personal Agents Make Experience More Important Than Content Acquisition</h3>
+                        <p class="article-excerpt">When personal agents handle fetching content, apps stop competing on integrations and have to win on curation and experience.</p>
+                    </a>
+
+                    <a href="/writing/why-agentic-content-apps-arent-everywhere.html" class="article-card">
+                        <div class="article-meta">
+                            <span>April 2026</span>
+                            <span class="article-series">Agentic Content Apps — Part 2 of 3</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-aca2">The Hard Part of Letting Agents Gather Content</h3>
+                        <p class="article-excerpt">The architecture works today, but platform lock-in, trust, reliability and setup friction still keep it out of everyday use.</p>
+                    </a>
+
+                    <a href="/writing/architecting-agentic-content-apps.html" class="article-card">
+                        <div class="article-meta">
+                            <span>April 2026</span>
+                            <span class="article-series">Agentic Content Apps — Part 3 of 3</span>
+                        </div>
+                        <h3 class="article-title" style="view-transition-name: vt-title-aca3">Trustworthy Agentic Apps Need Device-First Architecture</h3>
+                        <p class="article-excerpt">How ScrolLess works under the hood: deterministic MCP workflows, a blind relay, and on-device storage so your data stays yours.</p>
+                    </a>
+                </div>
             </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-chatloop3">Personal Agents Without Being Your Own Infrastructure Engineer</h3>
-            <p class="article-excerpt">Ambient hybrid routing, AI-native hardware, voice-first dynamic interfaces and household-scale sharing sketch a path from DIY setups to everyday personal agents.</p>
-        </a>
-
-        <a href="/writing/when-should-a-personal-agent-interrupt-you.html" class="article-card">
-            <div class="article-meta">
-                <span>December 2026</span>
-                <span class="article-series">Getting Away from the Chat Loop — Part 4 of 4</span>
-            </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-chatloop4">When Should a Personal Agent Interrupt You?</h3>
-            <p class="article-excerpt">The cost of a user's attention changes from moment to moment. Treating attention as a first-class harness variable alongside compute and autonomy shows what living with a personal agent could feel like.</p>
-        </a>
-
-        <h2 class="list-heading">Series: When Agents Join the Team</h2>
-
-        <a href="/writing/hr-next-sociotechnical-moment.html" class="article-card">
-            <div class="article-meta">
-                <span>May 2026</span>
-                <span class="article-series">When Agents Join the Team — Part 1 of 3 — Start here</span>
-            </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-hr">AI Is Getting Better Faster Than Organisations Are</h3>
-            <p class="article-excerpt">AI can expand individual capacity faster than organisations learn to absorb it. The efficiency gain is real, and so is the work required to capture it.</p>
-        </a>
-
-        <a href="/writing/when-agents-join-the-team-managers-matter-differently.html" class="article-card">
-            <div class="article-meta">
-                <span>May 2026</span>
-                <span class="article-series">When Agents Join the Team — Part 2 of 3</span>
-            </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-managers">AI Agents Make Management More Important, Not Less</h3>
-            <p class="article-excerpt">Agents can automate administrative work done by managers, yet navigating uneven AI adoption makes good management more valuable.</p>
-        </a>
-
-        <a href="/writing/borrowed-patterns.html" class="article-card">
-            <div class="article-meta">
-                <span>May 2026</span>
-                <span class="article-series">When Agents Join the Team — Part 3 of 3</span>
-            </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-borrowed">Agents Get Better by Becoming More Human</h3>
-            <p class="article-excerpt">As agents become more capable, we're turning proven human patterns for thinking and working into software.</p>
-        </a>
-
-        <h2 class="list-heading">Series: Agentic Content Apps</h2>
-
-        <a href="/writing/agentic-content-apps.html" class="article-card">
-            <div class="article-meta">
-                <span>April 2026</span>
-                <span class="article-series">Agentic Content Apps — Part 1 of 3 — Start here</span>
-            </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-aca1">Personal Agents Make Experience More Important Than Content Acquisition</h3>
-            <p class="article-excerpt">Personal agents can move the integration layer out of content apps, leaving apps to compete on curation and experience instead.</p>
-        </a>
-
-        <a href="/writing/why-agentic-content-apps-arent-everywhere.html" class="article-card">
-            <div class="article-meta">
-                <span>April 2026</span>
-                <span class="article-series">Agentic Content Apps — Part 2 of 3</span>
-            </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-aca2">The Hard Part of Letting Agents Gather Content</h3>
-            <p class="article-excerpt">The pattern is technically visible, yet platform access, trust, reliability, setup and product design still stand in the way.</p>
-        </a>
-
-        <a href="/writing/architecting-agentic-content-apps.html" class="article-card">
-            <div class="article-meta">
-                <span>April 2026</span>
-                <span class="article-series">Agentic Content Apps — Part 3 of 3</span>
-            </div>
-            <h3 class="article-title" style="view-transition-name: vt-title-aca3">Trustworthy Agentic Apps Need Device-First Architecture</h3>
-            <p class="article-excerpt">A walkthrough of the ScrolLess architecture: deterministic MCP workflows, a blind relay and on-device storage that enforces data ownership.</p>
-        </a>
+        </div>
     </main>
 
     <footer>

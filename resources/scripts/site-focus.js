@@ -281,6 +281,14 @@
       }
     }
 
+    // If the target is a writing card inside a collapsed series, expand it first.
+    if (target.kind === "writing") {
+      const series = target.element.closest("[data-series-accordion]");
+      if (series && window.BenWritingSeries) {
+        window.BenWritingSeries.expand(series);
+      }
+    }
+
     // scrollIntoView walks every scrollable ancestor, so one call handles
     // both the page and the horizontal card rail the cards live in.
     target.element.scrollIntoView({

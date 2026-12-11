@@ -154,6 +154,94 @@ fabTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
   };
 })();
 
+// ── Writing series: responsive collapsible disclosures ──
+// Starts collapsed on mobile (< 900px) so the writing section stays
+// scannable without five screens of vertical scrolling, and open on
+// desktop (>= 900px). Uses hidden="until-found" + beforematch so
+// browser Find-in-Page and deep links reveal collapsed articles.
+(() => {
+  const items = Array.from(document.querySelectorAll("[data-series-accordion]"));
+  if (!items.length) return;
+
+  const mobileMql = window.matchMedia("(max-width: 899px)");
+  const toggleAllBtn = document.querySelector(".series-toggle-all");
+  const touched = new WeakSet();
+
+  const getParts = (item) => ({
+    trigger: item.querySelector(".series-trigger"),
+    panel: item.querySelector(".series-panel"),
+  });
+
+  const isExpanded = (item) => {
+    const { trigger } = getParts(item);
+    return trigger?.getAttribute("aria-expanded") === "true";
+  };
+
+  const syncToggleAll = () => {
+    if (!toggleAllBtn) return;
+    const allOpen = items.every(isExpanded);
+    toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+  };
+
+  const setItemExpanded = (item, open) => {
+    const { trigger, panel } = getParts(item);
+    if (!trigger || !panel) return;
+    trigger.setAttribute("aria-expanded", String(open));
+    if (open) panel.removeAttribute("hidden");
+    else panel.setAttribute("hidden", "until-found");
+  };
+
+  const applyDefaults = () => {
+    const defaultOpen = !mobileMql.matches;
+    for (const item of items) {
+      if (!touched.has(item)) setItemExpanded(item, defaultOpen);
+    }
+    syncToggleAll();
+  };
+
+  for (const item of items) {
+    const { trigger, panel } = getParts(item);
+    if (trigger) {
+      trigger.addEventListener("click", () => {
+        touched.add(item);
+        setItemExpanded(item, !isExpanded(item));
+        syncToggleAll();
+      });
+    }
+    if (panel) {
+      panel.addEventListener("beforematch", () => {
+        touched.add(item);
+        setItemExpanded(item, true);
+        syncToggleAll();
+      });
+    }
+  }
+
+  if (toggleAllBtn) {
+    toggleAllBtn.hidden = false;
+    toggleAllBtn.addEventListener("click", () => {
+      const expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+      for (const item of items) {
+        touched.add(item);
+        setItemExpanded(item, expand);
+      }
+      syncToggleAll();
+    });
+  }
+
+  mobileMql.addEventListener("change", applyDefaults);
+  applyDefaults();
+
+  window.BenWritingSeries = {
+    expand: (item) => {
+      if (!items.includes(item)) return;
+      touched.add(item);
+      setItemExpanded(item, true);
+      syncToggleAll();
+    },
+  };
+})();
+
 const fabScrollDriven =
   window.CSS &&
   CSS.supports("animation-timeline: scroll()") &&

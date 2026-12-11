@@ -47,10 +47,24 @@
   text-align: left;
 }
 
+.writing-list-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin: 0 0 2rem;
+}
+
 .writing-list .process-note {
   text-align: left;
   padding: 0;
-  margin: 0 0 2.5rem;
+  margin: 0;
+  flex: 1 1 22rem;
+}
+
+.writing-series-group + .writing-series-group {
+  margin-top: 0.85rem;
 }
 
 .writing-list .list-heading {
@@ -58,11 +72,18 @@
   font-weight: 650;
   font-size: var(--step-2);
   letter-spacing: -0.02em;
+  line-height: 1.15;
   color: var(--text);
-  margin: 3.5rem 0 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border);
+  margin: 0;
   position: relative;
+}
+
+.writing-list .series-cards {
+  padding-top: 0.25rem;
+}
+
+.writing-list .series-cards .article-card:last-child {
+  border-bottom: none;
 }
 
 
@@ -578,6 +599,26 @@
 
   .writing-list {
     padding: 5rem 2rem 10rem;
+  }
+
+  .writing-series-group + .writing-series-group {
+    margin-top: 3rem;
+  }
+
+  .writing-list .list-heading {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .writing-list .series-trigger {
+    padding: 0.25rem 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+  }
+
+  .writing-list .series-cards .article-card:last-child {
+    border-bottom: 1px solid var(--border);
   }
 }
 
