@@ -78,6 +78,82 @@ if (HTMLElement.prototype.hasOwnProperty("popover")) {
 const fabTop = document.querySelector(".fab-top");
 fabTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
 
+// ── Focus domains: auto-rearranging grid with View Transitions ──
+// Clicking a domain card expands it to full width while the remaining
+// cards pack into a 3-up row; View Transitions animate every card into
+// its new slot where supported, and degrade to an instant update elsewhere.
+(() => {
+  const grid = document.querySelector("[data-domain-grid]");
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll(".tech-category"));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeCard = null;
+
+  const applyExpanded = (nextCard) => {
+    activeCard = nextCard;
+    grid.classList.toggle("has-expanded", Boolean(nextCard));
+    for (const card of cards) {
+      const open = card === nextCard;
+      const trigger = card.querySelector(".domain-trigger");
+      const detail = card.querySelector(".domain-detail");
+      card.classList.toggle("is-expanded", open);
+      if (trigger) trigger.setAttribute("aria-expanded", String(open));
+      if (detail) {
+        if (open) detail.removeAttribute("hidden");
+        else detail.setAttribute("hidden", "until-found");
+      }
+    }
+  };
+
+  const setExpanded = (nextCard, { animate = true } = {}) => {
+    if (nextCard === activeCard) return;
+    if (animate && typeof document.startViewTransition === "function" && !reduceMotion.matches) {
+      document.documentElement.classList.add("is-domain-vt");
+      grid.classList.add("is-rearranging");
+      const transition = document.startViewTransition(() => applyExpanded(nextCard));
+      transition.finished.finally(() => {
+        grid.classList.remove("is-rearranging");
+        document.documentElement.classList.remove("is-domain-vt");
+      });
+    } else {
+      applyExpanded(nextCard);
+    }
+  };
+
+  for (const card of cards) {
+    const trigger = card.querySelector(".domain-trigger");
+    const detail = card.querySelector(".domain-detail");
+    if (trigger) {
+      trigger.addEventListener("click", () => {
+        setExpanded(activeCard === card ? null : card);
+      });
+    }
+    if (detail) {
+      detail.addEventListener("beforematch", () => {
+        setExpanded(card, { animate: false });
+      });
+    }
+  }
+
+  grid.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && activeCard) {
+      const trigger = activeCard.querySelector(".domain-trigger");
+      setExpanded(null);
+      if (trigger) trigger.focus();
+    }
+  });
+
+  // Expose a small hook so site-focus.js can reveal a domain card before
+  // scrolling to and highlighting a technology inside it.
+  window.BenDomainGrid = {
+    expand: (card, options) => {
+      if (cards.includes(card)) setExpanded(card, options);
+    },
+    collapse: (options) => setExpanded(null, options),
+  };
+})();
+
 const fabScrollDriven =
   window.CSS &&
   CSS.supports("animation-timeline: scroll()") &&

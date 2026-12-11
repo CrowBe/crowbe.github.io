@@ -161,55 +161,114 @@
             </div>
 
             <div class="tech-grid-wrapper">
-                <h3 class="sub-title">Tools I work with</h3>
-                <div class="tech-grid">
-                    <div class="tech-category">
-                        <h4>Frontend</h4>
-                        <ul>
-                            <li>Next.js</li>
-                            <li>React</li>
-                            <li>TypeScript</li>
-                            <li>HTML / CSS</li>
-                            <li>Tailwind CSS</li>
-                        </ul>
-                    </div>
-                    <div class="tech-category">
-                        <h4>Backend</h4>
-                        <ul>
-                            <li>Ruby on Rails</li>
-                            <li>Python</li>
-                            <li>Node.js</li>
-                            <li>Express</li>
-                            <li>PostgreSQL</li>
-                            <li>REST / GraphQL</li>
-                        </ul>
-                    </div>
-                    <div class="tech-category">
-                        <h4>AI &amp; Agentic</h4>
-                        <ul>
-                            <li>MCP Servers</li>
-                            <li>LangChain</li>
-                            <li>OpenAI API</li>
-                            <li>LLM Integration</li>
-                            <li>Prompt Engineering</li>
-                            <li>Harness Engineering</li>
-                            <li>Context Engineering</li>
-                        </ul>
-                    </div>
-                    <div class="tech-category">
-                        <h4>Infrastructure</h4>
-                        <ul>
-                            <li>Kafka</li>
-                            <li>Temporal</li>
-                            <li>Docker</li>
-                            <li>CI / CD</li>
-                            <li>AWS / Cloud</li>
-                            <li>LaunchDarkly</li>
-                            <li>Observability</li>
-                            <li>Git</li>
-                            <li>Testing (Vitest, RSpec)</li>
-                        </ul>
-                    </div>
+                <div class="domain-header">
+                    <h3 class="sub-title">Where I focus</h3>
+                    <p class="domain-hint">Select a domain to see the specifics behind it.</p>
+                </div>
+                <div class="tech-grid" data-domain-grid>
+                    <article class="tech-category" data-domain-id="applied-ai">
+                        <div class="domain-top">
+                            <h4>
+                                <button type="button" class="domain-trigger" aria-expanded="false" aria-controls="domain-panel-applied-ai">
+                                    <span>Applied AI &amp; Agentic Systems</span>
+                                    <span class="domain-toggle-icon" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <p class="domain-summary">Production LLM systems with clear boundaries — human-in-the-loop approvals, structured tool interfaces, and context engineering.</p>
+                        </div>
+                        <div class="domain-detail" id="domain-panel-applied-ai" hidden="until-found">
+                            <p class="domain-note">Shipped Coach's audited human-in-the-loop content pattern across four product domains at Culture Amp, alongside MCP and WebMCP interfaces.</p>
+                            <ul class="domain-stack">
+                                <li>LangChain</li>
+                                <li>OpenAI API</li>
+                                <li>MCP &amp; WebMCP</li>
+                                <li>LLM Integration</li>
+                                <li>Human-in-the-loop</li>
+                                <li>Context Engineering</li>
+                                <li>Prompt Engineering</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tech-category" data-domain-id="harnesses">
+                        <div class="domain-top">
+                            <h4>
+                                <button type="button" class="domain-trigger" aria-expanded="false" aria-controls="domain-panel-harnesses">
+                                    <span>Agent Harnesses &amp; Leverage</span>
+                                    <span class="domain-toggle-icon" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <p class="domain-summary">Building and optimising the harnesses teams use to ship with AI — skills, deterministic checks, trace loops, and engineering quality.</p>
+                        </div>
+                        <div class="domain-detail" id="domain-panel-harnesses" hidden="until-found">
+                            <p class="domain-note">Encoding team workflows into repeatable agent tooling for planning, dispatch, review, and trace-driven iteration, backed by strong test strategy.</p>
+                            <ul class="domain-stack">
+                                <li>Harness Engineering</li>
+                                <li>Claude Code</li>
+                                <li>Trace Feedback Loops</li>
+                                <li>Deterministic Checks</li>
+                                <li>TDD</li>
+                                <li>Testing (Vitest, RSpec)</li>
+                                <li>RFCs &amp; Enablement</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tech-category" data-domain-id="full-stack">
+                        <div class="domain-top">
+                            <h4>
+                                <button type="button" class="domain-trigger" aria-expanded="false" aria-controls="domain-panel-full-stack">
+                                    <span>Full-Stack Product &amp; Systems</span>
+                                    <span class="domain-toggle-icon" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <p class="domain-summary">End-to-end delivery from ambiguous product problems through frontend, backend, data modelling, event-driven pipelines, and reliability.</p>
+                        </div>
+                        <div class="domain-detail" id="domain-panel-full-stack" hidden="until-found">
+                            <p class="domain-note">Owning features across the stack without heavy handoffs — plus query performance tuning, durable async workflows, and safe major upgrades.</p>
+                            <ul class="domain-stack">
+                                <li>TypeScript</li>
+                                <li>React</li>
+                                <li>Next.js</li>
+                                <li>Ruby on Rails</li>
+                                <li>Python</li>
+                                <li>Node.js</li>
+                                <li>PostgreSQL</li>
+                                <li>REST / GraphQL</li>
+                                <li>Kafka</li>
+                                <li>Temporal</li>
+                                <li>AWS / Cloud</li>
+                                <li>Docker</li>
+                                <li>CI / CD</li>
+                                <li>LaunchDarkly</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="tech-category is-exploratory" data-domain-id="local-ai">
+                        <div class="domain-top">
+                            <p class="domain-badge">Personal R&amp;D</p>
+                            <h4>
+                                <button type="button" class="domain-trigger" aria-expanded="false" aria-controls="domain-panel-local-ai">
+                                    <span>Local AI &amp; Model Mechanics</span>
+                                    <span class="domain-toggle-icon" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <p class="domain-summary">Digging beneath the API layer into local inference, fast System-1 models, fine-tuning, and agent observability.</p>
+                        </div>
+                        <div class="domain-detail" id="domain-panel-local-ai" hidden="until-found">
+                            <p class="domain-note">Outside work I experiment with inference engine optimisation, small specialised models, evals, and trace-first local agent runtimes.</p>
+                            <ul class="domain-stack">
+                                <li>Local AI</li>
+                                <li>Inference Optimisation</li>
+                                <li>System-1 Models</li>
+                                <li>Fine-tuning</li>
+                                <li>Agent Observability</li>
+                                <li>Evals</li>
+                                <li>On-device LLMs</li>
+                            </ul>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>

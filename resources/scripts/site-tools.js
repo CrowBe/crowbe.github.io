@@ -26,11 +26,10 @@ const ABOUT_BEN = {
     "Outdoor recreation industry (2011 – 2018): progressed from guide to Program Coordinator, managing logistics, participant safety, and teams across multi-day programs.",
   ],
   skills: [
-    "Full-stack product delivery: end-to-end ownership across React/Next.js, Ruby on Rails, and Node.js, from ideation through deployment.",
-    "Platform and infrastructure: CI/CD pipeline ownership, AWS production deployment, GCP (including Maps API), monitoring, Kafka and Temporal for event-driven and async processing, and LaunchDarkly feature management.",
-    "AI-native engineering: daily agentic workflows and LLM tooling, prompt engineering, observability, MCP-connected products, and driving AI-assisted development adoption through tutorials, videos, and internal plugins. Has also worked on LLM evals and fine-tuning in personal projects (not at Culture Amp).",
-    "Quality and testing: TDD practitioner who writes and maintains test suites and enforces coverage standards.",
-    "Technical leadership: code review, cross-team pairing, internal documentation, and developer education.",
+    "Applied AI & Agentic Systems: production LLM systems with clear boundaries — human-in-the-loop approvals, MCP & WebMCP tool interfaces, LangChain, OpenAI API, context engineering, and prompt engineering.",
+    "Agent Harnesses & Leverage: building and optimising team AI harnesses (skills, deterministic checks, trace feedback loops, Claude Code), TDD (Vitest, RSpec), RFCs, and developer enablement.",
+    "Full-Stack Product & Systems: end-to-end product delivery across TypeScript, React/Next.js, Ruby on Rails, Python, Node.js, PostgreSQL, REST/GraphQL, Kafka, Temporal, AWS, Docker, CI/CD, and LaunchDarkly.",
+    "Local AI & Model Mechanics (personal R&D, outside Culture Amp): local AI inference, inference engine optimisation, fast System-1 models, fine-tuning, agent observability, evals, and on-device LLMs.",
   ],
   projects: [
     "LocalMaxxing (live at localai.smartlikeacrow.com): data-first local AI inference knowledge base, interactive hardware/cloud decision engine, and Cloudflare-native Streamable HTTP MCP server backed by schema-validated YAML.",
@@ -116,7 +115,7 @@ const ABOUT_BEN = {
         properties: {
           area: {
             type: "string",
-            description: "Optional skill group or technology name to highlight on the page (e.g. \"Frontend\", \"AI & Agentic\", or \"Ruby on Rails\").",
+            description: "Optional focus domain or technology name to highlight on the page (e.g. \"Applied AI & Agentic Systems\", \"Agent Harnesses & Leverage\", or \"Ruby on Rails\").",
           },
         },
       },

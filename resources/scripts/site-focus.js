@@ -272,6 +272,15 @@
   const focusTarget = (target, { reason = "" } = {}) => {
     clear();
 
+    // If the target is a focus domain or a technology chip inside one,
+    // expand that domain card first so the highlighted element is visible.
+    if (target.kind === "skill-group" || target.kind === "tech") {
+      const domainCard = target.element.closest(".tech-category");
+      if (domainCard && window.BenDomainGrid) {
+        window.BenDomainGrid.expand(domainCard, { animate: false });
+      }
+    }
+
     // scrollIntoView walks every scrollable ancestor, so one call handles
     // both the page and the horizontal card rail the cards live in.
     target.element.scrollIntoView({
