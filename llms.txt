@@ -18,7 +18,7 @@ This site also exposes browser-native WebMCP tools (`get_summary`, `list_experie
 - [Self-Optimising Harnesses Are Inevitable](https://ben.smartlikeacrow.com/writing/self-optimising-harnesses.html): Part 1 of 4 — compiling repeated agent reasoning downward into code, rules, and model layers.
 - [What Still Keeps Us Trapped in the Chat Loop](https://ben.smartlikeacrow.com/writing/what-keeps-us-in-the-chat-loop.html): Part 2 of 4 — orchestration handoffs, lab incentives, verification boundaries, and niche hardware.
 - [Personal Agents Without Being Your Own Infrastructure Engineer](https://ben.smartlikeacrow.com/writing/personal-agents-without-the-infra-headache.html): Part 3 of 4 — hybrid routing, AI-native hardware, voice-first dynamic interfaces, and household-scale sharing.
-- [When Should a Personal Agent Interrupt You?](https://ben.smartlikeacrow.com/writing/when-should-a-personal-agent-interrupt-you.html): Part 4 of 4 — treating user attention as a first-class harness variable.
+- [When Should a Personal Agent Interrupt You?](https://ben.smartlikeacrow.com/writing/when-should-a-personal-agent-interrupt-you.html): Part 4 of 4 — collapsing Weave's four-role harness into a prefix-cached two-tier architecture and treating user attention as a first-class harness variable.
 
 ## Writing: When Agents Join the Team
 

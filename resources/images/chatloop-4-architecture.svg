@@ -1,89 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" role="img" aria-label="Architecture showing one live interaction thread above an outbox, fast interpretation, parallel action threads, a persistent per-user orchestrator, and a live inbox, backed by shared durable events and tiered decision routing">
-  <rect width="800" height="430" rx="12" fill="#17141d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="Architecture showing Tapestry chat and Attention Deck over a single-writer deterministic Runtime Committer (SQLite log, outbox, inbox, watermarks, branch revisions, unclassified-input fence, pre-effect gates, and uncertain-effect reconciliation), coordinating a unified prefix-cached high-context control plane, optional thin specialist accelerators, and dedicated bounded Action threads behind Fabric">
+  <rect width="800" height="460" rx="12" fill="#17141d"/>
 
   <!-- Header -->
-  <text x="400" y="28" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7fa3" letter-spacing="2">ONE CONVERSATION, MANY PARALLEL THREADS</text>
+  <text x="400" y="28" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7fa3" letter-spacing="2">ONE CONVERSATION, ONE WRITER, TWO MODEL TIERS</text>
 
-  <!-- Top: Interaction Thread -->
-  <rect x="44" y="44" width="712" height="48" rx="8" fill="#1a1e2e" stroke="#4f6da8" stroke-width="1.5"/>
-  <text x="400" y="65" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#a8c7f5" letter-spacing="1.2">INTERACTION THREAD</text>
-  <text x="400" y="81" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#7c96bd">Talk, type or interact with a live UI — stays responsive while work runs underneath</text>
+  <!-- Top: Tapestry -->
+  <rect x="44" y="42" width="712" height="48" rx="8" fill="#1a1e2e" stroke="#4f6da8" stroke-width="1.5"/>
+  <text x="400" y="63" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#a8c7f5" letter-spacing="1.2">TAPESTRY — CHAT &amp; ATTENTION DECK</text>
+  <text x="400" y="79" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#7c96bd">Chronological conversation, revisioned cards &amp; outer modalities — stays responsive</text>
 
-  <!-- Down arrow: Interaction -> Outbox -->
-  <line x1="210" y1="92" x2="210" y2="112" stroke="#6b7fa3" stroke-width="1.5"/>
-  <polygon points="204,108 210,118 216,108" fill="#6b7fa3"/>
+  <!-- Down arrow: Tapestry -> Committer (Outbox) -->
+  <line x1="176" y1="90" x2="176" y2="112" stroke="#6b7fa3" stroke-width="1.5"/>
+  <polygon points="170,108 176,118 182,108" fill="#6b7fa3"/>
+  <text x="188" y="107" text-anchor="start" font-family="'Courier New',monospace" font-size="9" fill="#9fb2d4">Outbox (durable seq + UI clicks)</text>
 
-  <!-- Up arrow: Inbox -> Interaction -->
-  <line x1="590" y1="118" x2="590" y2="98" stroke="#6b7fa3" stroke-width="1.5"/>
-  <polygon points="584,102 590,92 596,102" fill="#6b7fa3"/>
+  <!-- Up arrow: Committer -> Tapestry (Live Inbox) -->
+  <line x1="624" y1="118" x2="624" y2="96" stroke="#6b7fa3" stroke-width="1.5"/>
+  <polygon points="618,100 624,90 630,100" fill="#6b7fa3"/>
+  <text x="612" y="107" text-anchor="end" font-family="'Courier New',monospace" font-size="9" fill="#9fb2d4">Live Inbox (stale items withdrawn)</text>
 
-  <!-- Outbox & Inbox -->
-  <rect x="44" y="118" width="332" height="44" rx="6" fill="#201c29" stroke="#3e5380" stroke-width="1.2"/>
-  <text x="210" y="137" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#9fb2d4" letter-spacing="1">OUTBOX</text>
-  <text x="210" y="153" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#7c859e">Every incoming user message &amp; follow-up</text>
+  <!-- Center Anchor: Deterministic Runtime Committer -->
+  <rect x="44" y="118" width="712" height="82" rx="8" fill="#241a24" stroke="#c95d5a" stroke-width="1.5"/>
+  <text x="400" y="138" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ff9e96" letter-spacing="1.2">DETERMINISTIC RUNTIME COMMITTER (SINGLE WRITER)</text>
+  <text x="400" y="156" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#d8c5cf">SQLite log · Outbox / Inbox · immutable dispatch packets · instant fast-paths (stop, cancel, status, cards)</text>
+  <text x="400" y="172" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#d8c5cf">Per-objective input watermarks &amp; branch revisions · unclassified-input fence · pre-effect gates</text>
+  <text x="400" y="187" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#b5a0ad">Typed responsibility derivation · baseline attention rules · uncertain-effect reconciliation</text>
 
-  <rect x="424" y="118" width="332" height="44" rx="6" fill="#201c29" stroke="#3e5380" stroke-width="1.2"/>
-  <text x="590" y="137" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#9fb2d4" letter-spacing="1">LIVE INBOX</text>
-  <text x="590" y="153" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#7c859e">Current questions, updates &amp; artefacts (stale items withdrawn)</text>
+  <!-- Connectors: Committer <-> Tier 1 Control Plane -->
+  <line x1="146" y1="200" x2="146" y2="222" stroke="#7c68bd" stroke-width="1.5"/>
+  <polygon points="140,218 146,228 152,218" fill="#7c68bd"/>
+  <text x="156" y="217" text-anchor="start" font-family="'Courier New',monospace" font-size="9" fill="#b4aad6">shared prefix state</text>
 
-  <!-- Down arrow: Outbox -> Interpret -->
-  <line x1="210" y1="162" x2="210" y2="188" stroke="#3d6e4f" stroke-width="1.5"/>
-  <polygon points="204,184 210,194 216,184" fill="#3d6e4f"/>
+  <line x1="354" y1="228" x2="354" y2="206" stroke="#7c68bd" stroke-width="1.5"/>
+  <polygon points="348,210 354,200 360,210" fill="#7c68bd"/>
+  <text x="364" y="217" text-anchor="start" font-family="'Courier New',monospace" font-size="9" fill="#b4aad6">typed proposals</text>
 
-  <!-- Clarify arrow: Interpret -> Inbox -->
-  <path d="M 336 194 L 336 177 L 484 177 L 484 168" fill="none" stroke="#82c99a" stroke-width="1.3" stroke-dasharray="4,3"/>
-  <polygon points="478,171 484,162 490,171" fill="#82c99a"/>
-  <rect x="378" y="168" width="64" height="16" rx="4" fill="#17141d"/>
-  <text x="410" y="180" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#82c99a">clarify</text>
+  <!-- Connector: Optional Thin Specialists -> Committer -->
+  <line x1="596" y1="228" x2="596" y2="206" stroke="#3d6e4f" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <polygon points="590,210 596,200 602,210" fill="#3d6e4f"/>
+  <text x="606" y="217" text-anchor="start" font-family="'Courier New',monospace" font-size="9" fill="#82c99a">optional signals</text>
 
-  <!-- Up arrow: Orchestrate -> Inbox -->
-  <line x1="590" y1="194" x2="590" y2="168" stroke="#7c68bd" stroke-width="1.5"/>
-  <polygon points="584,172 590,162 596,172" fill="#7c68bd"/>
+  <!-- Middle Left: Tier 1 Unified High-Context Control Plane -->
+  <rect x="44" y="228" width="440" height="102" rx="6" fill="#1d1a2e" stroke="#6e5fb5" stroke-width="1.5"/>
+  <text x="264" y="248" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#c3b8e8" letter-spacing="1.1">TIER 1 · UNIFIED HIGH-CONTEXT CONTROL PLANE</text>
+  <text x="264" y="264" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#9a90bd">One shared radix-tree prefix cache (e.g. subq-savant-1.5)</text>
+  <line x1="64" y1="274" x2="464" y2="274" stroke="#4e4380" stroke-width="0.7" stroke-dasharray="3,3"/>
+  <text x="264" y="291" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#b4aad6">Conversation + single-call routing &amp; grounded read-only Q&amp;A</text>
+  <text x="264" y="307" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#b4aad6">Plan, steer, rebind &amp; supervise across all active objectives</text>
+  <text x="264" y="322" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#ff9e96">Committer staleness fallback if state mutates mid-flight</text>
 
-  <!-- Left Mid: Interpret -->
-  <rect x="44" y="194" width="332" height="66" rx="6" fill="#1b2620" stroke="#3d6e4f" stroke-width="1.4"/>
-  <text x="210" y="214" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#82c99a" letter-spacing="1">INTERPRET</text>
-  <text x="210" y="232" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#6ca380">Classify intent, link related work &amp; create revisions</text>
-  <text x="210" y="248" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#6ca380">Ask early only while the clarification window is open</text>
+  <!-- Middle Right: Thin Specialist Accelerators (Optional) -->
+  <rect x="504" y="228" width="252" height="102" rx="6" fill="#1b2620" stroke="#3d6e4f" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="630" y="248" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#82c99a" letter-spacing="0.9">THIN SPECIALISTS (OPTIONAL)</text>
+  <text x="630" y="264" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#6ca380">Non-integral · eval-justified</text>
+  <line x1="522" y1="274" x2="738" y2="274" stroke="#2d523b" stroke-width="0.7" stroke-dasharray="3,3"/>
+  <text x="630" y="291" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#9bc7aa">Decision guards &amp; wake triage</text>
+  <text x="630" y="307" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#9bc7aa">Extractors &amp; embeddings</text>
+  <text x="630" y="322" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#9bc7aa">Concept encoders &amp; tabular</text>
 
-  <!-- Interpret -> Orchestrate -->
-  <line x1="376" y1="227" x2="418" y2="227" stroke="#7c68bd" stroke-width="1.5"/>
-  <polygon points="414,221 424,227 414,233" fill="#7c68bd"/>
+  <!-- Connectors: Tier 1 / Committer <-> Tier 2 Action Threads -->
+  <line x1="146" y1="330" x2="146" y2="352" stroke="#b38442" stroke-width="1.5"/>
+  <polygon points="140,348 146,358 152,348" fill="#b38442"/>
+  <text x="156" y="347" text-anchor="start" font-family="'Courier New',monospace" font-size="9" fill="#e0b56d">bounded grants via Committer</text>
 
-  <!-- Dispatch/steer arrow: Interpret -> Act in parallel -->
-  <line x1="210" y1="260" x2="210" y2="286" stroke="#b38442" stroke-width="1.5"/>
-  <polygon points="204,282 210,292 216,282" fill="#b38442"/>
-  <text x="220" y="279" text-anchor="start" font-family="'Courier New',monospace" font-size="9" fill="#e0b56d">dispatch or steer</text>
+  <line x1="390" y1="358" x2="390" y2="336" stroke="#b38442" stroke-width="1.5"/>
+  <polygon points="384,340 390,330 396,340" fill="#b38442"/>
+  <text x="400" y="347" text-anchor="start" font-family="'Courier New',monospace" font-size="9" fill="#e0b56d">structured evidence (no direct user chat)</text>
 
-  <!-- Left Bottom: Act in Parallel -->
-  <rect x="44" y="292" width="332" height="68" rx="6" fill="#26201a" stroke="#b38442" stroke-width="1.4"/>
-  <text x="210" y="311" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#f0c47a" letter-spacing="1">ACT IN PARALLEL</text>
-  <rect x="58" y="321" width="96" height="26" rx="4" fill="#30281f" stroke="#7a5b30" stroke-width="0.9"/>
-  <text x="106" y="338" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#e6cfa3">Pricing</text>
-  <rect x="162" y="321" width="96" height="26" rx="4" fill="#30281f" stroke="#7a5b30" stroke-width="0.9"/>
-  <text x="210" y="338" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#e6cfa3">Repo check</text>
-  <rect x="266" y="321" width="96" height="26" rx="4" fill="#30281f" stroke="#7a5b30" stroke-width="0.9"/>
-  <text x="314" y="338" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#e6cfa3">Benchmark</text>
+  <!-- Bottom: Tier 2 Dedicated Bounded Action Threads -->
+  <rect x="44" y="358" width="712" height="84" rx="8" fill="#26201a" stroke="#b38442" stroke-width="1.5"/>
+  <text x="400" y="377" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#f0c47a" letter-spacing="1.1">TIER 2 · DEDICATED BOUNDED ACTION THREADS (BEHIND FABRIC)</text>
+  <text x="400" y="393" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#d1b588">Fast execution models (e.g. muse-ember-1.1) or crystallised capabilities · scoped grants &amp; pre-effect gates</text>
 
-  <!-- Bidirectional arrows: Orchestrate <-> Act in parallel -->
-  <line x1="424" y1="316" x2="382" y2="316" stroke="#7c68bd" stroke-width="1.4"/>
-  <polygon points="386,310 376,316 386,322" fill="#7c68bd"/>
-  <line x1="376" y1="340" x2="418" y2="340" stroke="#7c68bd" stroke-width="1.4"/>
-  <polygon points="414,334 424,340 414,346" fill="#7c68bd"/>
-
-  <!-- Right Column: Orchestrate -->
-  <rect x="424" y="194" width="332" height="166" rx="6" fill="#1d1a2e" stroke="#5b4f96" stroke-width="1.5"/>
-  <text x="590" y="216" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#c3b8e8" letter-spacing="1.2">ORCHESTRATE</text>
-  <text x="590" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#9a90bd">One persistent reasoning thread per user</text>
-  <line x1="448" y1="246" x2="732" y2="246" stroke="#4e4380" stroke-width="0.7" stroke-dasharray="3,3"/>
-  <text x="590" y="266" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#b4aad6">Watch the full loop &amp; guide retrieval</text>
-  <text x="590" y="284" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#b4aad6">Redirect affected branches on correction</text>
-  <text x="590" y="302" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#b4aad6">Combine evidence against latest objective</text>
-  <text x="590" y="324" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#ff9e96">Check pending steering before publishing</text>
-  <text x="590" y="346" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" fill="#7c739e">Workers return evidence, not final answers</text>
-
-  <!-- Bottom Shared Bar -->
-  <rect x="44" y="374" width="712" height="42" rx="8" fill="#1c202c" stroke="#2e3e63" stroke-width="1.2"/>
-  <text x="400" y="392" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="9.5" font-weight="700" fill="#8cb4f0" letter-spacing="1.4">SHARED ACROSS THE HARNESS</text>
-  <text x="400" y="408" text-anchor="middle" font-family="'Courier New',monospace" font-size="9.5" fill="#82c99a">Durable events &amp; evolving goals  ·  Simplest reliable decision first: Code → fast models → single pass → reasoning</text>
+  <rect x="64" y="404" width="212" height="26" rx="4" fill="#30281f" stroke="#7a5b30" stroke-width="0.9"/>
+  <text x="170" y="421" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#e6cfa3">Pricing &amp; read-only checks</text>
+  <rect x="294" y="404" width="212" height="26" rx="4" fill="#30281f" stroke="#7a5b30" stroke-width="0.9"/>
+  <text x="400" y="421" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#e6cfa3">Repo inspection &amp; diffs</text>
+  <rect x="524" y="404" width="212" height="26" rx="4" fill="#30281f" stroke="#7a5b30" stroke-width="0.9"/>
+  <text x="630" y="421" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#e6cfa3">Bounded code edits &amp; tests</text>
 </svg>

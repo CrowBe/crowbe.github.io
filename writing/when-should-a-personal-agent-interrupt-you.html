@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The cost of a user's attention changes from moment to moment. Treating attention as a first-class design variable alongside compute and autonomy shows what living with a personal agent could feel like.">
+    <meta name="description" content="The cost of a user's attention changes from moment to moment. How building Weave collapsed a four-role harness onto a prefix-cached two-tier architecture, and why attention belongs alongside compute and autonomy.">
     <meta name="color-scheme" content="light dark">
     <script>
       (function () {
@@ -134,26 +134,123 @@
             </p>
 
             <p>
-                The design pattern I've been sketching in Weave splits live conversation from parallel reasoning and
-                execution. Walk one message around the loop: the interaction thread stays immediately responsive — it can
-                acknowledge the request right away without waiting on slow reasoning. Every user message also lands in an
-                <strong>outbox</strong>. A fast interpretation pass classifies intent, links related work and either asks
-                a quick clarifying question or dispatches parallel action threads directly.
+                On paper, it looked tidy to split that loop into four separate model roles: a responsive interaction thread
+                for chat, a fast decision model to classify intent and ask quick clarifying questions, a persistent
+                orchestrator to supervise, and parallel action workers underneath. When I actually built Weave's runtime
+                (<strong>Loom</strong>) and benchmarked that split against a simpler shape, half of those front-end layers
+                collapsed.
             </p>
 
             <p>
-                Beside those workers sits one persistent <strong>orchestrator</strong> per user. It watches the full loop,
-                combines evidence against the latest objective, checks for pending steering before publishing anything
-                (the exact kind of race condition documented in
-                <a href="https://github.com/infinitary-labs/infinitary-apps/blob/c9229d1e0a6e202b149d770233681644d402ceb4/src/core/prompts/contract-revisions/unread-steer-filing-refusal.md" target="_blank" rel="noopener noreferrer">Infinitary's unread-steering contract</a>)
-                and keeps a <strong>live inbox</strong> current. Workers return evidence to the orchestrator rather than
-                talking over each other in your chat scroll.
+                What survived contact with live workloads is a <strong>single-writer deterministic Runtime Committer</strong>
+                paired with a <strong>two-tier generative core</strong>:
             </p>
 
+            <ul>
+                <li>
+                    <strong>Deterministic Runtime Committer (single writer).</strong> One SQLite-backed state machine owns
+                    the durable log, <strong>outbox</strong>, <strong>live inbox</strong>, immutable dispatch packets,
+                    per-objective input watermarks, branch revisions, unclassified-input fences, pre-effect gates,
+                    uncertain-effect reconciliation and instant deterministic fast-paths (<code>cancel #2</code>,
+                    <code>stop</code>, <code>status</code> and revisioned card clicks). No model mutates control state
+                    directly; models return typed proposals that the committer validates atomically against expected
+                    revisions.
+                </li>
+                <li>
+                    <strong>Unified high-context control plane (Tier 1).</strong> One persistent high-context model stream
+                    (running on <code>subq-savant-1.5</code> over a shared radix-tree prefix cache) handles conversation,
+                    single-call routing with grounded read-only Q&amp;A, planning and supervision in one place. If an
+                    objective mutates while a read-only answer is in flight, the committer rejects the stale reply and falls
+                    back to a fresh check once the objective settles.
+                </li>
+                <li>
+                    <strong>Dedicated bounded Action threads (Tier 2).</strong> Fast, execution-focused models (such as
+                    <code>muse-ember-1.1</code>) or crystallised deterministic capabilities run reads, edits and shell checks
+                    in parallel behind Fabric's scoped grants. Action threads never speak directly to the user; they return
+                    structured evidence and blockers to the runtime.
+                </li>
+                <li>
+                    <strong>Thin specialist accelerators (optional).</strong> Fast decision models (like
+                    <code>subq-snap-1.3</code>), extractors, embeddings, concept encoders and tabular routers drop out of
+                    the mandatory control plane. They attach at narrow seams only when measured evaluations prove a real win
+                    over the two-tier baseline.
+                </li>
+            </ul>
+
             <figure class="article-figure">
-                <img src="/resources/images/chatloop-4-architecture.svg" alt="Diagram showing one live interaction thread above an outbox and live inbox, with fast interpretation dispatching parallel action threads for pricing, repo checks and benchmarks while a persistent per-user orchestrator watches the loop, checks pending steering and updates the inbox over shared durable events." width="800" height="430" loading="lazy" />
-                <figcaption>One responsive conversation on top; parallel interpretation, execution and supervision underneath.</figcaption>
+                <img src="/resources/images/chatloop-4-architecture.svg" alt="Diagram showing Tapestry chat and Attention Deck above a single-writer deterministic Runtime Committer owning SQLite state, outbox, live inbox, watermarks, branch revisions, fences, pre-effect gates and uncertain-effect recovery, coordinating a unified prefix-cached high-context control plane, optional thin specialist accelerators and dedicated bounded Action threads behind Fabric." width="800" height="460" loading="lazy" />
+                <figcaption>One deterministic writer in the middle, one prefix-cached control plane for conversation and supervision, fast bounded Action threads underneath, and thin specialists only where benchmarks earn them.</figcaption>
             </figure>
+
+            <h2>Two Tiers, Not Four — What the Benchmarks Actually Showed</h2>
+
+            <p>
+                That simplification directly answered the orchestration trilemma from
+                <a href="/writing/what-keeps-us-in-the-chat-loop.html">Part 2</a>. Running live evaluations on Weave — a
+                120-objective conversational session (22 steps) and a five-project coding suite (28 steps) — exposed two
+                opposite traps at once.
+            </p>
+
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="benchmark-table-caption">
+                <table class="comparison-table">
+                    <caption id="benchmark-table-caption" class="visually-hidden">Live Weave benchmark comparison across three model topologies on a 120-objective session and a 5-project coding suite</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Topology</th>
+                            <th scope="col">120-objective session (22 steps)</th>
+                            <th scope="col">Uncached / cached prefill</th>
+                            <th scope="col">5-project coding suite (28 steps)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">2-Tier Unified<br>(Savant 1.5 + Ember 1.1)</th>
+                            <td class="highlight" data-label="120-objective session">22/22 in 15.8s (8 calls; 0.95s–1.65s warm)</td>
+                            <td class="highlight" data-label="Uncached / cached prefill">10.6k / 50.3k (93.8%–98.6% hit)</td>
+                            <td class="highlight" data-label="5-project coding suite">28/28 in 65.3s (2.86s Action p50)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3-Model Split<br>(Snap 1.3 + Savant 1.5 + Ember 1.1)</th>
+                            <td data-label="120-objective session">22/22 in 16.3s (11 calls)</td>
+                            <td data-label="Uncached / cached prefill">94.5k / 16.9k (8.9&times; uncached)</td>
+                            <td data-label="5-project coding suite">28/28 in 58.3s</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Single-Model Direct<br>(Savant 1.5 all roles)</th>
+                            <td data-label="120-objective session">22/22 in 26.3s</td>
+                            <td data-label="Uncached / cached prefill">2-hop control + coding</td>
+                            <td data-label="5-project coding suite">27/28 in 178.4s (9.58s Action p50)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                First, putting a small fast-decision router in front of the orchestrator fought the physics of modern
+                inference. On a long-running session with 120 objectives in state, bouncing between
+                <code>subq-snap-1.3</code> and <code>subq-savant-1.5</code> broke the shared prefix cache, burning
+                <strong>8.9&times; more uncached prefill tokens</strong> (94.5k versus 10.6k) across 11 calls instead of 8,
+                and still finished slower (16.3s versus 15.8s). Keeping conversation, single-call routing and grounded
+                read-only Q&amp;A on one stable checkpoint-plus-delta prefix pushed warm cache hit rates to
+                <strong>93.8%–98.6%</strong> and warm turn latency down to <strong>0.95s–1.65s</strong> — fast enough to
+                feel conversational without dual-writer split-brain.
+            </p>
+
+            <p>
+                Second, the opposite Bitter Lesson extreme — collapsing <em>everything</em> onto one high-context model —
+                broke down as soon as real coding work began. Asking Savant 1.5 to run Action edit loops directly nearly
+                tripled wall time on the five-project suite (178.4s versus 65.3s), slowed median Action turns from 2.86s to
+                9.58s and dropped a task (27/28 versus 28/28). Both the two-tier unified setup and the older split finished
+                all 28 steps in roughly a minute because dedicated Action threads did the heavy lifting.
+            </p>
+
+            <p>
+                The lesson wasn't that small specialist models are useless — it's that they belong at the edges, not in the
+                mandatory control-plane critical path. A fast decision guard, an extractor, an embedding retriever, a concept
+                encoder for topic-drift signals or a tabular effort router from
+                <a href="/writing/self-optimising-harnesses.html">Part 1</a> can still plug into Loom, provided empirical
+                evals show it actually beats the warm two-tier baseline.
+            </p>
 
             <h2>Three Decisions We Can Make Independently</h2>
 
@@ -224,17 +321,24 @@
             </p>
 
             <p>
-                Tapping that annotation opens the dispatch packet: the inferred objective, selected sources, assumptions
-                and which action threads received the work. I can edit one field directly, or just send a plain follow-up:
-                <em>"Use the original Weave repo."</em> The conversation stays unblocked while the harness links my
-                correction to the existing objective and creates a new revision.
+                Tapping that annotation opens the immutable dispatch packet: the inferred objective, source message span,
+                selected sources, assumptions and which action threads received the work. That provenance stays readable as
+                a trust drill-down rather than a form I'm forced to operate. Usually I just send a plain follow-up —
+                <em>"Use the original Weave repo"</em> — or tap a revisioned card action. The conversation stays unblocked
+                while the Runtime Committer links my correction to the existing objective, appends a new packet and
+                advances that objective's input watermark.
             </p>
 
             <p>
-                Crucially, a revision doesn't mean throwing everything away. Work splits by relevance: provider pricing
-                research stays intact, while the integration check redirects to the original repository. Before anything
-                reaches me, the orchestrator checks evidence against the latest revision and replaces or withdraws any
-                stale update already sitting in the inbox, keeping the earlier interpretation inspectable in history.
+                Crucially, a correction doesn't mean throwing everything away. Work splits by branch revision: provider
+                pricing research stays intact, while the integration check redirects to the original repository. Before
+                publishing a result or firing an irreversible effect, the Runtime Committer checks that no earlier input is
+                still sitting behind the unclassified-input fence (the exact class of race condition documented in
+                <a href="https://github.com/infinitary-labs/infinitary-apps/blob/c9229d1e0a6e202b149d770233681644d402ceb4/src/core/prompts/contract-revisions/unread-steer-filing-refusal.md" target="_blank" rel="noopener noreferrer">Infinitary's unread-steering contract</a>)
+                and verifies the objective's watermark and branch revision atomically. Queued stale updates are withdrawn
+                before delivery; if a material claim already reached me, the control plane emits an explicit correction
+                linked to the earlier reply; and an interrupted external write enters an explicit uncertain state for
+                reconciliation rather than silent retry.
             </p>
 
             <p>
@@ -349,8 +453,10 @@
             <h2>What Would Convince Me It Works</h2>
 
             <p>
-                A clean diagram is easy to fall in love with; the test is whether it actually cuts supervision load
-                without hiding mistakes. The evaluation I want to run — building on structured
+                A clean diagram is easy to fall in love with; benchmarking Weave's runtime topology already killed two
+                assumptions I liked on paper. The harder test still ahead is whether the attention policy actually cuts
+                supervision load without hiding mistakes. The evaluation I'm building — alongside Weave's replayable
+                decision ledger and structured
                 <a href="https://github.com/infinitary-labs/infinitary-apps/blob/c9229d1e0a6e202b149d770233681644d402ceb4/docs/dispatch-extractor.md" target="_blank" rel="noopener noreferrer">dispatch evaluation</a>
                 — compares immediate clarification against context-sensitive escalation on the same set of ambiguous
                 tasks. Measure interruptions, total time spent supervising, rework, missed opportunities to intervene,
