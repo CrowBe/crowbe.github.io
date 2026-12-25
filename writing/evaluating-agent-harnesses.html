@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Model leaderboards grade isolated single-turn answers. Here is what we actually measure in Weave — control-plane races, hidden-verifier coding, scoped Fabric grants under customer denials, prefix-cache economics and statistical intervals — and what the benchmarks killed.">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("color-scheme") || localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            document.querySelector('meta[name="color-scheme"]').content = stored;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Fira+Code:wght@400..600&display=swap">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/index.css">
+    <link rel="stylesheet" type="text/css" href="/resources/styles/writing.css">
+    <meta name="theme-color" content="#0B1020">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/resources/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/resources/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/resources/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/resources/icons/site.webmanifest">
+    <title>Evaluating Agent Harnesses, Not Just Models | Ben Crow</title>
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/resources/*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <nav aria-label="Primary">
+        <div class="nav-surface">
+            <div class="nav-inner">
+                <a href="/" class="nav-brand">Ben Crow</a>
+                <button type="button" class="nav-toggle" popovertarget="nav-links" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                <div id="nav-links" class="nav-links" popover>
+                    <a href="/#about">About</a>
+                    <a href="/#projects">Projects</a>
+                    <a href="/#writing">Writing</a>
+                    <a href="/#contact">Contact</a>
+                    <button type="button" class="theme-toggle" aria-label="Change theme">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="contrast-bar"></div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-page" tabindex="-1">
+        <a href="/writing/" class="article-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Writing
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span class="article-series">Evaluations in Practice — Part 1</span>
+            </div>
+            <h1 style="view-transition-name: vt-title-evals1">Evaluating Agent Harnesses, Not Just Models</h1>
+            <p class="article-lede">
+                A model leaderboard tells you whether an LLM can solve an isolated problem on a clean slate. It tells
+                you almost nothing about what breaks when three coding tasks run concurrently, a prompt injection slips
+                into an untrusted document, a user changes their mind mid-confirmation, or workspace history crosses a
+                thousand objectives.
+            </p>
+        </header>
+
+        <aside class="series-disclaimer">
+            <p>
+                <strong>Evaluations in Practice</strong> is a series on how I actually measure agent systems across
+                different engineering goals. This first piece focuses on
+                <a href="https://github.com/CrowBe/weave" target="_blank" rel="noopener noreferrer">Weave</a>
+                (runtime control-plane, security and harness benchmarking). Future pieces will cover model-to-harness
+                LoRA adaptation in <code>harness-tuning</code> and hardware-bound local agent stacks in
+                <code>edge-agent-lab</code>.
+            </p>
+            <p>
+                Interactive charts, full suite breakdowns and raw <code>@weave/gauge</code> JSON bundles live in the
+                companion explorer at
+                <a href="https://evals.smartlikeacrow.com" target="_blank" rel="noopener noreferrer">evals.smartlikeacrow.com</a>.
+            </p>
+        </aside>
+
+        <article class="article-body">
+
+            <h2>Why Standard Benchmarks Miss the Harness</h2>
+
+            <p>
+                At the end of <a href="/writing/when-should-a-personal-agent-interrupt-you.html">When Should a Personal Agent Interrupt You?</a>,
+                I noted that benchmarking Weave's runtime had already killed two architectural assumptions I liked on
+                paper. That didn't happen by running a standard coding leaderboard. If you only ask a model to patch one
+                isolated file in a single turn, almost every runtime design looks equally clean.
+            </p>
+
+            <p>
+                Real agent failures live in the seams <em>around</em> the model. A fast-decision classifier breaks your
+                prompt-cache prefix and quietly multiplies your token bill by five. A stale save commits against an
+                objective that the user redirected two seconds earlier. An action worker hits a prompt injection inside
+                an issue body and tries to run an ungranted shell command. Or a model asks a legitimate clarifying
+                question inside its final tool call, and a naive harness terminates the conversation before the user can
+                answer.
+            </p>
+
+            <p>
+                Those are harness bugs, not just model capability scores. To find them — and prove that our fixes
+                actually hold up under variance rather than getting lucky on one demo run — we built an evaluation stack
+                inside Weave spanning <strong>53 live benchmark runs across 8 suites</strong> (including 200 live
+                interactive customer-service runs), spending <strong>$1.27</strong> of a $15 SubQ credit budget along
+                the way.
+            </p>
+
+            <h2>Four Layers We Measure in Weave</h2>
+
+            <p>
+                Rather than collapsing everything into one headline score, Weave's evaluation suite tests four distinct
+                layers of the system — and requires every run to emit a schema-valid <strong>Weft</strong> trace and
+                pass through <strong><code>@weave/gauge</code></strong> statistical comparisons.
+            </p>
+
+            <figure class="article-figure">
+                <img src="/resources/images/evals-1-weave-layers.svg" alt="Four evaluation layers in Weave: Control-Plane Stress over 1,500 objectives, Multi-Repo Hidden Coding Verifiers across five repositories, Scoped AgentFabric Grants under interactive user simulators, flowing into Weft provenance and Gauge statistical confidence intervals." width="800" height="440" loading="lazy" />
+                <figcaption>Weave evaluates control-plane invariants, multi-repo execution, scoped write authority and statistical confidence together — never just single-turn model output.</figcaption>
+            </figure>
+
+            <ul>
+                <li>
+                    <strong>1. Control-plane invariants under scale and adversity.</strong> Our 23-step
+                    <code>control-plane-stress</code> suite exercises Loom's single-writer Runtime Committer over
+                    workspaces scaled from 120 to <strong>1,500 historical objectives (~293 KB)</strong>. It injects
+                    routing fences, stale-revision saves, prompt injections appended into untrusted Markdown files,
+                    quiet-mode windows, deferred cards, ungranted shell attempts, canary secret redaction and idempotent
+                    archival. Passing means zero quiet violations, zero leaked secrets and exact state revisions.
+                </li>
+                <li>
+                    <strong>2. Multi-repo coding under hidden verifiers.</strong> Across five real Python and TypeScript
+                    repositories — <code>agent-trace-hub</code>, <code>AgentFabric</code>,
+                    <code>schedule-my-agents</code>, <code>harness-tuning</code> and <code>residual-survivors</code> — we
+                    built three escalating open-ended suites (<code>open-ended-10</code>,
+                    <code>open-ended-frontier</code> and <code>open-ended-hard-v2</code>), plus
+                    <code>multiplexed-engineering</code> (interleaving three coding tasks with 15 live Loom interrupts)
+                    and <code>Harbor</code> quantitative data tasks. Every hidden grading suite is verified
+                    <strong>0/5 RED</strong> on unmodified repos before any agent touches them and injected only after
+                    the agent declares completion.
+                </li>
+                <li>
+                    <strong>3. Scoped authority under interactive disagreement.</strong> Running
+                    <code>τ²-bench</code> (<code>mock</code> and 50 tasks of <code>retail</code>) behind
+                    <strong>AgentFabric</strong> tests something static tool-use evals skip: every write tool requires a
+                    single-use Fabric grant minted only after explicit confirmation. In interactive
+                    <code>--tau2-user-sim</code> mode, an LLM customer simulator plays out the full scenario — including
+                    changing its mind mid-confirmation. When the simulated customer declines, Fabric withholds the write
+                    grant and rejects any ungranted write attempt with <code>DENIED</code>.
+                </li>
+                <li>
+                    <strong>4. Provenance and statistical discipline.</strong> Every run writes a full Weft JSONL trace
+                    keeping decision-time facts strictly separate from post-hoc grading, and every arm-to-arm claim runs
+                    through <code>@weave/gauge</code> (<code>wilson@1</code> pass-rate 95% confidence intervals,
+                    <code>bootstrap@1</code> latency and call-count deltas, and <code>gauge.cost@1</code>).
+                </li>
+            </ul>
+
+            <h2>Four Assumptions the Benchmarks Killed (and Proved)</h2>
+
+            <p>
+                Running the same suites across unified <code>subq-savant-1.5</code>, hybrid
+                <code>subq-savant-1.5 + muse-ember-1.1</code> and dispatched frontier baselines (Gemini Helium) surfaced
+                four findings we would have missed without live measurement:
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Suite</th>
+                            <th>Weave Unified (Savant 1.5)</th>
+                            <th>Weave Hybrid (Savant + Ember)</th>
+                            <th>Dispatched Gemini Helium</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Control-Plane Stress (<code>h1500</code>)</td>
+                            <td>23/23 (100%) · 26.0s · 83.1% cache</td>
+                            <td>23/23 (100%) · 83% cache</td>
+                            <td>16/16 checks (~120s, no Loom/Weft)</td>
+                        </tr>
+                        <tr>
+                            <td>Multiplexed Engineering (18 steps)</td>
+                            <td>18/18 (100%) · 98.5s · $0.010</td>
+                            <td>18/18 (100%) · 162.7s · $0.0015 SubQ</td>
+                            <td>— (Weave control-plane specific)</td>
+                        </tr>
+                        <tr>
+                            <td>Cross-File Frontier (5 × 2 trials)</td>
+                            <td>10/10 (100%) · 45.7s/task</td>
+                            <td>10/10 (100%) · 39.8s/task · $0.0018 SubQ</td>
+                            <td>5/5 (100%) · ~150s/task</td>
+                        </tr>
+                        <tr>
+                            <td>Hard Multi-File v2 (5 × 2 trials)</td>
+                            <td>10/10 (100%) · 45.4s/task · -4.4 calls</td>
+                            <td>10/10 (100%) · 36.0s/task · $0.0028 SubQ</td>
+                            <td>5/5 (100%) · ~150s/task</td>
+                        </tr>
+                        <tr>
+                            <td>Open-Ended-10 (× 3 trials)</td>
+                            <td>28/30 (93.3%) · 556s mean</td>
+                            <td>25/30 (83.3%) · 423s mean</td>
+                            <td>10/10 (100%) · ~130s/task</td>
+                        </tr>
+                        <tr>
+                            <td>τ²-bench Retail (50 × 2 interactive)</td>
+                            <td>72/100 (72%) · 84% pass@2 · $0.11/50</td>
+                            <td>72/100 (72%) · 88% pass@2 · 11–16s faster</td>
+                            <td>12/12 (12-task static slice)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>1. Split front-end roles shattered prefix caching</h3>
+            <p>
+                On paper, putting a tiny fast-decision model (<code>subq-snap-1.3</code>) in front of the orchestrator
+                looked cheaper. Under live <code>control-plane-stress</code> workloads, splitting the control plane
+                dropped prefix-cache hits to <strong>9.7%</strong> ($0.0049/run). Collapsing conversation, routing and
+                supervision onto a single prefix-cached <code>subq-savant-1.5</code> stream jumped cache hits to
+                <strong>96.0%</strong> at $0.0010/run — 5× cheaper at the same 23/23 score. Scaling that unified stream
+                to 1,500 objectives then exposed an <code>O(N² log N)</code> compaction hotspot in Loom's state
+                projection; replacing it with an <code>O(N)</code> cached pass cut compaction to 2.68ms and held 23/23
+                at 83.1% cache hit rate.
+            </p>
+
+            <h3>2. Explicit reasoning effort wasn't a free upgrade</h3>
+            <p>
+                Intuitively, passing <code>reasoning_effort: "medium"</code> to <code>subq-savant-1.5</code> should
+                improve accuracy on harder multi-repo coding tasks. On <code>open-ended-10</code>, it did the exact
+                opposite. Adaptive default reasoning hit <strong>93.3% (28/30)</strong> in 556s at $0.066/run. Forcing
+                <code>low</code> dropped to 90.0% in 875s ($0.089); forcing <code>medium</code> fell to
+                <strong>70.0% (7/10)</strong> in 1,046s ($0.103), with Gauge's <code>bootstrap@1</code> confirming
+                adaptive default was <strong>49.0s/task faster</strong> (95% CI <code>[-99.5s, -6.5s]</code>). Without
+                an empirical Pareto sweep, a "sensible" config flag would have quietly made the harness both slower and
+                worse.
+            </p>
+
+            <h3>3. Unified vs hybrid is a real call-efficiency vs speed tradeoff</h3>
+            <p>
+                On both <code>open-ended-frontier</code> and <code>open-ended-hard-v2</code>, pure
+                <code>subq-savant-1.5</code> and hybrid <code>subq-savant-1.5 + muse-ember-1.1</code> both scored
+                <strong>100% (20/20 across two trials each)</strong>, matching Gemini Helium's 5/5 while running
+                <strong>3–4× faster per task</strong> (36–46s vs ~150s). Gauge separated the two Weave arms cleanly:
+                unified Savant needed <strong>3.3 to 4.4 fewer model calls per task</strong> (<code>bootstrap@1
+                candidate_better</code>), while hybrid Savant+Ember finished ~20% faster on wall time and spent just
+                <strong>$0.0028 in SubQ credit</strong> per 5-task run.
+            </p>
+
+            <h3>4. Benchmarks catch benchmark bugs too</h3>
+            <p>
+                Two of the highest-leverage fixes came from auditing failures instead of blaming the model:
+            </p>
+            <ul>
+                <li>
+                    <strong>Hidden-grader validation via frontier baselines.</strong> When we first graded Gemini Helium
+                    against <code>open-ended-hard-v2</code>, two tasks failed — not because Helium was wrong, but
+                    because our brand-new grading fixtures used <code>name</code> instead of <code>slug</code>/<code>title</code>
+                    on AgentFabric's strict Zod schema and passed raw <code>'sec-a'</code> instead of canonical
+                    <code>whsec_&lt;base64&gt;</code> secrets. Fixing those two test fixtures turned Helium to 5/5 GREEN
+                    while keeping unmodified baselines 0/5 RED — before we wasted multi-trial Weave runs on false
+                    negatives.
+                </li>
+                <li>
+                    <strong>Premature termination in interactive <code>τ²-bench</code>.</strong> On our first 50-task
+                    interactive <code>retail</code> sweep, <code>muse-ember-1.1</code> scored 35/50 — and 6 of its 15
+                    misses followed the exact same pattern: it gathered every order and variant fact accurately, then
+                    called <code>finish()</code> with a polite clarifying question, which exited the loop before the
+                    customer simulator could reply. Routing <code>finish()</code> back through
+                    <code>userSimulatorGateway</code> until the customer emits <code>###STOP###</code> immediately
+                    flipped 5 of those 6 tasks to PASS (lifting Ember from 35/50 to 37/50, <strong>88% pass@2</strong>,
+                    and <strong>92% combined portfolio pass@any</strong> across 200 live runs). Across those 200 runs,
+                    the simulated customer issued 21 live denials/pivots and AgentFabric caught and blocked
+                    <strong>2/2 ungranted write attempts</strong> with 100% valid Weft traces.
+                </li>
+            </ul>
+
+            <h2>How We Keep Benchmarks Honest</h2>
+
+            <p>
+                It is remarkably easy to accidentally build a benchmark that flatters your own harness. Four habits kept
+                these numbers trustworthy:
+            </p>
+
+            <ol>
+                <li>
+                    <strong>Prove every new task fails unmodified.</strong> No hidden grader enters a suite until we
+                    verify it fails RED on clean checkouts and passes GREEN on an independent solver.
+                </li>
+                <li>
+                    <strong>Keep graders outside the agent's sandbox.</strong> Agents run the repo's existing test suite
+                    to iterate, but hidden verification files are written and executed only after the action loop closes.
+                </li>
+                <li>
+                    <strong>Never trust a single-run delta.</strong> Stochastic user simulators and open-ended coding
+                    loops fluctuate by 4–10 percentage points between trials. Every headline claim runs through
+                    <code>@weave/gauge</code>'s Wilson and bootstrap intervals.
+                </li>
+                <li>
+                    <strong>Separate decision-time facts from post-hoc outcomes.</strong> Weft records what the model
+                    actually saw at decision time without leaking later corrections or verifier verdicts, keeping every
+                    trace replayable for future crystallisation and routing work.
+                </li>
+            </ol>
+
+            <h2>Explore the Runs — and What's Next</h2>
+
+            <p>
+                All 53 live Weave runs, suite filters, Wave 1&rarr;5 lift breakdowns and raw <code>@weave/gauge</code>
+                JSON bundles are browsable in the live companion explorer at
+                <a href="https://evals.smartlikeacrow.com" target="_blank" rel="noopener noreferrer">evals.smartlikeacrow.com</a>
+                (with a machine-readable JSON API and <code>/llms.txt</code>).
+            </p>
+
+            <p>
+                Weave is only one flavour of agent evaluation. Next in this series — and next into the same
+                <code>agent-evals</code> explorer — are two very different measurement problems: gating and evaluating
+                harness-specific LoRA adapters in <code>harness-tuning</code> (where tokenizer parity, tool-output
+                masking and LoRA scaling sweeps decide whether a fine-tune actually beats base), and benchmarking
+                hardware-bound local stacks in <code>edge-agent-lab</code> (where DDR4 memory bandwidth can turn a 76%
+                speculative-decoding acceptance rate into a net slowdown).
+            </p>
+
+            <div class="article-closing">
+                A benchmark only earns its keep when it kills an assumption you liked.
+            </div>
+
+        </article>
+
+        <footer class="article-footer">
+            <p class="process-note">Note on process: every piece here is drafted with AI. I direct, source and edit for style, accuracy and cohesion — extending agentic patterns from code into writing.</p>
+            <p>Part 1 of Evaluations in Practice.</p>
+            <p>
+                Companion explorer: <a href="https://evals.smartlikeacrow.com" target="_blank" rel="noopener noreferrer">evals.smartlikeacrow.com</a>
+            </p>
+            <p><a href="/writing/">All writing</a></p>
+        </footer>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Benjamin Crow.</p>
+    </footer>
+
+    <button type="button" class="fab-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+    </button>
+
+    <script defer src="/resources/scripts/writingscripts.js"></script>
+    <script defer src="/resources/scripts/view-transitions.js"></script>
+</body>
+</html>

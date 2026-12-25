@@ -34,6 +34,7 @@ const ABOUT_BEN = {
   projects: [
     "LocalMaxxing (live at localai.smartlikeacrow.com): data-first local AI inference knowledge base, interactive hardware/cloud decision engine, and Cloudflare-native Streamable HTTP MCP server backed by schema-validated YAML.",
     "Weave (active development): agent delegation system built around one continuous conversation for many concurrent objectives, combining Loom (deterministic single-writer runtime with revision checks and scoped permissions) and Tapestry (chat plus Attention Deck).",
+    "Agent Evals (evals.smartlikeacrow.com): interactive Cloudflare Workers benchmark explorer and JSON API publishing empirical evaluation data starting with Weave (53 live runs across 8 suites, @weave/gauge CIs, Weft traces), with upcoming tracks for Harness Tuning and Edge Agent Lab.",
     "Reno Layouts (deployed): browser-based renovation floor-plan studio (TypeScript, React, three.js) where an agent edits the live 2D/3D model through WebMCP tools.",
     "ScrolLess (active development): self-hosted personal feed with a stopping point — MCP ingestion into finite swipe sessions with local explainable ranking and discovery slots.",
     "AgentFabric (active development): persistent MCP gateway giving an operator one endpoint to authenticate, scope, and route tools, prompts, resources, and agent skills.",

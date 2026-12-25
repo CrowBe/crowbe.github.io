@@ -8,10 +8,14 @@ This site also exposes browser-native WebMCP tools (`get_summary`, `list_experie
 
 - [Home](https://ben.smartlikeacrow.com/): Overview, career highlights, focus domains (Applied AI & Agentic Systems, Agent Harnesses & Leverage, Full-Stack Product & Systems, Local AI & Model Mechanics), selected projects, and writing.
 - [Experience](https://ben.smartlikeacrow.com/experience/): Full career timeline from outdoor education to Senior Software Engineer (AI) at Culture Amp.
-- [Projects](https://ben.smartlikeacrow.com/projects/): Active public projects including LocalMaxxing, Weave, Reno Layouts, ScrolLess, and AgentFabric.
-- [Writing](https://ben.smartlikeacrow.com/writing/): Essays and multi-part series on agent harnesses, organisational AI adoption, and device-first personal agents.
+- [Projects](https://ben.smartlikeacrow.com/projects/): Active public projects including LocalMaxxing, Weave, Agent Evals (evals.smartlikeacrow.com), Reno Layouts, ScrolLess, and AgentFabric.
+- [Writing](https://ben.smartlikeacrow.com/writing/): Essays and multi-part series on agent harnesses, evaluations, organisational AI adoption, and device-first personal agents.
 - [The Night Route](https://ben.smartlikeacrow.com/night-route/): Interactive 2.5D scroll-driven career story.
 - [Resume (PDF)](https://ben.smartlikeacrow.com/resources/Benjamin_Crow_Resume.pdf): Downloadable resume.
+
+## Writing: Evaluations in Practice
+
+- [Evaluating Agent Harnesses, Not Just Models](https://ben.smartlikeacrow.com/writing/evaluating-agent-harnesses.html): Part 1 — what 53 live Weave runs across 8 suites revealed about control-plane races, prefix-cache economics, reasoning-effort Pareto traps, and scoped Fabric write grants under interactive user simulators, paired with the live explorer at https://evals.smartlikeacrow.com.
 
 ## Writing: Getting Away from the Chat Loop
 

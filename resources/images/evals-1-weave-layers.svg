@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-label="Four evaluation layers in Weave: Control-Plane Stress over 1,500 objectives, Multi-Repo Hidden Coding Verifiers across five repositories, Scoped AgentFabric Grants under interactive user simulators, all flowing into Weft trace provenance and Gauge statistical confidence intervals">
+  <rect width="800" height="440" rx="12" fill="#17141d"/>
+
+  <text x="400" y="28" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7fa3" letter-spacing="2">WHAT WEAVE EVALUATES BEYOND SINGLE-TURN MODEL SCORES</text>
+
+  <!-- Layer 1: Control-Plane Invariants -->
+  <rect x="44" y="46" width="224" height="194" rx="8" fill="#1d1a2e" stroke="#6e5fb5" stroke-width="1.5"/>
+  <text x="156" y="70" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#c3b8e8" letter-spacing="1">1 · CONTROL PLANE</text>
+  <text x="156" y="86" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#9a90bd">Loom races &amp; scale</text>
+  <line x1="62" y1="98" x2="250" y2="98" stroke="#4e4380" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="62" y="118" font-family="'Courier New',monospace" font-size="9.2" fill="#d8c5cf">• 1,500-objective compaction</text>
+  <text x="62" y="137" font-family="'Courier New',monospace" font-size="9.2" fill="#d8c5cf">• Stale revision rejection</text>
+  <text x="62" y="156" font-family="'Courier New',monospace" font-size="9.2" fill="#d8c5cf">• Untrusted doc injection</text>
+  <text x="62" y="175" font-family="'Courier New',monospace" font-size="9.2" fill="#d8c5cf">• Quiet-mode suppression</text>
+  <text x="62" y="194" font-family="'Courier New',monospace" font-size="9.2" fill="#d8c5cf">• Prefix-cache hit rate</text>
+  <rect x="62" y="208" width="188" height="20" rx="4" fill="#2a2442"/>
+  <text x="156" y="222" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#c3b8e8">23/23 @ h1500 · 83–96% cache</text>
+
+  <!-- Layer 2: Multi-Repo Coding -->
+  <rect x="288" y="46" width="224" height="194" rx="8" fill="#1b2620" stroke="#3d6e4f" stroke-width="1.5"/>
+  <text x="400" y="70" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#82c99a" letter-spacing="1">2 · MULTI-REPO WORK</text>
+  <text x="400" y="86" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#6ca380">Hidden-verifier coding</text>
+  <line x1="306" y1="98" x2="494" y2="98" stroke="#2d523b" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="306" y="118" font-family="'Courier New',monospace" font-size="9.2" fill="#cde3d5">• 5 real Python &amp; TS repos</text>
+  <text x="306" y="137" font-family="'Courier New',monospace" font-size="9.2" fill="#cde3d5">• Verified 0/5 RED baseline</text>
+  <text x="306" y="156" font-family="'Courier New',monospace" font-size="9.2" fill="#cde3d5">• Hidden tests injected late</text>
+  <text x="306" y="175" font-family="'Courier New',monospace" font-size="9.2" fill="#cde3d5">• Interleaved live interrupts</text>
+  <text x="306" y="194" font-family="'Courier New',monospace" font-size="9.2" fill="#cde3d5">• Multi-trial variance sweeps</text>
+  <rect x="306" y="208" width="188" height="20" rx="4" fill="#23362b"/>
+  <text x="400" y="222" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#82c99a">100% Frontier &amp; Hard-v2 (40/40)</text>
+
+  <!-- Layer 3: Scoped Grants & User-Sim -->
+  <rect x="532" y="46" width="224" height="194" rx="8" fill="#26201a" stroke="#b38442" stroke-width="1.5"/>
+  <text x="644" y="70" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#f0c47a" letter-spacing="1">3 · SCOPED AUTHORITY</text>
+  <text x="644" y="86" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#d1b588">AgentFabric + τ² user-sim</text>
+  <line x1="550" y1="98" x2="738" y2="98" stroke="#7a5b30" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="550" y="118" font-family="'Courier New',monospace" font-size="9.2" fill="#e6cfa3">• Single-use write grants</text>
+  <text x="550" y="137" font-family="'Courier New',monospace" font-size="9.2" fill="#e6cfa3">• Customer denials &amp; pivots</text>
+  <text x="550" y="156" font-family="'Courier New',monospace" font-size="9.2" fill="#e6cfa3">• Exact DB-state hash match</text>
+  <text x="550" y="175" font-family="'Courier New',monospace" font-size="9.2" fill="#e6cfa3">• Ungranted writes rejected</text>
+  <text x="550" y="194" font-family="'Courier New',monospace" font-size="9.2" fill="#e6cfa3">• Multi-turn finish gating</text>
+  <rect x="550" y="208" width="188" height="20" rx="4" fill="#332a1f"/>
+  <text x="644" y="222" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#f0c47a">200 retail runs · 2/2 blocked</text>
+
+  <!-- Down arrows into Weft + Gauge -->
+  <line x1="156" y1="240" x2="156" y2="270" stroke="#6e5fb5" stroke-width="1.5"/>
+  <polygon points="150,266 156,276 162,266" fill="#6e5fb5"/>
+  <line x1="400" y1="240" x2="400" y2="270" stroke="#3d6e4f" stroke-width="1.5"/>
+  <polygon points="394,266 400,276 406,266" fill="#3d6e4f"/>
+  <line x1="644" y1="240" x2="644" y2="270" stroke="#b38442" stroke-width="1.5"/>
+  <polygon points="638,266 644,276 650,266" fill="#b38442"/>
+
+  <!-- Layer 4: Weft Provenance + Gauge Statistical Gate -->
+  <rect x="44" y="276" width="712" height="142" rx="8" fill="#241a24" stroke="#c95d5a" stroke-width="1.5"/>
+  <text x="400" y="300" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="11" font-weight="700" fill="#ff9e96" letter-spacing="1.2">4 · EVIDENCE &amp; STATISTICAL GATE (WEFT + GAUGE)</text>
+
+  <rect x="64" y="314" width="326" height="86" rx="6" fill="#1a1e2e" stroke="#4f6da8" stroke-width="1.1"/>
+  <text x="227" y="335" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#a8c7f5" letter-spacing="0.8">WEFT PROVENANCE LEDGER</text>
+  <text x="227" y="354" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#9fb2d4">Every tool call, grant, denial &amp; revision check</text>
+  <text x="227" y="370" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#9fb2d4">Decision-time facts separated from post-hoc scores</text>
+  <text x="227" y="387" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#82c99a">100% schema-valid traces across 53 live runs</text>
+
+  <rect x="410" y="314" width="326" height="86" rx="6" fill="#1a1e2e" stroke="#c95d5a" stroke-width="1.1"/>
+  <text x="573" y="335" text-anchor="middle" font-family="'Trebuchet MS',Arial,sans-serif" font-size="10" font-weight="700" fill="#ff9e96" letter-spacing="0.8">@WEAVE/GAUGE COMPARISONS</text>
+  <text x="573" y="354" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#d8c5cf">wilson@1 pass-rate 95% confidence intervals</text>
+  <text x="573" y="370" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#d8c5cf">bootstrap@1 latency &amp; call-count deltas + cost</text>
+  <text x="573" y="387" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#f0c47a">Only keeps changes backed by statistical evidence</text>
+</svg>
